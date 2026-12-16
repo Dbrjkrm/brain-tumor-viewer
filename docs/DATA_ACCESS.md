@@ -262,7 +262,7 @@ Not allowed:
 - Wording that suggests TCIA, the BraTS organisers, the hospitals or any university endorse this project.
 - Displaying or redistributing scan files obtained through Synapse.
 - Adding our own restrictions to the demo files.
-- Putting any scan file in the code repo, or using patient data from any other source (project rule, CLAUDE.md).
+- Putting any scan file in the code repo, or using patient data from any other source (project rule, `docs/PROJECT_RULES.md`).
 
 ---
 
@@ -446,7 +446,7 @@ What does not change: the display rule in section 1. If the checksums in B1 do n
 | Sent Nov 18, 2026 (drafted Nov 16; Debraj made small wording edits before sending) | TCIA helpdesk, by email from Debraj's university account | The three questions in `docs/TCIA_HELPDESK_EMAIL.md`: (1) is the planned hosting of 8 converted cases consistent with TCIA's policy, and is it "mirroring" or a Data Analysis Center (U6); (2) is `RSNA-ASNR-MICCAI-BraTS-2021.sums` the right file to compare the Kaggle copy against, and which checksum type it uses (U4, U5); (3) should IvyGAP, CPTAC-GBM or ACRIN-FMISO-Brain be cited if a demo case comes from one of them (U7) | **Answered** by Tracy Nolan, TCIA Support Team, ticket TH-60610 (recorded Nov 19, 2026; text in 10.1). Answers U7. Gives a caution on checksums (U4, U5). Does not answer U6 |
 | Recorded Nov 19, 2026 (sent by then), through the TCIA portal, ticket TH-60610. Written by Debraj himself | Tracy Nolan, TCIA Support Team | Follow-up (text in 10.2): says the 8 cases will be taken straight from the TCIA package and cited with both BraTS papers and each case's source collection, and checked by eye; asks again whether hosting the 8 converted cases on a small free education site is OK under TCIA's policy (U6) | **Waiting** |
 
-Debraj sends emails himself and, from Nov 19, 2026, writes them himself too (TCIA said the first email read as AI-written); Claude only checks the facts in them. When a reply arrives, its date and exact wording are added to this table.
+Debraj sends emails himself and, from Nov 19, 2026, writes them himself too (TCIA said the first email read as AI-written); the AI assistant only checks the facts in them. When a reply arrives, its date and exact wording are added to this table.
 
 ### 10.1 TCIA's reply, ticket TH-60610 (verbatim)
 

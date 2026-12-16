@@ -2,7 +2,7 @@
 
 **What this file is for.** A running technical record of how the evaluation was done: which cases were used and why, the model's settings, and the tests that show the pipeline is right. The Results & Methods page of the website (Sessions 26–27) is written from this file.
 
-**How it fits the project.** Facts here come from scripts and files in this repo. Sessions 6 and later add paragraphs in Debraj's own words; Claude edits those only for accuracy.
+**How it fits the project.** Facts here come from scripts and files in this repo. Sessions 6 and later add paragraphs in Debraj's own words; the AI assistant edits those only for accuracy.
 
 ---
 
@@ -10,14 +10,39 @@
 
 The three lists in `data_lists/` were committed and pushed to GitHub **before any model was run on any case**:
 
-- Commit that froze the lists: **`93f180b30b5f298fe41d032d084bf436f79cb2e5`** (short form `93f180b`), Nov 19, 2026, 08:39:58 −05:00, pushed to https://github.com/Dbrjkrm/brain-tumor-viewer the same minute. No model had been run on any case.
+- Commit that froze the lists: **`93f180b30b5f298fe41d032d084bf436f79cb2e5`** (short form `93f180b`; since the Dec 16, 2026 message rewrite, **`f387bed45c4cece5a5fa409098497ab2af6e1428`**, see 1.2), Nov 19, 2026, 08:39:58 −05:00, pushed to https://github.com/Dbrjkrm/brain-tumor-viewer the same minute. No model had been run on any case.
 - Files: `data_lists/locked_test.csv` (399 cases, 346 patients), `data_lists/dev_pool.csv` (487 cases, 422 patients), `data_lists/seen_sanity.csv` (20 cases).
 - SHA-256 fingerprints at the freezing commit (of the files as stored in Git, with LF line endings; checked with `git show 93f180b:data_lists/<file> | sha256sum`): `locked_test.csv` `88e9cbceb24dcceaa7905dad34beaa5cce30dadcbb46a30d3196568e259bacb6`; `dev_pool.csv` `e7cffe57e43bd08d465623bbb98bb9e05016054b1d843544960b98e53ffaae51`; `seen_sanity.csv` `1f32ab7a63811c4217480636a15fa5d33080fa89e78b705937466681bbd0ad82`; `case_status.csv` `cc35b3f87fa888b4dd5e23ad9cfa3fc203071f15f5ff6cbabe05a82abde1894d`.
-- Rule (CLAUDE.md): never edited once results exist. Any change found necessary is discussed first and stated publicly on the Methods page.
+- Rule (`docs/PROJECT_RULES.md`): never edited once results exist. Any change found necessary is discussed first and stated publicly on the Methods page.
 
 ### 1.1 Why the hash is in a later commit
 
 A commit cannot contain its own hash, so it was written here in the commit after `93f180b`. To check the lists were never changed afterwards: `git log --oneline -- data_lists/locked_test.csv` should show `93f180b` as the only commit that touched it.
+
+### 1.2 Commit messages rewritten on Dec 16, 2026 (files unchanged)
+
+On Dec 16, 2026, at Debraj's request, the messages of the project's first ten commits were rewritten to remove automatic AI co-author lines and AI model names. Only the messages changed. Every commit kept its author, its dates and its files. A commit's hash is computed from its message too, so nine of the ten hashes changed, including the freezing commit's.
+
+- Freezing commit: originally `93f180b30b5f298fe41d032d084bf436f79cb2e5`, now `f387bed45c4cece5a5fa409098497ab2af6e1428`. Same date (Nov 19, 2026, 08:39:58 −05:00) and the same file snapshot: both have Git tree `da95499d786f06869922b02aabf3e70f3c23a1ec` (the tree hash is a fingerprint of every file in the commit).
+- The four SHA-256 fingerprints above were re-checked on the rewritten commit (`git show f387bed:data_lists/<file> | sha256sum`) and are identical. The lists were not touched.
+- To check the lists were never changed afterwards, the command in 1.1 now shows `f387bed` as the only commit that touched `locked_test.csv`. Older commit messages that mention `93f180b` refer to the original hash.
+- Still before any inference: as of Dec 16, 2026 no model has been run on any case (Session 7, the first model run, has not started), so the rewritten history was also pushed before any model run.
+- What a checker loses: GitHub's record of the Nov 19 push belongs to the old hash, which is no longer in this repo's history. The evidence for the freeze date is now the commit dates, which Git records on the laptop, and the Dec 16 push, which is still before any inference. A full backup of the original history is kept offline by Debraj.
+
+Old and new hashes (all ten commits; every pair has the identical Git tree):
+
+| Original | Now | What changed |
+|---|---|---|
+| `b961b17` | `fe8069e` | message only |
+| `5a21604` | `57d4e7b` | message only |
+| `93f180b` | `f387bed` | message only |
+| `f2b0690` | `d6078fc` | message only |
+| `d3d6809` | `9354747` | message only |
+| `691e6c7` | `cb47f21` | message only |
+| `2735935` | `11f5846` | message only |
+| `2b9ee0e` | `c88657a` | message only |
+| `d795225` | `4e02bd0` | message only |
+| `340e7eb` | `340e7eb` | unchanged (no AI line in its message) |
 
 ---
 

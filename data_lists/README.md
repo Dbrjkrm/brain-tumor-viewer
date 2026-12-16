@@ -2,7 +2,7 @@
 
 **What this folder is for.** It holds lists of BraTS 2021 case IDs and labels, and nothing else: no scans, no images, no model output. These lists decide which cases the pretrained model may be tested on. They are committed to Git **before** any model is run, so their commit dates prove they were not adjusted after seeing results.
 
-**The rule (from CLAUDE.md).** Once results exist, these files are never edited. If a mistake is found in them, work stops and the change is discussed, then documented publicly on the Methods page.
+**The rule (from `docs/PROJECT_RULES.md`).** Once results exist, these files are never edited. If a mistake is found in them, work stops and the change is discussed, then documented publicly on the Methods page.
 
 ## Files
 

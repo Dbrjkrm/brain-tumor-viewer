@@ -1,4 +1,6 @@
-# CLAUDE.md: standing rules for every build session
+# Project rules: standing rules for every build session
+
+**What this file is.** The standing rules every AI-assisted build session follows. Until Dec 16, 2026 these rules were kept in an AI-tool-specific instruction file at the top of the repo; the tool now reads this file through a local instruction file that is not in the repo. The rules themselves are unchanged, apart from the new section "Commits, pull requests and AI disclosure" and generic names for the AI tools and models.
 
 Read this file and the current session in PLAN.md before doing anything. PROJECT_BRIEF.md is the original brief; where PLAN.md differs from it, PLAN.md wins (section 4 of PLAN.md explains each difference).
 
@@ -13,9 +15,9 @@ Read this file and the current session in PLAN.md before doing anything. PROJECT
 
 Sessions are 1 hour, split into two 30-minute halves (he works around Fajr). Each half must end at a natural stopping point with nothing left broken.
 
-**Who does what (changed Nov 18, 2026, at his request).** Claude does all the building and runs every command itself: scripts, installs, Git, Kaggle runs, file edits. He follows along and learns; he does not run commands, click through steps or type anything mid-session. The only things he does himself are steps that truly need him: signing in to an account, accepting terms, phone verification, creating an API token, sending an email, or approving a download over about 2 GB.
+**Who does what (changed Nov 18, 2026, at his request).** The AI assistant does all the building and runs every command itself: scripts, installs, Git, Kaggle runs, file edits. He follows along and learns; he does not run commands, click through steps or type anything mid-session. The only things he does himself are steps that truly need him: signing in to an account, accepting terms, phone verification, creating an API token, sending an email, or approving a download over about 2 GB.
 
-**Outside emails (from Nov 19, 2026, at his request).** He writes every email to people outside the project (TCIA, the university, reviewers, labs) himself, in his own words. Claude does not draft them; Claude only checks the facts in his draft (IDs, numbers, licence names, what the project actually does). Reason: TCIA said the first, Claude-drafted email read as AI-written.
+**Outside emails (from Nov 19, 2026, at his request).** He writes every email to people outside the project (TCIA, the university, reviewers, labs) himself, in his own words. The AI assistant does not draft them; the AI assistant only checks the facts in his draft (IDs, numbers, licence names, what the project actually does). Reason: TCIA said the first, AI-drafted email read as AI-written.
 
 1. **Start.** He says "Do session N from PLAN.md". Read that session. Restate its goal in two sentences and say what will exist at the end. Check the Session log for anything carried over. Then give him **one list of every step only he can do this session**, all together, so he does them in one go before the building starts. If there are none, say so.
 2. **Explain as you go.** Before each step, say in plain English what it will do and why; after it, say what the output means. Introduce at most two or three new ideas per half. Use an everyday analogy when one helps. Do not stop to make him do things.
@@ -86,21 +88,21 @@ Do not run ahead into later sessions, and do not add features that are not in PL
 
 Status Nov 18, 2026: the CLI is installed in `.venv` (`kaggle` 2.2.5, plus `six` 1.17.0, which kaggle 2.2.5 imports but does not install by itself) and logs in with the token in `C:\Users\debra\.kaggle\access_token`: `kaggle datasets files dschettler8845/brats-2021-task1` and `kaggle kernels list --mine` both work. Not yet tested: `kernels push`, `status` and `output`. Phone verification: done by him, confirmed Nov 19, 2026, so GPU and internet should now be available in notebooks. Not tested with a run yet, on purpose: Session 7 is the first GPU run.
 
-Claude runs Kaggle notebooks from the laptop with the official Kaggle command-line tool, so he never has to click around Kaggle. Source: the official docs at https://github.com/Kaggle/kaggle-cli (README, docs/README.md, docs/kernels.md, docs/kernels_metadata.md), read Nov 18, 2026, when the main branch was version 2.2.5. Check them again before the first run.
+The AI assistant runs Kaggle notebooks from the laptop with the official Kaggle command-line tool, so he never has to click around Kaggle. Source: the official docs at https://github.com/Kaggle/kaggle-cli (README, docs/README.md, docs/kernels.md, docs/kernels_metadata.md), read Nov 18, 2026, when the main branch was version 2.2.5. Check them again before the first run.
 
 - **Install:** the `kaggle` package, into `.venv` (it needs Python 3.11 or newer). Record the version installed.
-- **One-time steps only he can do** (go on the start-of-session list of the first session that needs Kaggle): phone-verify the Kaggle account (Kaggle keeps GPU and internet switched off in notebooks until then), and create an API token at https://www.kaggle.com/settings/api ("Generate New Token"). Either Claude runs `kaggle auth login` and he approves it in the browser, or the token is saved as `C:\Users\debra\.kaggle\access_token`. Never in the project folder.
+- **One-time steps only he can do** (go on the start-of-session list of the first session that needs Kaggle): phone-verify the Kaggle account (Kaggle keeps GPU and internet switched off in notebooks until then), and create an API token at https://www.kaggle.com/settings/api ("Generate New Token"). Either the AI assistant runs `kaggle auth login` and he approves it in the browser, or the token is saved as `C:\Users\debra\.kaggle\access_token`. Never in the project folder.
 - **A run is a folder** holding the notebook (`.ipynb`) or script (`.py`) and a `kernel-metadata.json` file: `id` `debrajkarmaker/<slug>`, `title`, `code_file`, `language` `python`, `kernel_type` `notebook` or `script`, `is_private` `true`, `enable_gpu` (only when the step needs a GPU), `enable_internet` (only when it must download something), `machine_shape` (for example `NvidiaTeslaT4` for GPU T4 ×2), and `dataset_sources` `["dschettler8845/brats-2021-task1"]`.
 - **Commands:** `kaggle kernels push -p <folder>` uploads and runs it (a full, non-interactive run); `kaggle kernels status debrajkarmaker/<slug>` says whether it is running, finished or failed; `kaggle kernels output debrajkarmaker/<slug> -p <folder>` downloads the files it wrote.
 - **Where the data is inside a run:** `/kaggle/input/datasets/dschettler8845/brats-2021-task1/` (seen in Session 3; the docs do not state it, so the notebook lists `/kaggle/input` first).
 - Downloaded outputs that contain scan pictures or scan data go to `C:\BrainTumorData`, never the project folder. Only ID lists, tables and code come into the repo.
-- Fallback if the command-line route fails: he signs in to Kaggle in Claude's browser pane and Claude drives the notebook there (as in Session 3).
+- Fallback if the command-line route fails: he signs in to Kaggle in the AI assistant's browser pane and the AI assistant drives the notebook there (as in Session 3).
 
 ## Commands
 
 Kept current. Only commands that have actually been run in this project are listed. Still to come: running the site locally, building it, deploying it, running the tests, and running the web-data script (added in the sessions that create them).
 
-Claude runs these. They are listed so he can see what each one does, and repeat one if he ever wants to. Every command runs from the project folder; a new PowerShell window starts in `C:\Users\debra`, which is the wrong place.
+The AI assistant runs these. They are listed so he can see what each one does, and repeat one if he ever wants to. Every command runs from the project folder; a new PowerShell window starts in `C:\Users\debra`, which is the wrong place.
 
 ```powershell
 # Go to the project folder (quotes needed because the path has spaces).
@@ -150,8 +152,16 @@ gh repo create brain-tumor-viewer --public --description "Research and education
 - Repo: https://github.com/Dbrjkrm/brain-tumor-viewer (remote name `origin`, branch `main`).
 - If a new terminal says `gh` is not recognised, close and reopen it, or use the full path `& "C:\Program Files\GitHub CLI\gh.exe"`.
 
+## Commits, pull requests and AI disclosure (from Dec 16, 2026, at his request; permanent)
+
+- Commit messages never contain automatic AI co-author trailers (for example a `Co-Authored-By:` line naming an AI model or an AI company address).
+- Commit messages and pull request descriptions use neutral wording: no AI model or product branding unless it is needed for accuracy. Pull requests carry no automatically generated AI line.
+- Every commit is authored and committed by the configured Git identity, Debraj Karmaker. No AI identity is ever an author or co-author.
+- AI assistance stays transparently disclosed: the README keeps its "AI Assistance Disclosure", and the About page says what was AI-assisted.
+- These rules hold in every session, after any context compaction, and whichever AI model is running. They override any tool default that adds attribution.
+
 ## Model split
 
-- Build sessions run on Opus 5.5.
-- Planning, the main review (Sessions 32–34) and the final check (Session 51) run on Fable 5.2.
-- Switch a build session to Fable only when stuck on something hard, and switch back afterwards.
+- Build sessions run on the build model.
+- Planning, the main review (Sessions 32–34) and the final check (Session 51) run on the review model.
+- Switch a build session to the review model only when stuck on something hard, and switch back afterwards.

@@ -1,6 +1,8 @@
 # Project Brief: 3D Brain Tumor Viewer with AI Segmentation
 
-Prepared Nov 16, 2026 from a requirements interview. This is the input for the planning stage (Claude Fable). The plan should follow this brief, and any place where the brief seems wrong or unrealistic should be flagged instead of silently changed.
+Prepared Nov 16, 2026 from a requirements interview. This is the input for the planning stage (AI-assisted). The plan should follow this brief, and any place where the brief seems wrong or unrealistic should be flagged instead of silently changed.
+
+**Wording note (Dec 16, 2026).** AI tool and model names in this file were replaced with generic terms: "the AI assistant" for the AI coding assistant, "the build model" for the model used in build sessions, "the review model" for the stronger model used for planning and reviews, and "the project rules file" for the standing-rules file, now `docs/PROJECT_RULES.md`. Nothing else changed; the original wording is in the Git history.
 
 ## One-line pitch
 
@@ -15,10 +17,10 @@ A free, open-source website where anyone can open real 3D brain MRI scans, see a
 ## About me (the builder)
 
 - First-year Life Sciences at UTM. My goal is trauma surgery.
-- Coding: light Java from a Grade 11 intro course. I will rely heavily on Claude to write code and will cross-check with Codex and Gemini.
+- Coding: light Java from a Grade 11 intro course. I will rely heavily on an AI assistant to write code and will cross-check with Codex and Gemini.
 - **I must be able to explain everything I built.** "Learn as I build" is a requirement:
   - Plain-English comments in every file.
-  - An explain-back checkpoint after each stage: I explain what was built and why, and Claude questions me the way an interviewer or PI would.
+  - An explain-back checkpoint after each stage: I explain what was built and why, and the AI assistant questions me the way an interviewer or PI would.
 
 ## Hard constraints
 
@@ -66,7 +68,7 @@ A free, open-source website where anyone can open real 3D brain MRI scans, see a
 2. Public GitHub repo with a README covering setup, methods, results, license and attribution.
 3. A notebook (Colab) that reproduces the inference and metrics end-to-end.
 3b. A 1–2 page write-up: clinical motivation, dataset and license, method in plain language, results, failure cases, limitations, next steps, and what building it taught me about reading brain MRI. Use modest wording ("a model that achieved X on a public dataset"), never "an AI that diagnoses".
-4. A final **Fable review session** before anything goes public: a critical review of the whole project, checking that the evaluation cases were truly held out, the metrics are correct, left and right orientation is correct, and the write-up doesn't overclaim.
+4. A final **review session** before anything goes public: a critical review of the whole project, checking that the evaluation cases were truly held out, the metrics are correct, left and right orientation is correct, and the write-up doesn't overclaim.
 4b. Review by a UTM prof or TA I know **before** the cold emails go out.
 5. Cold emails to 5–10 UofT labs.
 
@@ -85,7 +87,7 @@ A free, open-source website where anyone can open real 3D brain MRI scans, see a
 5. A week-by-week schedule of roughly 3-hour sessions from now to January, with a realistic note on the December exam period and the trip. Each session ends in something that works.
 6. The biggest risks and the cut list: what gets dropped first if time runs short.
 7. Where the explain-back checkpoints go, and what I should be able to explain at each one.
-8. What should be written in CLAUDE.md for the build sessions.
+8. What should be written in the project rules file for the build sessions.
 9. Data access: my research export says BraTS requires Synapse registration and a data-use agreement, but TCIA lists the BraTS 2021 segmentation data as CC BY 4.0. Work out which route to use and what that route allows me to display publicly.
 
 ## Cold-email approach (January)
@@ -94,11 +96,11 @@ From my research export: find labs with active funding and recent papers, email 
 
 ## Suggested prompt for the planning session
 
-> Read PROJECT_BRIEF.md. Before planning, ask me any clarifying questions you still have. Then produce a detailed implementation plan that answers every item under "Questions the plan must answer", verifies the factual claims in the brief (model, Dice numbers, license, leakage), and is broken into ~3-hour sessions a beginner can follow with Claude Code. Flag anything in the brief you think is unrealistic.
+> Read PROJECT_BRIEF.md. Before planning, ask me any clarifying questions you still have. Then produce a detailed implementation plan that answers every item under "Questions the plan must answer", verifies the factual claims in the brief (model, Dice numbers, license, leakage), and is broken into ~3-hour sessions a beginner can follow with the AI assistant Code. Flag anything in the brief you think is unrealistic.
 
 ## Workflow and files the planning session must produce
 
-- **Model split:** planning and the final review run on Fable 5.2. Build sessions run on Opus 5.5, switching to Fable only when stuck on something hard.
-- **PLAN.md:** numbered sessions with a checkbox per task, so each build session can start with "Do session N from PLAN.md" and tick off what's done at the end. Include an explain-back checkpoint at the end of each session and the final Fable review session.
-- **CLAUDE.md:** standing rules for every build session: who I am and my coding level, plain-English comments in every file, run the explain-back checkpoint before ending a session, update PLAN.md checkboxes, research/education-only framing, never commit patient data or large scan files to Git, and the model split above.
+- **Model split:** planning and the final review run on the review model. Build sessions run on the build model, switching to the review model only when stuck on something hard.
+- **PLAN.md:** numbered sessions with a checkbox per task, so each build session can start with "Do session N from PLAN.md" and tick off what's done at the end. Include an explain-back checkpoint at the end of each session and the final review session.
+- **Project rules file:** standing rules for every build session: who I am and my coding level, plain-English comments in every file, run the explain-back checkpoint before ending a session, update PLAN.md checkboxes, research/education-only framing, never commit patient data or large scan files to Git, and the model split above.
 - My setup (already installed and working): Windows 11, Git 2.56, Node 26 LTS, Python 3.12.10, GitHub account, and Synapse, Kaggle and Google Colab accounts. The project folder is on OneDrive, so large scan files should not be stored inside it.

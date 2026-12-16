@@ -2,7 +2,7 @@
 # Each line is a pattern. Any file or folder matching a pattern is invisible to Git.
 # Lines starting with # are comments like this one.
 # This file matters for the project's data rules: scan files and model weights
-# must never end up in this repo (see "Data rules" in CLAUDE.md).
+# must never end up in this repo (see "Data rules" in docs/PROJECT_RULES.md).
 
 # --- Brain scans: never commit these ---
 # NIfTI scan files (the format BraTS uses), plain and compressed.
@@ -44,4 +44,3 @@ __pycache__/
 # --- Clutter made by Windows and by tools on this laptop only ---
 Thumbs.db
 desktop.ini
-.claude/settings.local.json

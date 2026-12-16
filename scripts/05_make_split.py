@@ -9,7 +9,7 @@
 #
 # How it fits the project: Session 5, Half B. PLAN.md section 5.3. These lists are committed to Git
 # BEFORE any model is run on them, so their commit date proves they were not adjusted after results.
-# Once results exist they are never edited (CLAUDE.md, Rigor rules).
+# Once results exist they are never edited (docs/PROJECT_RULES.md, Rigor rules).
 #
 # How the split works:
 #   - Only new_in_2021 cases are eligible (leakage checks A and B, Sessions 4 and 5).

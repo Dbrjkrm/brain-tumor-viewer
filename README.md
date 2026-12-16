@@ -19,7 +19,7 @@ The model will be evaluated on cases it has never seen, and the results will be 
 
 - [PLAN.md](PLAN.md): the session-by-session plan and the session log.
 - [PROJECT_BRIEF.md](PROJECT_BRIEF.md): the original brief.
-- [CLAUDE.md](CLAUDE.md): the standing rules for the AI-assisted build sessions.
+- [docs/PROJECT_RULES.md](docs/PROJECT_RULES.md): the standing rules for the AI-assisted build sessions.
 
 ## Data
 
@@ -29,6 +29,10 @@ This repository contains **no scan files**. The scans come from the public BraTS
 
 The code in this repository is under the [MIT License](LICENSE). That licence covers the code only, not the scans, which keep their own licence.
 
+## AI Assistance Disclosure
+
+AI Assistance Disclosure: This project was developed with the assistance of artificial intelligence tools.
+
 ## Author
 
-Debraj Karmaker. This is an independent personal project, built with AI assistance (Claude). The About page of the finished site will say exactly what was AI-assisted.
+Debraj Karmaker. This is an independent personal project, built with AI assistance. The About page of the finished site will say exactly what was AI-assisted.
