@@ -46,3 +46,27 @@ Loaded with `slicer_scripts/load_case.py` (T1c scan; reference outline filled; m
 - Show axial slices in radiological convention, with "L" and "R" labels on screen.
 - For BraTS2021_00106 (or the cases chosen in Session 18), show the tumor on the same side of the screen as Slicer does, and confirm the side in code from the header, as in 2.1.
 - Repeat on a second case whose tumor is on the patient's left.
+
+## 4. The website (Session 18, Dec 18, 2026)
+
+**Setting.** NiiVue 0.69.0, `isRadiologicalConvention: true`, orientation letters on (`site/src/main.js`). NiiVue's own default is the opposite (neurological), so this setting must never be removed. NiiVue writes one letter on the left edge of each 2D view (R or L) and one at the top (S or A); with radiological convention the axial and coronal views show **R** on the screen's left.
+
+**Pictures are kept out of the repo.** Screenshots of the viewer show a brain, so they are saved in `C:\BrainTumorData\figures\` and described here in words.
+
+### 4.1 Case 1: BraTS2021_00106 (tumor on the patient's right)
+
+- **Same point as Slicer.** The viewer's crosshair was placed at Slicer's tumor centre, (−92.9, 123.3, 97.2) mm; reading it back gave the same numbers.
+- **Picture against picture.** Viewer (`session18_BraTS2021_00106_viewer_at_tumor_centre.jpg`) and Slicer (`session09_BraTS2021_00106_slicer_Red.png`), axial view, same slice: in both the tumor fills the **screen-left** half, the front of the head is at the top, and the shape matches (a large swelling reaching backward, the tumor core near the front, beside the midline). The viewer shows "R" on the screen's left.
+- **Measured, not just seen.** Clicking the screen-left half of the axial view read x = −67.8 mm; the screen-right half read x = −165.8 mm (same row). Larger x is further toward the patient's right, and this brain's centre is at x = −118.5 mm, so the screen's left is the patient's right: radiological convention. The coronal view gave the same two x values.
+
+### 4.2 Case 2: BraTS2021_00107 (tumor on the patient's left)
+
+Chosen by a rule fixed before looking at any picture: the lowest-numbered seen case with at least 90% of its reference whole tumor on the patient's left of the grid's middle (00107: 100%). Its five files were fetched from the Kaggle copy and match their recorded fingerprints; its reference outline is identical, voxel for voxel, to the copy saved by the Session 10 run.
+
+- **Header (`scripts/09_tumor_side.py BraTS2021_00107`):** codes L, P, S; brain centre (−118.6, 104.6, 72.7) mm; tumor centre (−155.7, 126.5, 88.1) mm; 0.0% of tumor voxels on the patient's right; **tumor on the patient's LEFT**, 37.1 mm from the midline.
+- **3D Slicer 5.12.4 (`slicer_scripts/load_case.py BraTS2021_00107`):** tumor centre read as (−155.7, 126.5, 88.1) mm, the same as our code; axial screen-right = RAS (−1, 0, 0), so radiological; the axial picture (`session09_BraTS2021_00107_slicer_Red.png`) shows the tumor on the **screen's right**.
+- **Website:** crosshair placed at (−155.7, 126.5, 88.1) mm and read back unchanged; the axial and coronal views (`session18_BraTS2021_00107_viewer_at_tumor_centre.jpg`) show the tumor on the **screen's right**, with "R" on the screen's left, as in Slicer. Measured: screen-left half x = −85.2 mm, screen-right half (on the tumor) x = −162.2 mm, against a brain centre of −118.6 mm.
+
+### 4.3 Result
+
+On two cases with tumors on opposite sides, the website, 3D Slicer and the file header agree: the website shows the patient's right on the screen's left (radiological convention). **Still to do:** Debraj's own check by eye (2.3), and the same check on the published demo cases once they exist (Session 20).

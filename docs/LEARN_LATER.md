@@ -143,3 +143,19 @@
 1. With only TC switched on, what colour does a voxel with label 4 get in the single view, and why?
 2. In "both, compared" for ET, what does an orange voxel mean about the model?
 3. Why count voxels to check the viewer, instead of just looking at the picture?
+
+## Session 18: left and right, proven (Dec 18, 2026)
+
+**Main ideas**
+- NiiVue's default is neurological convention (patient's left on screen left). One setting switches it to radiological, which matches 3D Slicer and radiology practice.
+- The proof uses three independent sources that must agree: the file header (our code), 3D Slicer, and the website, on two cases with tumors on opposite sides.
+- "Measured, not just seen": clicking the left and right halves of the screen and reading the x position in mm shows which side of the screen is the patient's right.
+- The second case was chosen by a rule written before looking, so it was not picked because it "looked right".
+
+**Files to read**
+- `docs/ORIENTATION.md` sections 4.1 to 4.3, `site/src/main.js` (the `new Niivue({...})` options)
+
+**Questions to answer later (no notes)**
+1. Why test two cases with tumors on opposite sides, instead of one case twice?
+2. A brain's centre is at x = −118.6 mm and a click reads x = −85.2 mm. Which side of the patient is that point on?
+3. If someone deleted `isRadiologicalConvention: true`, what would visitors see wrongly, and which check would catch it?

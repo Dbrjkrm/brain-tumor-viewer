@@ -6,7 +6,8 @@
 // Session 16: one T1c scan in four linked views (axial, coronal, sagittal, 3D).
 // Session 17: the AI outline and the expert-approved reference outline, region
 //   switches (WT, TC, ET), a "both, compared" view, and an opacity slider.
-// Case: BraTS2021_00106, a SEEN case, for development only (never published).
+// Session 18: radiological convention (patient's left on screen right).
+// Cases: seen cases (00106 by default), for development only (never published).
 // NiiVue version: 0.69.0 (functions checked against its own type definitions).
 // =============================================================================
 
@@ -15,7 +16,10 @@ import { Niivue, NVImage, SLICE_TYPE, MULTIPLANAR_TYPE, SHOW_RENDER } from "@nii
 // ---- Where the files come from ------------------------------------------------
 // "/local-data/" only exists on the development server (see vite.config.js);
 // it reads from C:\BrainTumorData\web_dev.
-const CASE_FOLDER = "/local-data/BraTS2021_00106";
+// During development the case can be chosen in the address, for example
+// http://localhost:5173/?case=BraTS2021_00107 (the case picker is Session 19).
+const CASE_ID = new URLSearchParams(window.location.search).get("case") || "BraTS2021_00106";
+const CASE_FOLDER = `/local-data/${CASE_ID}`;
 
 // ---- The three regions, built from the label values 0, 1, 2, 4 ---------------
 // Same rule as evaluation/metrics.py: WT = {1, 2, 4}, TC = {1, 4}, ET = {4}.
@@ -47,8 +51,14 @@ const controls = document.getElementById("controls");
 const legendList = document.getElementById("legend");
 
 // ---- The viewer ------------------------------------------------------------------
+// isRadiologicalConvention: show the patient's left on the screen's RIGHT in
+// the axial and coronal views, as radiologists and 3D Slicer do (Session 18;
+// proof in docs/ORIENTATION.md). NiiVue's own default is the opposite
+// ("neurological": patient's left on screen left).
 const viewer = new Niivue({
   backColor: [0, 0, 0, 1],
+  isRadiologicalConvention: true,
+  isOrientationTextVisible: true,
   multiplanarShowRender: SHOW_RENDER.ALWAYS,
   multiplanarLayout: MULTIPLANAR_TYPE.GRID,
   show3Dcrosshair: true,
@@ -167,6 +177,7 @@ function writeLegend(source, regions) {
 
 // ---- Start-up --------------------------------------------------------------------
 async function start() {
+  if (!/^BraTS2021_\d{5}$/.test(CASE_ID)) throw new Error("unknown case name " + CASE_ID);
   await viewer.attachTo("viewer-canvas");
   await viewer.loadVolumes([{ url: `${CASE_FOLDER}/t1c.nii.gz`, colormap: "gray" }]);
 
@@ -199,10 +210,10 @@ async function start() {
   // Development only (removed from built sites): let testing tools count the
   // coloured voxels, to check them against the Python scoring code.
   if (import.meta.env.DEV) {
-    window.btvForTesting = { displayLayer, aiLabels, referenceLabels };
+    window.btvForTesting = { viewer, displayLayer, aiLabels, referenceLabels };
   }
   statusLine.textContent =
-    "Seen case BraTS2021_00106 (development only; this case is not shown publicly).";
+    `Seen case ${CASE_ID} (development only; this case is not shown publicly).`;
 }
 
 // If anything fails (file missing, grids differ, bad labels, no WebGL), say so
