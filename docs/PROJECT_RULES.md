@@ -34,6 +34,14 @@ If time runs out, stop the building early enough to do the explain-back. A sessi
 
 Do not run ahead into later sessions, and do not add features that are not in PLAN.md. If something in PLAN.md turns out to be wrong, say so, propose the change, and record it in the Session log once he agrees.
 
+## Temporary exception: Dec 2026 catch-up (approved by him on Dec 18, 2026; ends when the catch-up ends)
+
+- **One-time exception:** during the Dec 18–22, 2026 catch-up, a session's building work can be finished without its explain-back. The AI assistant gives a short plain summary after each session and adds study notes and questions to `docs/LEARN_LATER.md` instead.
+- **Parked, not cancelled:** Full Checkpoints 1–4, Sessions 23–25, every "Explain today in three sentences" box, the by-hand paper exercises and the paragraphs he writes in his own words. They stay unticked and are listed in PLAN.md section 8 under "Parked learning".
+- The project is not shown to professors, TAs or labs until the parked learning and the main review (Sessions 32–34) are done.
+- Sessions 7–10 use cases from `seen_sanity.csv`, not the locked test set, because PLAN.md had a locked-test case scored in Session 8, before the metric rules are written in Session 11.
+- Every other rule in this file still applies. The exception ends when the catch-up ends; full details are in PLAN.md's catch-up block.
+
 ## Pace (from Dec 18, 2026, at his request)
 
 - There is no hard deadline. This is a personal project, not a school assignment, and nothing happens if a date is missed.
