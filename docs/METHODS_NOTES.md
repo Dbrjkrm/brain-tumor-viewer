@@ -183,6 +183,41 @@ These 20 cases are BraTS 2018 training cases: the model learned from these exact
 
 ---
 
+## 7. How the 8 demo cases are chosen (approved by Debraj on Dec 18, 2026, before any locked-test case was run)
+
+Written before any locked-test case has been run, so the choice cannot be steered by how the cases look or score. Turns PLAN.md 5.7 into exact steps. It is applied once, by a script, to `results/metrics_per_case.csv` (Session 14). Every step's output is saved.
+
+**Step 1. Which cases may be chosen.**
+- Locked-test cases with a complete result for all three regions.
+- Only cases with `source_in_tcia` = `yes` in `data_lists/case_status.csv`, that is, cases that came from a named TCIA collection with its own citation: 251 of the 399 (ACRIN-FMISO-Brain 2, CPTAC-GBM 15, UCSF-PDGM 119, UPENN-GBM 115). Reason: each displayed case must cite its own source collection (U7), and the other 148 (`Collection1`, `Collection3`, `Collection 5`, `Collection 7`, `UCSF-PDGM_Additional`, `UPENN-GBM_Additional`) have no TCIA collection to cite (U15, which would block publishing). This is decided now, before results, so it cannot favour good or bad cases. It is a limitation: the demo cases come from four of the source groups only.
+- `BraTS2021_00495` is excluded, because it was looked at (in pictures) in Session 3, before the lists existed.
+
+**Step 2. One score per case.** The case score is the mean of its three Dice values (WT, TC, ET), computed under `docs/METRIC_RULES.md` (so a correctly absent ET counts as 1 and a missed or false-alarm ET as 0).
+
+**Step 3. Ties.** Whenever two cases are equally good for a slot, the one with the lower case number (`BraTS2021_xxxxx`) is taken. **One person once:** a case is skipped if a case from the same patient (`patient_id`) has already been taken.
+
+**Step 4. A shortlist of 12, in four groups of 3**, filled in this order (a case can only be in one group):
+1. **Typical (near the middle):** the 3 cases whose score is closest to the median case score of all eligible cases.
+2. **Good (top quarter):** the 3 cases whose score is closest to the 87.5th percentile of case scores, the middle of the top quarter. (Not the 3 best: the very best cases would make the model look better than it usually is.)
+3. **Clear failures of different kinds (bottom tenth):** among cases at or below the 10th percentile of case score, each case's *weakest region* is the region with its lowest Dice (ties: WT, then TC, then ET). The case is an **under-call** if the model marked fewer voxels than the reference in that region (including a complete miss), and an **over-call** if it marked more (including marking a region the reference does not have). Picks: the lowest-scoring under-call, the lowest-scoring over-call, then the next-lowest case of either kind. If the bottom tenth holds only one kind, the 3 lowest are taken and this is stated.
+4. **Variety:** (a) the case with the smallest reference whole tumor (fewest WT voxels); (b) the case with no enhancing tumor in the reference whose score is closest to the median of such cases; (c) the case with the largest reference whole tumor. If no eligible case lacks an enhancing tumor, (b) becomes the second-smallest whole tumor, and this is stated.
+
+**Step 5. Check by eye, then the final 8.** Each of the 12 is opened in 3D Slicer with both outlines (Session 14). A case is dropped only for a problem with the files themselves (for example a damaged scan, scans not lined up with each other, or an outline obviously belonging to a different scan), never because it looks good or bad; the reason is written down. The final 8 are the first two remaining cases of each group, in the order listed in Step 4. Debraj confirms the final 8.
+
+**Step 6. Record.** The shortlist, every drop with its reason, the final 8, and each case's source collection (for credit, U7 and U15) are saved in `results/demo_cases.csv` and described on the Methods page.
+
+---
+
+## 8. Scoring code and its checks (Session 12, Dec 18, 2026)
+
+- **HD95** is implemented in `evaluation/metrics.py` (`edge_voxels`, `hd95`, `score_region`) exactly as `docs/METRIC_RULES.md` section 3 defines it, with the empty-region rules of section 4. scipy 1.18.1 (`ndimage.binary_erosion`, `ndimage.distance_transform_edt`) on the laptop.
+- **Tests** (`evaluation/test_metrics.py`, 14 in total, all pass): identical shapes give HD95 0; two single voxels 3 voxels apart give 3 mm, and 6 mm with 2 mm voxels; a 10-voxel cube shifted by 2 gives Dice 0.8 (worked by hand) and the same HD95 as a slow brute-force version that measures every pair of edge points (also with unequal voxel sizes); two irregular random shapes match the brute-force version; a solid 4 × 4 × 4 cube has 56 edge voxels; the four empty-region rules; the penalty is 373.128 mm.
+- **Cross-check with MONAI** (Kaggle run `btv-12-monai-check`, `results/pipeline_checks/session12_monai_check.json`): on the first 5 seen cases (15 regions, all present in both outlines), our `metrics.py` as committed (SHA-256 `2de9cd8c…`) and MONAI 1.4.0's `compute_dice` and `compute_hausdorff_distance(percentile=95, directed=False)` agree to within 3 × 10⁻⁸ in Dice and 6 × 10⁻⁵ mm in HD95 (MONAI calculates in 32-bit numbers, which explains the last digits).
+- **Scoring a whole run:** `scripts/score_run.py` scores every case in a frozen list, stops if a prediction and its reference are not on the same grid, and records any missing case. On the 20 seen cases (`results/seen_sanity/metrics_per_case.csv`; optimistic, not the result) every case scored; HD95 was mostly 1–12 mm, with a WT outlier of 46.8 mm (`01480`) and the 373.13 mm penalty for the two ET false alarms.
+- **Dry run:** the batch script (`kaggle/run_cases_template.py`) was first run on the 20 seen cases in Session 10 (PLAN.md asked for 5), with every check passing, before it was used on the locked test set.
+
+---
+
 ## Limitations (notes for the Limitations section, Session 27)
 
 - **The full evaluation runs on the Kaggle copy** of the BraTS 2021 training data (`docs/DATA_ACCESS.md` 8.4), not on files downloaded from TCIA. Only the 8 demo cases are compared value by value with TCIA's own files (Session 14). The checksum comparison of the whole Kaggle copy with TCIA's list is a secondary check, because TCIA said Aspera checksums "have occasionally been unreliable". (Added Nov 19, 2026, at Debraj's request.)

@@ -75,3 +75,36 @@
 1. Why must the pass/fail rules be written down before the results are seen?
 2. If the channel-swap test had NOT changed Dice much, what would that suggest about the pipeline?
 3. Why can the seen-case number never be presented as the project's result, even though it is a real measurement?
+
+## Session 11 (Half B): the metric rules (Dec 18, 2026)
+
+**Main ideas**
+- The rules for scoring were written and approved before any locked-test result existed, so they cannot be bent to make results look better.
+- HD95: how far one outline's edge strays from the other's, in mm, ignoring the worst 5% of edge points. The 95th percentile instead of the maximum stops a few stray voxels from dominating.
+- Empty regions need fixed rules. A miss or false alarm gets Dice 0 and the worst possible HD95 (373.13 mm); correctly absent gets Dice 1 and HD95 0. Leaving such cases out would hide failures.
+- Demo cases are picked by a written rule (typical, good, two kinds of failure, variety), only from cases whose source collection can be credited.
+
+**Files to read**
+- `docs/METRIC_RULES.md`, `docs/METHODS_NOTES.md` section 7
+
+**Questions to answer later (no notes)**
+1. Draw two small shapes on paper and work out their HD95 by hand. Why use the 95th percentile and not the maximum distance?
+2. Why is it dishonest to leave out cases where the model missed a region entirely?
+3. Why are the demo cases chosen "closest to the 87.5th percentile" rather than "the best"?
+
+## Session 12: scoring code, tests, and the big run (Dec 18, 2026)
+
+**Main ideas**
+- Edge voxels, distance maps and percentiles make HD95. The code was tested on shapes with known answers and against a slow brute-force version.
+- Our Dice and HD95 were compared with MONAI's own functions on 5 seen cases and agreed to tiny rounding differences: an independent check that the code does what the rules say.
+- Kaggle only runs the model and saves files; all scoring happens on the laptop with the repo's tested code.
+- The locked-test run checks the frozen list's fingerprint before starting and saves each case as soon as it finishes.
+
+**Files to read**
+- `evaluation/metrics.py` (HD95 part), `evaluation/test_metrics.py`, `scripts/score_run.py`, `kaggle/monai_check_template.py`
+- `docs/METHODS_NOTES.md` section 8
+
+**Questions to answer later (no notes)**
+1. What is an "edge voxel", and why does HD95 measure between edges rather than between all voxels?
+2. Why compare our code with MONAI's if our own tests already pass?
+3. Give an example where Dice is high but HD95 is bad.
