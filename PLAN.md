@@ -412,7 +412,7 @@ Half A
 
 Half B
 - [x] Show one T1c scan in a four-panel layout: axial, coronal, sagittal, 3D (seen case 00106, development only)
-- [ ] Scroll, rotate, zoom. Confirm the crosshair moves all views together (scroll, rotate and the shared crosshair confirmed; zoom not confirmed by the AI assistant's automated mouse: Debraj to try by hand)
+- [x] Scroll, rotate, zoom. Confirm the crosshair moves all views together (confirmed by Debraj by hand, Dec 18, 2026)
 - [ ] Explain today in three sentences
 
 Works when: a real brain is on screen at localhost.
@@ -431,7 +431,7 @@ Works when: any region of either outline can be shown or hidden in every view.
 
 #### Session 18: Sat Dec 5. Left-right proof
 Half A
-- [x] Turn on radiological convention (patient's left on screen right) and on-screen L/R labels (NiiVue shows one side letter per view, "R" on the screen's left)
+- [x] Turn on radiological convention (patient's left on screen right) and on-screen L/R labels (letters on all four edges: "R" on the screen's left, "L" on the right, added at Debraj's request)
 - [x] Compare against the Session 9 Slicer screenshot, for the same case and slice
 
 Half B

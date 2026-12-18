@@ -59,6 +59,13 @@ const viewer = new Niivue({
   backColor: [0, 0, 0, 1],
   isRadiologicalConvention: true,
   isOrientationTextVisible: true,
+  // Letters on all four edges of each 2D view (added Dec 18, 2026, at Debraj's
+  // request): with radiological convention NiiVue puts "R" on the left edge and
+  // "L" on the right edge of the axial and coronal views.
+  showAllOrientationMarkers: true,
+  // A gap between the views, so one view's right-edge letter cannot run into
+  // the next view's left-edge letter (they read as "LP" without it).
+  multiplanarPadPixels: 12,
   multiplanarShowRender: SHOW_RENDER.ALWAYS,
   multiplanarLayout: MULTIPLANAR_TYPE.GRID,
   show3Dcrosshair: true,

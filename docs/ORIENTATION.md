@@ -49,7 +49,7 @@ Loaded with `slicer_scripts/load_case.py` (T1c scan; reference outline filled; m
 
 ## 4. The website (Session 18, Dec 18, 2026)
 
-**Setting.** NiiVue 0.69.0, `isRadiologicalConvention: true`, orientation letters on (`site/src/main.js`). NiiVue's own default is the opposite (neurological), so this setting must never be removed. NiiVue writes one letter on the left edge of each 2D view (R or L) and one at the top (S or A); with radiological convention the axial and coronal views show **R** on the screen's left.
+**Setting.** NiiVue 0.69.0, `isRadiologicalConvention: true`, orientation letters on (`site/src/main.js`). NiiVue's own default is the opposite (neurological), so this setting must never be removed. Letters on all four edges of each 2D view (`showAllOrientationMarkers: true`, added Dec 18, 2026, at Debraj's request; before that NiiVue showed only the left and top letters). With radiological convention the axial and coronal views show **R** on the screen's left and **L** on the screen's right; a 12-pixel gap between views (`multiplanarPadPixels`) keeps one view's letters from running into the next. Checked on case 00107: the tumor (patient's left by the header) sits on the side labelled L in the axial and coronal views.
 
 **Pictures are kept out of the repo.** Screenshots of the viewer show a brain, so they are saved in `C:\BrainTumorData\figures\` and described here in words.
 
@@ -69,4 +69,4 @@ Chosen by a rule fixed before looking at any picture: the lowest-numbered seen c
 
 ### 4.3 Result
 
-On two cases with tumors on opposite sides, the website, 3D Slicer and the file header agree: the website shows the patient's right on the screen's left (radiological convention). **Still to do:** Debraj's own check by eye (2.3), and the same check on the published demo cases once they exist (Session 20).
+On two cases with tumors on opposite sides, the website, 3D Slicer and the file header agree: the website shows the patient's right on the screen's left (radiological convention). **Debraj's check of the viewer by hand (Dec 18, 2026):** zooming, scrolling through slices, moving the crosshair and rotating the 3D view all work. **Still to do:** his Slicer check by eye (2.3), and the same check on the published demo cases once they exist (Session 20).
