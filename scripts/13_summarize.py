@@ -126,7 +126,16 @@ figure, axes = plt.subplots(1, 3, figsize=(12, 3.6), sharey=True)
 bins = np.linspace(0, 1, 21)                                # 20 bins of width 0.05
 for axis, region in zip(axes, REGIONS):
     values = locked[f"dice_{region}"]
-    axis.hist(values, bins=bins, color=BAR, edgecolor="white", linewidth=2)
+    # A thin white edge between bars: a thick one hid bars only 1-3 cases tall,
+    # which are exactly the failures this figure is meant to show (found Dec 18).
+    axis.hist(values, bins=bins, color=BAR, edgecolor="white", linewidth=0.5)
+    low = int((values < 0.5).sum())
+    # One small tick per case below 0.5, so a single failed case is visible even
+    # when its bar is only one case tall.
+    axis.plot(values[values < 0.5], [-4] * low, linestyle="none", marker="|",
+              markersize=8, color=TEXT, clip_on=False)
+    axis.text(0.03, 0.95, f"{low} case{'s' if low != 1 else ''} below 0.5",
+              transform=axis.transAxes, color=TEXT, fontsize=9, va="top")
     axis.set_title(f"{region}  (n = {len(values)}, median {values.median():.3f})",
                    color=TEXT, fontsize=11)
     axis.set_xlabel("Dice (1 = same as the reference outline)", color=MUTED)
@@ -137,6 +146,10 @@ for axis, region in zip(axes, REGIONS):
     axis.grid(axis="y", color="#e6e6e6", linewidth=0.8)
     axis.set_axisbelow(True)
 axes[0].set_ylabel("Number of cases", color=MUTED)
+# One height for all three panels, from the tallest bar in any panel, with a
+# little room below zero for the ticks (the panels share this scale).
+tallest = max(np.histogram(locked[f"dice_{region}"], bins=bins)[0].max() for region in REGIONS)
+axes[0].set_ylim(-8, tallest * 1.08)
 figure.suptitle("Dice per case on the held-out locked test set", color=TEXT, fontsize=12)
 figure.tight_layout()
 figure.savefig(os.path.join(out_folder, "figures", "dice_histograms.png"), dpi=150)

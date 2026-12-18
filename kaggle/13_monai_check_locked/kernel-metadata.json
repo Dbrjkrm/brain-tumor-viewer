@@ -1,0 +1,16 @@
+{
+  "id": "debrajkarmaker/btv-13-monai-check-locked",
+  "title": "btv 13 monai check locked",
+  "code_file": "monai_check.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "debrajkarmaker/btv-12-locked-test"
+  ],
+  "model_sources": []
+}
