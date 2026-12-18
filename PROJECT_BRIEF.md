@@ -1,5 +1,7 @@
 # Project Brief: 3D Brain Tumor Viewer with AI Segmentation
 
+> **Note added Dec 18, 2026.** There is no hard deadline. January 2027 and any other date below are self-set targets that guide the pace. See section 2 of PLAN.md. The rest of this brief is unchanged.
+
 Prepared Nov 16, 2026 from a requirements interview. This is the input for the planning stage (AI-assisted). The plan should follow this brief, and any place where the brief seems wrong or unrealistic should be flagged instead of silently changed.
 
 **Wording note (Dec 16, 2026).** AI tool and model names in this file were replaced with generic terms: "the AI assistant" for the AI coding assistant, "the build model" for the model used in build sessions, "the review model" for the stronger model used for planning and reviews, and "the project rules file" for the standing-rules file, now `docs/PROJECT_RULES.md`. Nothing else changed; the original wording is in the Git history.

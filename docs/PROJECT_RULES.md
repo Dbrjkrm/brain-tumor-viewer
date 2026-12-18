@@ -34,6 +34,12 @@ If time runs out, stop the building early enough to do the explain-back. A sessi
 
 Do not run ahead into later sessions, and do not add features that are not in PLAN.md. If something in PLAN.md turns out to be wrong, say so, propose the change, and record it in the Session log once he agrees.
 
+## Pace (from Dec 18, 2026, at his request)
+
+- There is no hard deadline. This is a personal project, not a school assignment, and nothing happens if a date is missed.
+- The dates in PLAN.md are self-set targets that show how fast to move, so the project does not drag on longer than it needs to. Describe them as targets, not deadlines. If one slips, say so plainly, propose a new date and carry on, without pressure.
+- Never cut rigor or his understanding to hit a date.
+
 ## Code rules
 
 - **Plain-English comments in every file.** A short header at the top saying what the file is for and how it fits the project, and a comment on every block saying what it does and why. Write for someone who has never seen the language.

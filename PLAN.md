@@ -12,7 +12,9 @@ Written Nov 16, 2026 by the planning session (AI-assisted) from PROJECT_BRIEF.md
 
 A free, open-source website where anyone can open 8 real brain MRI cases, see an AI model's outline of the tumor in 3D and in slices, and compare it to the expert-approved outline. The model is a pretrained one (not trained by me), evaluated on several hundred cases it has never seen, with Dice and HD95 reported honestly, including failures. Research and education only, not for diagnosis.
 
-## 2. Fixed dates
+## 2. Target dates (a pace guide, not deadlines)
+
+**No hard deadline (Debraj, Dec 18, 2026).** This is a personal project he wants to do, not a school assignment, and nothing happens if a date is missed. The dates in this file, including Jan 31, 2027, are self-set targets. They show how fast to move so the project does not drag on longer than it needs to. If a date slips, move it and carry on. Never cut rigor or understanding to hit one. Only outside dates, such as exams and travel, are truly fixed.
 
 | Dates | What happens |
 |---|---|
@@ -23,8 +25,10 @@ A free, open-source website where anyone can open 8 real brain MRI cases, see an
 | Dec 23 – Jan 9 | Thailand. Zero planned work |
 | Sun Jan 10 – Sun Jan 31 | Review fixes, MedMNIST warm-up, stretch goal (if chosen), polish, write-up, full checkpoints |
 | Thu Jan 28 | Short final check |
-| Sun Jan 31 | Done |
+| Sun Jan 31 | Target finish (self-set; can move) |
 | Feb 1 – 14 | Outreach (checklist in section 9; outside the build scope) |
+
+**Changed Nov 30, 2026 (Debraj's decision): exams come first.** All project work is paused from Nov 21 until exams end on Fri Dec 18 (MAT135 make-up test Fri Dec 4; CHM110 last). Nothing from Session 6 onward is done yet. Catch-up is Sat Dec 19 – Tue Dec 22, full days at home: Sessions 6–18 (see the block before Session 31). Sessions 19–34 move to January and are re-planned at Session 35 (Jan 10). Jan 31 was always a self-set target, not a real deadline; finishing in early-to-mid February is fine. Grades come before this project.
 
 Session shape: 1 hour, split into Half A and Half B (30 minutes each, around Fajr). Each half ends at a natural stopping point. On days with 1.5–2 hours, use the extra time on the "If you have extra time" list in section 8, or start the next session's Half A.
 
@@ -152,10 +156,10 @@ Dice and HD95 for WT, TC and ET, per case. Reported as mean ± SD (as the brief 
 
 ### 5.10 The stretch goal (fine-tuning)
 
-**Does it fit in January with the Jan 31 deadline?** A small version fits, on two conditions: the site was feature-complete by Dec 19 (or within two sessions of it), and the main review produced at most three sessions of must-fix work.
+**Does it fit in January with the Jan 31 target?** A small version fits, on two conditions: the site was feature-complete by Dec 19 (or within two sessions of it), and the main review produced at most three sessions of must-fix work.
 
 - **Decision date: Wed Jan 13**, after the review fixes are triaged. **Latest safe date to say yes: Fri Jan 15.**
-- **Hard stop: Sun Jan 24.** If there is no finished, checked comparison by then, the stretch goal leaves v1 and is not mentioned in the write-up except as a next step.
+- **Planned stop: Sun Jan 24 (a scope limit, so the project does not drag on; it moves if the schedule moves).** If there is no finished, checked comparison by then, the stretch goal leaves v1 and is not mentioned in the write-up except as a next step.
 - **What "small version" means:** fine-tune the pretrained model for a few epochs on the development pool, then compare it to the baseline on the same locked test set, case by case. Report it whatever the outcome, including "no improvement".
 - If the answer on Jan 13 is no, Sessions 37–40 become the polish track instead.
 
@@ -475,6 +479,8 @@ Works when: a public URL shows the viewer.
 
 ### Stage 5: Exam period (light work, no new concepts)
 
+**Paused Nov 30, 2026: no project work until Dec 19. Sessions 22–30 below are not done on their dates; they move to January.**
+
 #### Session 22: Thu Dec 10. FULL CHECKPOINT 4: the viewer
 PI questions:
 - [ ] What happens, step by step, between someone opening the link and seeing a brain?
@@ -512,6 +518,17 @@ PI questions:
 
 #### Session 30: Fri Dec 18 (last exam, optional)
 - [ ] Optional: check the clean notebook run reproduced `summary.json` (small differences are expected; the bundle is documented as non-deterministic. Note the size of the difference)
+
+### Catch-up block: Sat Dec 19 – Tue Dec 22 (added Nov 30, 2026; replaces Sessions 31–34 on these dates)
+
+Full days at home, about 4–5 one-hour sessions a day with real breaks. Stop at a session boundary if understanding falls behind; explain-backs still decide whether a session counts as done. The sessions themselves are unchanged; only their dates move.
+
+- **Sat Dec 19: re-entry and running the model.** Session 6 (Full Checkpoint 1, done cold on purpose), Buffer B1 (Aspera test, secondary checksum comparison), Session 7, Session 8, Session 9
+- **Sun Dec 20: prove it, then evaluate.** Session 10, Session 11 (Full Checkpoint 2, then metric rules before any results), Session 12 (launch the big Kaggle run; take a break while it runs, about 1–2 hours), Session 13
+- **Mon Dec 21: demo cases and first pixels.** Session 14, Session 15 (Full Checkpoint 3), Session 16, Session 17
+- **Tue Dec 22: lighter, the day before the flight.** Session 18; then from Session 34: commit and push everything, and write the "where I left off" note for Jan 10. Session 19 only if there is energy left
+
+Moves to January (re-planned at Session 35): Sessions 19–30 (case picker, pages, deploy, Checkpoint 4, Results & Methods text, README, reproducibility notebook), Session 31 (Checkpoint 5) and the three main reviews (Sessions 32–34). Proposed to make room: cut the stretch goal (Sessions 38–45); decide at Session 35.
 
 #### Session 31: Sat Dec 19. FULL CHECKPOINT 5 and feature-complete pass
 Half A
@@ -643,7 +660,7 @@ If no stretch: failure-analysis checkpoint:
 - [ ] Explain today in three sentences
 
 #### Buffer B5: Sun Jan 24
-- [ ] Stretch hard stop: if the comparison is not finished and checked, remove it from v1 today
+- [ ] Stretch planned stop (moves if the schedule moves): if the comparison is not finished and checked, remove it from v1 today
 
 #### Session 48: Mon Jan 25. Write-up draft
 - [ ] Debraj drafts the 1–2 page write-up himself from the docs: motivation, dataset and licence, method in plain language, results, failure cases, limitations, next steps, what he learned about reading brain MRI
@@ -675,7 +692,7 @@ If no stretch: failure-analysis checkpoint:
 - [ ] Tag `v1.0` on GitHub. Check the live link, the README link, the notebook link and the PDF in a private browser window
 - [ ] One-page CV has the project line and link
 
-#### Sun Jan 31: Done. Last buffer if needed.
+#### Sun Jan 31: Target finish (self-set; can move). Last buffer if needed.
 
 ---
 
@@ -720,3 +737,5 @@ Add one line per session: date, session number, what got done, anything carried 
 - **Nov 18, 2026, Session 4 (run on the build model; one day ahead of the plan's Thu Nov 19).** Started with the repeated Session 3 explain-back: **passed**, with one correction (he described opening a case but missed Session 3's main job, checking the Kaggle copy, and its real risk, that the copy may not be identical to TCIA's files); his follow-up answer was right ("anyone can upload anything to Kaggle and name it anything"). Done: project virtual environment `.venv` with pandas 3.1.1, openpyxl 3.1.5, numpy 2.5.5 (first pip try timed out on the connection; worked with `--timeout 60 --retries 5`); scripts `04_look_at_mapping.py`, `04_count_by_earliest_year.py`, `04_check_repeat_scans.py`, `04_make_case_status.py`; `data_lists/case_status.csv` (1,251 cases: `seen_2018` 285, `in_earlier_year_not_2018` 80, `new_in_2021` 886; 1,133 patients, 768 of them in the unseen pool) and `data_lists/README.md`. Findings: the mapping file holds exactly the 1,251 training cases plus 4 BraTS 2020 IvyGAP cases not in 2021; 285 cases in 2018 matches the model's 285 training cases; no case skips a year; no empty year cells. **Correction to an earlier record:** Session 2 recorded the mapping file as 2,040 case rows; it has 1,255 data rows (Session 2 counted Excel's formatted area); fixed in `docs/DATA_ACCESS.md` 8.3, file fingerprint unchanged. **Plan changes agreed with Debraj:** (1) 118 patients have two scans (BraTS 2023 names end `-000` and `-001`; the official BraTS 2023 submission page defines the 5 digits as the case ID and the 3 as the timepoint); `case_status.csv` gets a `patient_id` column and the status is decided per patient (any scan in 2017–2020 marks all of that patient's scans); Debraj asked for a Local ID and Site No check first: Site No and Cohort match for all 118 pairs, but Local ID is `N/A` for every private case, so it could not confirm the pairing; the evidence is the official naming rule; (2) the patient rule removed **0** cases from the unseen pool (all 236 two-scan cases are new in 2021); (3) Session 5 splits by patient, keeping both scans of a person on the same side. Carried over: send the TCIA helpdesk email; Kaggle phone verification and API token (start of B1); Aspera test and checksum comparison (B1). **Explain-back passed.** Weak point to revisit at Checkpoint 1: on why the `patient_id` column matters when it changed nothing, he said it is proof the check ran (a fair second reason); the main reason is the Session 5 split, so one person cannot be in both the locked test set and the development pool or be counted twice. Solid: the three statuses and why leakage fakes good results; named a real risk (a wrong mapping file); the four scan types and the label values 0, 1, 2, 4 all correct at the start of the session; "photo" slip gone.
 - **Nov 18, 2026, after Session 4 (two updates from Debraj).** (1) **TCIA helpdesk email sent** by Debraj on Nov 18, 2026, from his university email account, with small edits to the draft ("converted to 8-bit" wording; numbered questions). Recorded in `docs/DATA_ACCESS.md` section 10 and `docs/TCIA_HELPDESK_EMAIL.md`. **Waiting on TCIA's reply** (open items U4, U6, U7); site launch waits on it, the build does not. (2) **Kaggle API token** saved by Debraj at `C:\Users\debra\.kaggle\access_token` (outside the repo; never printed). The AI assistant installed the Kaggle command-line tool in `.venv` (`kaggle` 2.2.5, plus `six` 1.17.0, which kaggle needs but did not install itself) and confirmed the login with two read-only commands: the dataset's three archives are listed at the recorded sizes, and `kernels list --mine` shows the Session 3 notebook under Debraj's account. The first box of Buffer B1 is ticked early. Still carried over: Kaggle phone verification (GPU and internet stay off until then); Aspera test and checksum comparison (B1).
 - **Nov 19, 2026, Session 5 (run on the build model; one day ahead of the plan's Fri Nov 20).** **Updates first, from Debraj:** (1) Kaggle phone verification done by him, confirmed today; Session 3 Half A's first box ticked, B1 start list and the project rules file updated; no GPU run done (Session 7 is the first). (2) TCIA replied (Tracy Nolan, TCIA Support Team, ticket TH-60610); reply and Debraj's follow-up recorded word for word in `docs/DATA_ACCESS.md` 10.1 and 10.2. U7 closed (cite each case's source collection from TCIA's mapping table, plus the BraTS papers); U4 and U5 note that Aspera checksums "have occasionally been unreliable"; U6 still open (not answered; his follow-up asks again); new U15 (cases with no TCIA source collection to cite). **TCIA said the first email read as AI-written. From now on Debraj writes all outside emails himself; the AI assistant only checks the facts** (added to the project rules file). **Plan changes agreed with Debraj today:** (a) the 8 demo cases are downloaded straight from the TCIA package and only those files are displayed; Kaggle is for compute only; each of the 8 is compared value by value with its Kaggle copy (Session 14); (b) the Kaggle-vs-TCIA checksum comparison (B1) becomes a secondary check and U4/U5 no longer block launch; the 3D Slicer check by eye (Session 14) is the main check; Limitations note added to `docs/METHODS_NOTES.md`: the full evaluation runs on the Kaggle copy and only the 8 demo cases are compared with TCIA's files; (c) Debraj emails UTM Library's copyright office himself this week (U16); Session 21 creates the data repo only if the reply raises no objection (an explicit yes is not needed); no reply by Session 21 does not count as no objection, so the placeholder fallback is used until a reply comes; if no reply a week after sending, he sends one follow-up himself; (d) the Kaggle copy is credited as compute data (`docs/DATA_ACCESS.md` 3.5); (e) the outside "BraTS 2018 TCGA lists" step was replaced: TCIA's table already showed every TCGA case is `seen_2018` and no unseen case is TCGA, so such a list could only re-confirm excluded cases; instead the 285 seen cases were counted by source and had to come to 285 (they did: 30 `2013` = Collection 4, 167 `TCIA..` = TCGA-GBM 102 + TCGA-LGG 65, 88 `CBICA` = UPENN-GBM 86 + UPENN-GBM_Additional 2). **Done:** `scripts/05_add_source.py` (source and `source_in_tcia` columns added to `case_status.csv`; check B: 0 contradictions; 351 not-in-TCIA cases all match `NotPreviouslyInTCIA.csv`; Site ID disagrees for one case, 01162, 24 vs 23, no effect); `scripts/05_spot_check.py` (5 cases by rule, all agree); `scripts/05_make_split.py` (by patient, stratified by institution and scan count, seed 20261119, reproducible byte for byte): `locked_test.csv` 399 cases / 346 patients, `dev_pool.csv` 487 / 422, `seen_sanity.csv` 20; frozen in commit `93f180b`, pushed before any inference, hash and fingerprints in `docs/METHODS_NOTES.md`. Case 00495 (opened in Session 3 for the file format only) landed in the locked test set and was left there. Carried over: Aspera test and secondary checksum comparison (B1); U6 and U16 replies. **Explain-back passed.** Corrections: (1) Git does not lock the lists, it makes any later change visible; (2) for the baseline scores the main leak is a 2018 training patient in the test set (checks A and B); a patient split across test and dev matters for the fine-tuning stretch goal (the per-patient split). Follow-up (why shuffle within each institution instead of all 768 patients together?), answered the same day: **solid**. He said one shuffle could leave an institution mostly on one side, and shuffling within each institution keeps every institution's share the same on both sides. Two points to add at Checkpoint 1: it also makes the results-by-source table possible (each institution needs cases in the test set), and it cannot help an institution with one patient (Collection 9). Small slip: called the development pool "the data set". Solid: the order (cross-check, split, commit before any model run) and naming a leaky split as the risk.
+- **Nov 30, 2026, plan change (Debraj's decision; no session run).** Project paused until exams end on Dec 18 (MAT135 make-up test Dec 4, CHM110 last), because grades come first. Status today: Sessions 1–5 done; Session 6 (Checkpoint 1), Buffer B1's Aspera and checksum boxes, and everything from Session 7 on are open. New catch-up block Dec 19–22 covers Sessions 6–18 (block added before Session 31); Sessions 19–34 move to January and are re-planned at Session 35 on Jan 10; cutting the stretch goal is proposed, to be decided then. Jan 31 is a soft, self-set target; early-to-mid February is fine. Google Calendar updated to match: Nov 30 – Dec 18 sessions removed, Dec 19–22 set as full catch-up days; January events left unchanged until Session 35. The daily Notion sync and 4 a.m. report will show no activity until Dec 19; that is expected.
+- **Dec 18, 2026, plan change (Debraj's decision; no session run).** No hard deadline. This is a personal project, not a school assignment, so there are no consequences for missing a date. All project dates, including Jan 31, 2027, are self-set pace targets, kept so the project does not drag on longer than it needs to. Section 2 retitled and reworded; "deadline" and "hard stop" wording changed in section 5.10, Buffer B5 and the Jan 31 heading; a pace rule added to `docs/PROJECT_RULES.md`; a note added to `PROJECT_BRIEF.md`. No session, method or case list changed.
