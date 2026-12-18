@@ -37,9 +37,14 @@ Loaded with `slicer_scripts/load_case.py` (T1c scan; reference outline filled; m
 - Screenshot `C:\BrainTumorData\figures\session09_BraTS2021_00106_slicer_Red.png` (axial view through the tumor centre): the tumor is on the **left half of the screen**, which in radiological convention is the patient's right. That agrees with the header (2.1).
 - The model's outline (drawn as lines) sits on the reference outline (filled) in all three planes.
 
-### 2.3 Confirmation by eye (Debraj)
+### 2.3 Confirmation by eye (Debraj, Dec 18, 2026)
 
-**Pending.** In Slicer, Debraj checks: (1) in the axial view the tumor appears on the left of the screen; (2) the small human figure in the corner of the axial view faces the viewer with its right side on the screen's left; (3) hovering the mouse over the tumor, then over the same spot on the healthy side, the Data Probe at the bottom left reads about "L 93" on the tumor and about "L 145" on the healthy side. Both say "L" only because this file's zero point is at a corner of the grid, outside the head. What matters is the comparison: a smaller "L" number is further towards the patient's right, so the tumor is on the right. His answer is recorded here with the date.
+Done by Debraj in 3D Slicer 5.12.4, in his own words summarised here:
+
+- **BraTS2021_00106.** The tumor is on the **left of the screen** in the red (axial) view. The small human figure in the red view is seen from its feet, so the slice is viewed from below; that is radiological convention (the patient's right on the screen's left). Hovering over the tumor, the Data Probe read **L 103.3, A 144.7, S 80.0**; the brain's middle is at about L 118, so a smaller "L" number is further toward the patient's right: the tumor is on the **patient's right**. The healthy side read around **L 134** (some spots higher, some lower), on the patient's left.
+- **BraTS2021_00107.** The tumor is on the **right of the screen** and read **L 165.0**, further to the patient's left than the middle (about L 118.6): the tumor is on the **patient's left**.
+
+Slicer writes positions as letters plus distances: "L 103.3" is x = −103.3 mm in RAS. These readings agree with the header results in 2.1 and 4.2 (brain centres at x = −118.5 and −118.6 mm). The exact numbers differ from the earlier estimate ("about L 93 and L 145") only because different points were hovered; the side does not.
 
 ## 3. What the website must do (Session 18)
 
@@ -69,4 +74,4 @@ Chosen by a rule fixed before looking at any picture: the lowest-numbered seen c
 
 ### 4.3 Result
 
-On two cases with tumors on opposite sides, the website, 3D Slicer and the file header agree: the website shows the patient's right on the screen's left (radiological convention). **Debraj's check of the viewer by hand (Dec 18, 2026):** zooming, scrolling through slices, moving the crosshair and rotating the 3D view all work. **Still to do:** his Slicer check by eye (2.3), and the same check on the published demo cases once they exist (Session 20).
+On two cases with tumors on opposite sides, the website, 3D Slicer and the file header agree: the website shows the patient's right on the screen's left (radiological convention). **Debraj's check of the viewer by hand (Dec 18, 2026):** zooming, scrolling through slices, moving the crosshair and rotating the 3D view all work. His Slicer check by eye is recorded in 2.3. **Still to do:** the same check on the published demo cases once they exist (Session 20).

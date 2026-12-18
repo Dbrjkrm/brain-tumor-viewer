@@ -282,13 +282,13 @@ Both are linked from the TCIA collection page and saved in `C:\BrainTumorData\me
 - `NotPreviouslyInTCIA.csv` has no header row. It has 1,967 lines, and each line is the path of one file inside the TCIA package, for example a line ending `new-not-previously-in-TCIA/BraTS2021_00118/BraTS2021_00118_flair.nii.gz`. Both training-set and validation-set paths appear.
 - `BraTS2021_MappingToTCIA.xlsx` (opened Nov 19, 2026, Session 5; CONFIRMED): one sheet, `TCIA`, 1,479 data rows (1,251 segmentation training, 219 validation, 9 used only for the separate MGMT task). Columns exactly as written: `Data Collection (as on TCIA+additional)`, `Site ID`, `PatientID on TCIA Radiology Portal`, `Study date (m/d/yyyy) per PatientID`, `BraTS2021 ID`, `Segmentation (Task 1) Cohort`, `MGMT (Task 2) Cohort`, `MGMT value`. Every one of the 1,251 training cases appears exactly once. Cases with no earlier TCIA copy have `new-not-previously-in-TCIA` as their patient ID; there are 351 such training cases, and all 351 (and no others) appear in `NotPreviouslyInTCIA.csv`. The `Site ID` agrees with the Synapse mapping file's `Site No` for 1,250 of 1,251 cases; the exception is `BraTS2021_01162` (Collection 9): 24 here, 23 in the Synapse file. It is an unseen case and its status does not depend on the site number.
 
-### 8.2 The TCIA package and its checksum list (listing CONFIRMED, transfer UNCONFIRMED)
+### 8.2 The TCIA package and its checksum list (listing CONFIRMED; transfer CONFIRMED Dec 18, 2026, see 8.5)
 
 Source: the "DOWNLOAD (142GB)" link on the TCIA collection page, which opens an IBM Aspera page. Viewed Nov 16, 2026. Nothing was downloaded.
 
 - The package note says: "Data are 142GB about 1,479 individual participants in 407,245 files in .nii.gz or .dcm format". The package was sent on November 11, 2023.
 - The package can be browsed folder by folder, and every folder and file has its own selection box. So single cases can be selected. Top level:
-  - `RSNA-ASNR-MICCAI-BraTS-2021.sums`, 47.54 MB. By its name this is a list of checksums for the package. Its format and checksum type are UNCONFIRMED until it is opened.
+  - `RSNA-ASNR-MICCAI-BraTS-2021.sums`, 47.54 MB. A list of checksums for the package; format and checksum type confirmed Dec 18, 2026 (MD5; section 8.5).
   - `RSNA-ASNR-MICCAI-BraTS-2021/`, containing `BraTS2021_TrainingSet`, `BraTS2021_TrainingSet_dcm`, `BraTS2021_ValidationSet` and `BraTS2021_ValidationSet_dcm`.
 - Inside `BraTS2021_TrainingSet` the cases are sorted by where they came from: `ACRIN-FMISO-Brain`, `CPTAC-GBM`, `IvyGAP`, `TCGA-GBM`, `TCGA-LGG`, `UCSF-PDGM`, `UPENN-GBM` and `new-not-previously-in-TCIA`. This helps leakage Check B in Session 5.
 - One case, as listed (`new-not-previously-in-TCIA/BraTS2021_00118`): `_flair.nii.gz` 1.79 MB, `_seg.nii.gz` 125.45 KB, `_t1.nii.gz` 1.85 MB, `_t1ce.nii.gz` 1.81 MB, `_t2.nii.gz` 1.99 MB. About 7.6 MB for the whole case.
@@ -416,14 +416,22 @@ What does not change: the display rule in section 1. If the checksums in B1 do n
 
 ---
 
+### 8.5 Aspera test download (Buffer B1, Dec 18, 2026) (CONFIRMED)
+
+Done by Debraj in his own browser with the IBM Aspera desktop app 1.1.2 (installed with winget, IBM's own installer). The AI assistant's built-in browser pane cannot reach the Aspera app on the laptop (the TCIA page talks to it at `127.0.0.1:33024`), so the download has to be done in a normal browser. Two files were selected one at a time from the package and downloaded to `C:\Users\debra\Downloads`; copies were made to `C:\BrainTumorData\meta` and `C:\BrainTumorData\tcia_cases\BraTS2021_00118` (neither file is in the repo). Checked by Debraj, then checked again by the AI assistant:
+
+- **`RSNA-ASNR-MICCAI-BraTS-2021.sums`:** 49,850,968 bytes; 407,245 lines, the same as the file count on TCIA's page (8.2). Every line is a 32-character code, one space, then a path inside the package, for example `…  RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UCSF-PDGM/BraTS2021_00523/BraTS2021_00523_flair.nii.gz`. A 32-character hexadecimal code is an **MD5** checksum, and the check below confirms it. The list covers both the NIfTI files and the DICOM version (`_dcm` folders). It has **6,255 NIfTI training-set lines** (1,251 cases × 5 files), by source folder: ACRIN-FMISO-Brain 20, CPTAC-GBM 165, IvyGAP 150, TCGA-GBM 510, TCGA-LGG 325, UCSF-PDGM 1,315, UPENN-GBM 2,015, new-not-previously-in-TCIA 1,755.
+- **`BraTS2021_00118_seg.nii.gz`:** 128,462 bytes. Its MD5 is `4dfae006c51f7c18a5ab956b5b743639`, exactly the value on its line in the `.sums` file. So the list uses MD5, and a single-file transfer works.
+- **Against the Kaggle copy:** case 00118 is in the locked test set, so the Session 12 run kept a re-saved copy of its Kaggle reference outline. TCIA's file and the Kaggle copy have the same grid (240 × 240 × 155), the same orientation (L, P, S) and position information, and **all 8,928,000 voxels are identical** (labels 0, 1, 2, 4). The Kaggle copy was re-saved inside the run, so this compares values, not bytes; the byte-level MD5 comparison of every file is U5.
+
 ## 9. Still unconfirmed
 
 | # | Open item | Blocks publishing? | When it gets checked |
 |---|---|---|---|
 | U1 | Closed Nov 16, 2026. The mapping file was downloaded and its columns recorded in section 8.3. Still open from it: whether publishing ID lists derived from a CC BY-NC file needs anything beyond attribution | No | Session 33 review |
 | U2 | Closed Nov 19, 2026 (Session 5). Columns recorded in section 8.1 | No | Done |
-| U3 | Whether a single-file Aspera transfer from the TCIA package works on this laptop | No | Aspera session (to be scheduled) |
-| U4 | Format and checksum type of the `.sums` file. TCIA's reply (Nov 19, 2026, section 10.1) did not say which type, but warned that "Checksums for Aspera packages have occasionally been unreliable" and suggested checking the images by eye | No (changed Nov 19, 2026: the checksum comparison is now a secondary check, section 1) | Aspera session (Buffer B1) |
+| U3 | Closed Dec 18, 2026 (Buffer B1). A single-file Aspera transfer works on this laptop, from a normal browser (not the AI assistant's browser pane). Section 8.5 | No | Done |
+| U4 | Closed Dec 18, 2026 (Buffer B1). One line per file: an MD5 checksum, a space, and the file's path in the package; 407,245 lines; confirmed MD5 on `BraTS2021_00118_seg.nii.gz`. TCIA's caution that Aspera checksums "have occasionally been unreliable" (section 10.1) still applies to the comparison in U5. Section 8.5 | No | Done |
 | U5 | Whether the Kaggle-hosted copy is identical to TCIA's files. Its name, uploader and stated licence were recorded on Nov 16, 2026 (section 8.4). Still open: the comparison itself, including whether the compressed files are byte-for-byte the same (doubts D3 and D5). TCIA's caution applies here too: a checksum mismatch could come from an unreliable checksum list rather than a different file, so a mismatch alone does not prove the Kaggle copy is wrong (section 10.1) | No (changed Nov 19, 2026: only TCIA's own files are displayed, and the 8 demo cases are compared value by value in Session 14; the result here is reported either way) | Buffer B1 (compare, secondary) |
 | U6 | Whether hosting 8 derived cases makes this project a "Data Analysis Center" under TCIA's policy, and whether TCIA wants anything beyond section 4 | **Yes** (PLAN.md 5.9: launch waits on the answer, the build does not) | Still open. TCIA's reply of Nov 19, 2026 did not answer it; Debraj's follow-up of the same day asks it again (sections 10.1, 10.2). Waiting |
 | U7 | Closed Nov 19, 2026 by TCIA's reply (section 10.1): cite each demo case's own source collection, read from the mapping table on the collection page (`BraTS2021_MappingToTCIA.xlsx`), plus the BraTS papers. So a case from IvyGAP, CPTAC-GBM or ACRIN-FMISO-Brain cites that collection too | No | Done. Applied when the 8 cases are chosen (Session 14) |
