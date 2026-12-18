@@ -100,7 +100,7 @@ Do not run ahead into later sessions, and do not add features that are not in PL
 
 ## Running Kaggle notebooks (planned Nov 18, 2026; login tested, runs not tested yet)
 
-Status Nov 18, 2026: the CLI is installed in `.venv` (`kaggle` 2.2.5, plus `six` 1.17.0, which kaggle 2.2.5 imports but does not install by itself) and logs in with the token in `C:\Users\debra\.kaggle\access_token`: `kaggle datasets files dschettler8845/brats-2021-task1` and `kaggle kernels list --mine` both work. Not yet tested: `kernels push`, `status` and `output`. Phone verification: done by him, confirmed Nov 19, 2026, so GPU and internet should now be available in notebooks. Not tested with a run yet, on purpose: Session 7 is the first GPU run.
+Status Nov 18, 2026: the CLI is installed in `.venv` (`kaggle` 2.2.5, plus `six` 1.17.0, which kaggle 2.2.5 imports but does not install by itself) and logs in with the token in `C:\Users\debra\.kaggle\access_token`: `kaggle datasets files dschettler8845/brats-2021-task1` and `kaggle kernels list --mine` both work. `kernels push`, `status` and `output` were first used on Dec 18, 2026 (Sessions 7–12) and work. Phone verification: done by him, confirmed Nov 19, 2026, so GPU and internet should now be available in notebooks. Not tested with a run yet, on purpose: Session 7 is the first GPU run.
 
 The AI assistant runs Kaggle notebooks from the laptop with the official Kaggle command-line tool, so he never has to click around Kaggle. Source: the official docs at https://github.com/Kaggle/kaggle-cli (README, docs/README.md, docs/kernels.md, docs/kernels_metadata.md), read Nov 18, 2026, when the main branch was version 2.2.5. Check them again before the first run.
 
@@ -114,7 +114,7 @@ The AI assistant runs Kaggle notebooks from the laptop with the official Kaggle 
 
 ## Commands
 
-Kept current. Only commands that have actually been run in this project are listed. Still to come: running the site locally, building it, deploying it, running the tests, and running the web-data script (added in the sessions that create them).
+Kept current. Only commands that have actually been run in this project are listed. Still to come: building the site for the web, deploying it, and running the web-data script (added in the sessions that create them).
 
 The AI assistant runs these. They are listed so he can see what each one does, and repeat one if he ever wants to. Every command runs from the project folder; a new PowerShell window starts in `C:\Users\debra`, which is the wrong place.
 
@@ -140,6 +140,18 @@ gh auth status
 
 # Rebuild data_lists\case_status.csv from the mapping file (Session 4). Do not re-run once results exist.
 .\.venv\Scripts\python.exe scripts\04_make_case_status.py
+
+# Run the metric tests (Sessions 8 and 12).
+.\.venv\Scripts\python.exe evaluation\test_metrics.py
+
+# Run the website on this laptop at http://localhost:5173 (Session 16). Stop it with Ctrl+C.
+# Scans for it are read from C:\BrainTumorData\web_dev, never from the project folder.
+npm --prefix site run dev
+
+# Start a Kaggle run, check on it, and download what it wrote (first used Dec 18, 2026).
+.\.venv\Scripts\kaggle.exe kernels push -p kaggle\12_locked_test --accelerator NvidiaTeslaT4
+.\.venv\Scripts\kaggle.exe kernels status debrajkarmaker/btv-12-locked-test
+.\.venv\Scripts\kaggle.exe kernels output debrajkarmaker/btv-12-locked-test -p C:\BrainTumorData\kaggle_out\12_locked_test
 
 # Check the Kaggle command-line tool can log in (read-only; never print the token).
 .\.venv\Scripts\kaggle.exe datasets files dschettler8845/brats-2021-task1
