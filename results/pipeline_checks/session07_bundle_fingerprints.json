@@ -1,0 +1,62 @@
+{
+  "repo": "MONAI/brats_mri_segmentation",
+  "commit": "370f7f9d062745fbac445e7fe6d6616d35df04ec",
+  "files": {
+    ".gitattributes": {
+      "bytes": 1571,
+      "sha256": "1fdac0de813fe4d7e5afa1f233e9217a2ded0ad331967fd727ef1cab22d05878"
+    },
+    "LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "scripts/prepare_datalist.py": {
+      "bytes": 2318,
+      "sha256": "6bef778380d3ceffb0e6416b9fdcd178f0d56a43bbd1750c7b531871344c2a61"
+    },
+    "configs/evaluate.json": {
+      "bytes": 2764,
+      "sha256": "e36c4f1e9525303193fd7b22a0881c638135749375204d023801e0de9fa8489a"
+    },
+    "configs/inference.json": {
+      "bytes": 4257,
+      "sha256": "22dead767f9bfcd6e3e7cbf5353ef1641e52f37acd9a20cc346361c1e603cf9e"
+    },
+    "configs/inference_trt.json": {
+      "bytes": 287,
+      "sha256": "53574daf07069187c80e658408bbb349be4b3e6c2185ba00b29b2fa0279355cd"
+    },
+    "configs/logging.conf": {
+      "bytes": 322,
+      "sha256": "f6e88ab39700a754dc09ae95be68d9fa2663611f0e5437b99c6d4afee4e81a0d"
+    },
+    "configs/metadata.json": {
+      "bytes": 4625,
+      "sha256": "65322a60a2a3cd49ae773a20f6b3a1bfc25baa906e5bfe784f5fb4557503dc96"
+    },
+    "configs/multi_gpu_train.json": {
+      "bytes": 1380,
+      "sha256": "5b11eb58cb8e63bab7053b9cefc45befde25c8bd45cb0869009d8398173657bd"
+    },
+    "configs/train.json": {
+      "bytes": 10155,
+      "sha256": "61e1468d4db8558ebe80d90ebdc8f93bd313261d23387c7a10a10dd7cc746ddb"
+    },
+    "models/model.pt": {
+      "bytes": 18840620,
+      "sha256": "860ccb3f1c21c99d0410ad8a1ac4ef6b8fab60cec0a503b0ba42675741a750ae"
+    },
+    "models/model.ts": {
+      "bytes": 18911784,
+      "sha256": "729980a0bd9347bf2397701eb329e12517918dc282a2d09c40458e95b24ceed9"
+    },
+    "docs/README.md": {
+      "bytes": 7612,
+      "sha256": "0880c48d620c5e851d85d4070c103c474b3f67b494e64ab499a3fdd1f2865f54"
+    },
+    "docs/data_license.txt": {
+      "bytes": 2441,
+      "sha256": "a0270a84a9009b2a6a3e281e1767bc33bb78167d6c7af7329d95b27a8aca7485"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "debrajkarmaker/btv-fetch-cases",
+  "title": "btv fetch cases",
+  "code_file": "fetch_cases.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": ["dschettler8845/brats-2021-task1"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

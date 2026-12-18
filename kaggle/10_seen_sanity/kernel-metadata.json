@@ -1,0 +1,17 @@
+{
+  "id": "debrajkarmaker/btv-10-seen-sanity",
+  "title": "btv 10 seen sanity",
+  "code_file": "run_cases.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "dschettler8845/brats-2021-task1"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

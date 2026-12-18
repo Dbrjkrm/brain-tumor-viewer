@@ -278,33 +278,36 @@ Start-of-session list for Debraj (one-time, if not already done): ~~phone-verify
 
 #### Session 7: Mon Nov 23. Download the model and run one case
 Half A
-- [ ] In the Kaggle notebook, install MONAI and download the bundle. Record bundle version and MONAI version
-- [ ] Read `inference.json` together, line by line in plain English: loading, normalisation, sliding window, sigmoid, threshold. Write the settings into `docs/METHODS_NOTES.md`
+- [x] In the Kaggle notebook, install MONAI and download the bundle. Record bundle version and MONAI version (Dec 18, 2026: bundle v0.5.4 from MONAI's Hugging Face repo, pinned commit; MONAI 1.4.0 in a Python 3.11 environment with the bundle's exact versions; run as Kaggle scripts from the command line; `docs/METHODS_NOTES.md` 4.1–4.2)
+- [x] Write the `inference.json` settings into `docs/METHODS_NOTES.md` (4.3)
+- [ ] Read `inference.json` together, line by line in plain English: loading, normalisation, sliding window, sigmoid, threshold (parked: catch-up rules)
 
 Half B
-- [ ] Run the model on one locked-test case on GPU. Record time and GPU memory used
-- [ ] Print the output shape and say what each of the 3 channels is (TC, WT, ET)
+- [x] Run the model on one ~~locked-test~~ seen case on GPU (`BraTS2021_00106`, changed by the catch-up rules). Record time and GPU memory used (0.69 s, 2,981 MB; `docs/METHODS_NOTES.md` 4.5)
+- [x] Print the output shape and say what each of the 3 channels is (TC, WT, ET) (3 × 240 × 240 × 155; order confirmed against the reference)
 - [ ] Explain today in three sentences
 
 Works when: one prediction exists and its shape matches the input scan.
 
 #### Session 8: Tue Nov 24. From model output to regions, and a first Dice by hand
 Half A
-- [ ] Convert the expert label map (1, 2, 4) into the three nested regions WT, TC, ET. Draw the nesting on paper first
-- [ ] Plot AI vs expert-approved outline on three slices for each region
+- [x] Convert the expert label map (1, 2, 4) into the three nested regions WT, TC, ET (`evaluation/metrics.py`)
+- [ ] Draw the nesting on paper (parked: catch-up rules)
+- [x] Plot AI vs expert-approved outline on three slices for each region (picture kept in `C:\BrainTumorData\figures`, not committed)
 
 Half B
-- [ ] Write a 5-line Dice function. Work one tiny example on paper and check the function gives the same answer
-- [ ] Compute Dice for the three regions on this case
-- [ ] Save the prediction as a NIfTI file with the same orientation information as the input
+- [x] Write a 5-line Dice function and check it on a tiny example with a known answer (`evaluation/test_metrics.py`, 8 tests pass)
+- [ ] Work the tiny example on paper by hand (parked: catch-up rules)
+- [x] Compute Dice for the three regions on this case (seen case, optimistic: WT 0.9504, TC 0.9329, ET 0.8747)
+- [x] Save the prediction as a NIfTI file with the same orientation information as the input
 - [ ] Explain today in three sentences
 
 Works when: three Dice numbers exist for one case and Debraj can compute Dice on a 4×4 grid by hand.
 
 #### Session 9: Wed Nov 25. Check it in 3D Slicer
 Half A
-- [ ] Install 3D Slicer (about 1 GB installer; allowed, it is under 2 GB)
-- [ ] Download that one case and its prediction to `C:\BrainTumorData\cases` (tens of MB)
+- [x] Install 3D Slicer (about 1 GB installer; allowed, it is under 2 GB) (5.12.4, Dec 18, 2026)
+- [x] Download that one case and its prediction to `C:\BrainTumorData\cases` (tens of MB)
 
 Half B
 - [ ] Load scans, expert labels and AI prediction in Slicer. Scroll all three planes
@@ -315,13 +318,13 @@ Works when: the tumor's side is written down with a screenshot.
 
 #### Session 10: Thu Nov 26. Prove the pipeline is right
 Half A
-- [ ] Run the model on the 20 `seen_sanity` cases. Compare mean Dice to the bundle's reported numbers. They should be in the same range; if far lower, stop and find the bug
-- [ ] Write down why this number is optimistic and must never be presented as the result
+- [x] Run the model on the 20 `seen_sanity` cases. Compare mean Dice to the bundle's reported numbers. They should be in the same range; if far lower, stop and find the bug (WT 0.8923, TC 0.8661, ET 0.7619; within the rule set in advance)
+- [x] Write down why this number is optimistic and must never be presented as the result (`docs/METHODS_NOTES.md` 6.1)
 
 Half B
-- [ ] Channel-swap test: feed the scans in a wrong order on 3 cases and confirm Dice drops sharply
-- [ ] Label test: confirm a perfect prediction (the expert labels themselves) scores Dice 1.0 through our own code
-- [ ] Record all three test results in `docs/METHODS_NOTES.md`
+- [x] Channel-swap test: feed the scans in a wrong order on 3 cases and confirm Dice drops sharply
+- [x] Label test: confirm a perfect prediction (the expert labels themselves) scores Dice 1.0 through our own code
+- [x] Record all three test results in `docs/METHODS_NOTES.md` (section 6)
 - [ ] Explain today in three sentences
 
 Works when: the three tests pass and are written up.
@@ -722,6 +725,7 @@ If no stretch: failure-analysis checkpoint:
 - Sessions 23–25 (reread and explain aloud `METHODS_NOTES.md`, `METRIC_RULES.md`, `ORIENTATION.md`)
 - Every "Explain today in three sentences" box from Session 7 on
 - By-hand paper exercises: draw the WT/TC/ET nesting (Session 8); Dice on a tiny grid by hand, then check the function (Session 8); HD95 on paper with two small shapes (Session 11)
+- Reading `inference.json` together, line by line (Session 7)
 - Paragraphs in his own words: Session 6 paragraphs; any draft text from Sessions 26–28 marked "rewrite in your own words"
 
 **Moved to January (filled in on Dec 19):**
@@ -760,3 +764,4 @@ Add one line per session: date, session number, what got done, anything carried 
 - **Nov 30, 2026, plan change (Debraj's decision; no session run).** Project paused until exams end on Dec 18 (MAT135 make-up test Dec 4, CHM110 last), because grades come first. Status today: Sessions 1–5 done; Session 6 (Checkpoint 1), Buffer B1's Aspera and checksum boxes, and everything from Session 7 on are open. New catch-up block Dec 19–22 covers Sessions 6–18 (block added before Session 31); Sessions 19–34 move to January and are re-planned at Session 35 on Jan 10; cutting the stretch goal is proposed, to be decided then. Jan 31 is a soft, self-set target; early-to-mid February is fine. Google Calendar updated to match: Nov 30 – Dec 18 sessions removed, Dec 19–22 set as full catch-up days; January events left unchanged until Session 35. The daily Notion sync and 4 a.m. report will show no activity until Dec 19; that is expected.
 - **Dec 18, 2026, plan change (Debraj's decision; no session run).** No hard deadline. This is a personal project, not a school assignment, so there are no consequences for missing a date. All project dates, including Jan 31, 2027, are self-set pace targets, kept so the project does not drag on longer than it needs to. Section 2 retitled and reworded; "deadline" and "hard stop" wording changed in section 5.10, Buffer B5 and the Jan 31 heading; a pace rule added to `docs/PROJECT_RULES.md`; a note added to `PROJECT_BRIEF.md`. No session, method or case list changed.
 - **Dec 18, 2026, catch-up starts (Debraj's decision; build model).** Pending edits from Nov 30 and Dec 18 committed (`00e402f`). Frozen lists re-checked: the SHA-256 fingerprints of `locked_test.csv`, `dev_pool.csv`, `seen_sanity.csv` and `case_status.csv` as stored in Git at HEAD are identical to those recorded in `docs/METHODS_NOTES.md` section 1; the only later commit touching `data_lists/` (`a5997c9`) changed `data_lists/README.md` only. **Catch-up rules approved by Debraj today** (catch-up block before Session 31, section 8 "Parked learning", temporary exception in `docs/PROJECT_RULES.md`): building may finish without explain-backs during the catch-up; Checkpoints 1–4, Sessions 23–25, every explain-back box, the paper exercises and his own-words paragraphs are parked, not cancelled; the project is not shown to professors, TAs or labs until the parked learning and the main review are done; Sessions 7–10 use `seen_sanity` cases, not the locked test set, because the plan had a locked-test case scored before the metric rules (Session 11). New file `docs/LEARN_LATER.md` for study notes and questions. Committed and pushed before any model run.
+- **Dec 18, 2026, Buffer B1 (part), Sessions 7, 8, 10 and most of 9 (catch-up; build model; no explain-backs, per the catch-up exception).** **B1:** IBM Aspera desktop client 1.1.2 installed (winget, IBM's own installer; Debraj accepted the licence). The built-in browser pane cannot reach the Aspera app on the laptop, so the test download (`.sums` file and `BraTS2021_00118_seg.nii.gz`) is being done by Debraj in his own browser; still open. **Session 7:** Kaggle command-line GPU runs work (private script kernels, "GPU T4 ×2", kaggle 2.2.5). Bundle v0.5.4 from MONAI's official Hugging Face repo, pinned to commit `370f7f9` (0.5.5 exists since Dec 11, 2026, adding only an AMD config). Kaggle now runs Python 3.13 / numpy 2.1, which cannot hold the bundle's MONAI 1.4.0, so every run builds a Python 3.11 environment with the bundle's exact declared versions (MONAI 1.4.0, PyTorch 2.4.0, numpy 1.24.4, nibabel 5.2.1, pytorch-ignite 0.4.11): a change in how the model is run, not in the method. Seen case `BraTS2021_00106` (not locked-test, per the catch-up rules): 0.69 s, 2,981 MB GPU memory; input order T1c, T1, T2, FLAIR and output order TC, WT, ET confirmed; our readable code and the bundle's own pipeline differ in 17 of 8,928,000 voxels. **Session 8:** `evaluation/metrics.py` (regions, Dice) with 8 known-answer tests passing; seen-case Dice WT 0.9504, TC 0.9329, ET 0.8747 (optimistic); prediction saved with the input's affine. Scoring is done on the laptop from downloaded files (nibabel 5.5.0, scipy 1.18.1, matplotlib 3.11.2 added to `.venv`). **Session 9:** 3D Slicer 5.12.4 installed; header says the tumor of 00106 is on the patient's right; Slicer reads the same tumor position and shows the axial view in radiological convention with the tumor on the screen's left; `docs/ORIENTATION.md` started; **waiting on Debraj's check by eye** (two boxes unticked). **Session 10:** all 20 seen cases run; seen-case mean Dice WT 0.8923, TC 0.8661, ET 0.7619 (optimistic; within the rule set in advance); channel swap drops mean Dice to 0.35 / 0.18 / 0.19; reference-vs-itself = 1.0; three seen cases have no ET in the reference (two score ET 0, one is 0 / 0), to be handled in `METRIC_RULES.md`. A wrong comment in the Session 8 picture script (said "front at top" when it was at the bottom) was found and fixed; scores unaffected. Parked: Session 7 "read inference.json together", Session 8 paper exercises, explain-backs (section 8). Study notes in `docs/LEARN_LATER.md`.

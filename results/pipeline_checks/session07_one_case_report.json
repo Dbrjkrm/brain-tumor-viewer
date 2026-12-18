@@ -1,0 +1,72 @@
+{
+  "case_id": "BraTS2021_00106",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "1.24.4",
+    "torch": "2.4.0+cu121",
+    "monai": "1.4.0",
+    "nibabel": "5.2.1"
+  },
+  "model_pt_sha256": "860ccb3f1c21c99d0410ad8a1ac4ef6b8fab60cec0a503b0ba42675741a750ae",
+  "bundle_version": "0.5.4",
+  "reference_label_counts": {
+    "0": 8700874,
+    "1": 23009,
+    "2": 156055,
+    "4": 48062
+  },
+  "reference_labels_ok": true,
+  "input_order_files": [
+    "t1ce",
+    "t1",
+    "t2",
+    "flair"
+  ],
+  "input_shape": [
+    4,
+    240,
+    240,
+    155
+  ],
+  "inference_seconds": 0.69,
+  "gpu_peak_memory_mb": 2981.3,
+  "gpu_name": "Tesla T4",
+  "output_shape": [
+    3,
+    240,
+    240,
+    155
+  ],
+  "channel_vs_reference_overlap": {
+    "channel_0": {
+      "WT": 0.4787,
+      "TC": 0.9329,
+      "ET": 0.746
+    },
+    "channel_1": {
+      "WT": 0.9504,
+      "TC": 0.4724,
+      "ET": 0.3464
+    },
+    "channel_2": {
+      "WT": 0.3841,
+      "TC": 0.8266,
+      "ET": 0.8747
+    }
+  },
+  "channel_voxel_counts": [
+    77311,
+    227000,
+    56361
+  ],
+  "saved_affine_matches_input": true,
+  "orientation_codes_input": "LPS",
+  "orientation_codes_saved": "LPS",
+  "bundle_output_shape": [
+    240,
+    240,
+    155
+  ],
+  "voxels_differing_ours_vs_bundle": 17,
+  "fraction_differing_ours_vs_bundle": 1.904121863799283e-06
+}

@@ -1,0 +1,18 @@
+{
+  "run_name": "10_seen_sanity",
+  "case_list_sha256": "1f32ab7a63811c4217480636a15fa5d33080fa89e78b705937466681bbd0ad82",
+  "cases_in_list": 20,
+  "cases_with_records": 20,
+  "missing_cases": [],
+  "cases_with_unexpected_labels": [],
+  "bundle_commit": "370f7f9d062745fbac445e7fe6d6616d35df04ec",
+  "weights_sha256": "860ccb3f1c21c99d0410ad8a1ac4ef6b8fab60cec0a503b0ba42675741a750ae",
+  "gpu_name": "Tesla T4",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "1.24.4",
+    "torch": "2.4.0+cu121",
+    "monai": "1.4.0",
+    "nibabel": "5.2.1"
+  }
+}

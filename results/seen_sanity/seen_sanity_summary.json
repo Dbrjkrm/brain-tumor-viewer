@@ -1,0 +1,59 @@
+{
+  "WARNING": "SEEN cases: the model was trained on these 20 cases (BraTS 2018). These scores are optimistic by design and are NOT the project's result.",
+  "n_cases": 20,
+  "all_reference_labels_ok": true,
+  "reported_by_bundle": {
+    "WT": 0.9026,
+    "TC": 0.8559,
+    "ET": 0.7905
+  },
+  "rules_fixed_before_results": {
+    "allowed_shortfall": 0.05,
+    "required_swap_drop": 0.2
+  },
+  "seen_check": {
+    "WT": {
+      "mean_dice": 0.8923,
+      "mean_dice_raw_channels": 0.8925,
+      "min_dice": 0.7377,
+      "cases_empty_in_both": 0,
+      "passes": true
+    },
+    "TC": {
+      "mean_dice": 0.8661,
+      "mean_dice_raw_channels": 0.8659,
+      "min_dice": 0.5338,
+      "cases_empty_in_both": 0,
+      "passes": true
+    },
+    "ET": {
+      "mean_dice": 0.7619,
+      "mean_dice_raw_channels": 0.7619,
+      "min_dice": 0.0,
+      "cases_empty_in_both": 1,
+      "passes": true
+    }
+  },
+  "swap_test": {
+    "WT": {
+      "mean_correct_order": 0.946,
+      "mean_swapped_order": 0.3465,
+      "passes": true
+    },
+    "TC": {
+      "mean_correct_order": 0.9159,
+      "mean_swapped_order": 0.1785,
+      "passes": true
+    },
+    "ET": {
+      "mean_correct_order": 0.8476,
+      "mean_swapped_order": 0.1854,
+      "passes": true
+    },
+    "n_cases": 3
+  },
+  "label_test": {
+    "failures": [],
+    "passes": true
+  }
+}

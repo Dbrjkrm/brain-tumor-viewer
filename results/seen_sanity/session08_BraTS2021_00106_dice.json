@@ -1,0 +1,35 @@
+{
+  "case_id": "BraTS2021_00106",
+  "note": "SEEN case (in the model's BraTS 2018 training data): optimistic, NOT the real result",
+  "dice_from_label_map": {
+    "WT": 0.9504,
+    "TC": 0.9329,
+    "ET": 0.8747
+  },
+  "dice_from_raw_channels": {
+    "WT": 0.9504,
+    "TC": 0.9329,
+    "ET": 0.8747
+  },
+  "voxel_counts": {
+    "WT": {
+      "reference": 227126,
+      "prediction_label_map": 227081,
+      "prediction_raw_channel": 227000
+    },
+    "TC": {
+      "reference": 71071,
+      "prediction_label_map": 77336,
+      "prediction_raw_channel": 77311
+    },
+    "ET": {
+      "reference": 48062,
+      "prediction_label_map": 56361,
+      "prediction_raw_channel": 56361
+    }
+  },
+  "raw_channel_nesting_breaks": {
+    "ET_voxels_outside_TC": 25,
+    "TC_voxels_outside_WT": 81
+  }
+}

@@ -96,6 +96,93 @@ Note: case `BraTS2021_00495` was opened in Session 3 (Nov 16), before these list
 
 ---
 
+## 4. The model and how it is run (Session 7, Dec 18, 2026)
+
+### 4.1 Where the model comes from
+
+- **Model:** MONAI `brats_mri_segmentation`, a SegResNet pretrained by the MONAI team on the 285 BraTS 2018 training cases. **We did not train it.** It outlines (segments) three tumor regions; it does not detect or diagnose anything.
+- **Source:** MONAI's official Hugging Face repository, https://huggingface.co/MONAI/brats_mri_segmentation, pinned to commit `370f7f9d062745fbac445e7fe6d6616d35df04ec` ("Upload brats_mri_segmentation version 0.5.4", Jun 30, 2025, signed by `project-monai`). Pinning the commit means every run gets exactly these files. The bundle's own `configs/metadata.json` says `"version": "0.5.4"` (checked inside the Kaggle run).
+- **Why not the newest version:** 0.5.5 appeared on Dec 11, 2026. Its only change is "add an optional ROCm inference config for AMD GPUs", which does not affect our runs. PLAN.md names 0.5.4, so we stay on it. The NVIDIA NGC "monaihosting" route lists versions only up to 0.4.5, so it was not used.
+- **Licence:** Apache 2.0 (the bundle's `LICENSE` file).
+- **Fingerprints (SHA-256) of the files that decide the model's behaviour**, recorded by the Kaggle run `btv-07-gpu-probe`: `models/model.pt` (the weights, 18,840,620 bytes) `860ccb3f1c21c99d0410ad8a1ac4ef6b8fab60cec0a503b0ba42675741a750ae`; `configs/inference.json` `22dead767f9bfcd6e3e7cbf5353ef1641e52f37acd9a20cc346361c1e603cf9e`; `configs/metadata.json` `65322a60a2a3cd49ae773a20f6b3a1bfc25baa906e5bfe784f5fb4557503dc96`. Every later run re-checks the weights' fingerprint.
+- **Reported scores** in the bundle README: Dice 0.9026 WT, 0.8559 TC, 0.7905 ET, measured on the authors' own 42-case validation split of BraTS 2018 ("our own split"), not on the official BraTS validation set (PLAN.md section 4).
+
+### 4.2 Software versions
+
+- The bundle's `metadata.json` declares MONAI 1.4.0, PyTorch 2.4.0, numpy 1.24.4, nibabel 5.2.1, pytorch-ignite 0.4.11.
+- Kaggle's own environment on Dec 18, 2026: Python 3.13.16, numpy 2.1.3, PyTorch 2.11.0+cu130, nibabel 5.4.2, no MONAI. MONAI 1.4.0 requires numpy below 2.0, and numpy 1.24.4 exists only for Python up to 3.11, so the bundle's versions cannot be installed into Kaggle's own Python.
+- **Decision:** every model run builds a separate Python 3.11 environment inside the Kaggle run (with the `uv` installer) holding exactly the bundle's declared versions: MONAI 1.4.0, PyTorch 2.4.0 (CUDA 12.1 build), numpy 1.24.4, nibabel 5.2.1, pytorch-ignite 0.4.11. The bundle is run with the software it was made for.
+- Hardware: Kaggle "GPU T4 ×2" (two NVIDIA Tesla T4, 14.6 GB each; only one is used), driver 580.178.04. Kaggle command-line tool 2.2.5.
+
+### 4.3 What `configs/inference.json` does, step by step
+
+Read from the v0.5.4 file itself (fingerprint above).
+
+1. **Load.** The four scans of a case are stacked into one 4-channel grid, in the order the model was trained on: channel 0 **T1c** (the Kaggle/TCIA file `_t1ce`), 1 **T1**, 2 **T2**, 3 **FLAIR** (`metadata.json`, `channel_def`). Grid shape 4 × 240 × 240 × 155. No resampling and no reorientation.
+2. **Normalise** (`NormalizeIntensityd`, `nonzero: true`, `channel_wise: true`). For each scan separately, the brain voxels (non-zero ones) have their mean subtracted and are divided by their standard deviation. The background stays 0. Why: MRI brightness has no fixed scale (Session 3 saw maxima from 2,289 to 12,299), so the model needs every scan on a common scale.
+3. **Network.** SegResNet with `blocks_down` [1, 2, 2, 4], `blocks_up` [1, 1, 1], 16 initial filters, 4 input channels, 3 output channels, dropout 0.2 (dropout is switched off when predicting). Weights from `models/model.pt`.
+4. **Sliding window** (`SlidingWindowInferer`): the model looks at a 240 × 240 × 160 box (`roi_size`), one box at a time (`sw_batch_size` 1), with boxes overlapping by half (`overlap` 0.5). Our scans are 155 deep, so the box is padded to fit and the whole scan is covered in one box. Mixed precision is on (`amp`: some arithmetic in 16-bit numbers on the GPU, which is faster).
+5. **Sigmoid** (`Activationsd`): each of the 3 output channels gives every voxel a raw score; the sigmoid squeezes it into a number between 0 and 1.
+6. **Threshold 0.5** (`AsDiscreted`): a voxel is marked in a channel when that number is above 0.5. Output channels: 0 **TC** (tumor core), 1 **WT** (whole tumor), 2 **ET** (enhancing tumor). The channels overlap on purpose because the regions are nested.
+7. **Label map** (`Lambdad`): the bundle then merges the three channels into one map coded like the reference: 4 where ET is marked; otherwise 1 where TC is marked; otherwise 2 where WT is marked; otherwise 0.
+8. **Save** (`SaveImaged`) as `uint8` `.nii.gz`, without resampling, with the input's position information.
+
+`Invertd` (undo the preprocessing) changes nothing here, because normalising is not a change of position. The README says the bundle is "non-deterministic because of the trilinear interpolation used in the network": runs on a GPU may differ slightly.
+
+**A point for `docs/METRIC_RULES.md`:** step 7 means that scores computed from the merged label map can differ from scores computed from the three raw channels whenever the model's channels are not perfectly nested (for example an ET voxel outside its own TC). Which of the two is scored is decided in the metric rules, before any locked-test result exists. Both are saved for every case.
+
+### 4.4 How our runs use it
+
+- Our script (`kaggle/07_one_case/07_one_case.py`) writes steps 1–6 out in plain Python with MONAI's own building blocks, so each step can be read. It also runs the bundle's own pipeline (`python -m monai.bundle run` with `configs/inference.json` untouched apart from file locations) on the same case and counts the voxels where the two predictions disagree.
+- Predictions are saved with the input scan's affine and header (the position information), as both a 3-channel file (TC, WT, ET) and a 1/2/4 label map. They are stored in `C:\BrainTumorData`, never in this repo.
+
+### 4.5 The first run, on one seen case (Session 7, Dec 18, 2026)
+
+Kaggle run `btv-07-one-case` (version 2), report in `results/pipeline_checks/session07_one_case_report.json`.
+
+- **Case:** `BraTS2021_00106`, the first case in `data_lists/seen_sanity.csv` (chosen by that rule, before looking). It is in the model's training data, so every score from it is optimistic. No locked-test case was used (PLAN.md catch-up rules).
+- **Software inside the run:** Python 3.11.18, numpy 1.24.4, PyTorch 2.4.0+cu121, MONAI 1.4.0, nibabel 5.2.1, exactly the bundle's declared versions. Bundle version 0.5.4; the weights' SHA-256 matched the probe run's record.
+- **Input:** 4 × 240 × 240 × 155, files stacked as `t1ce, t1, t2, flair` = T1c, T1, T2, FLAIR. Reference label values: 0, 1, 2 and 4 only.
+- **Time and memory:** 0.69 s for the model on one case (sliding window, sigmoid and threshold; loading and normalising the files are not counted), peak GPU memory 2,981 MB, on one Tesla T4.
+- **Output:** 3 × 240 × 240 × 155. **Channel order confirmed TC, WT, ET:** each output channel overlaps best with the reference region of the same name (Dice of channel 0 with TC 0.93, channel 1 with WT 0.95, channel 2 with ET 0.87; every other pairing is lower).
+- **Saved prediction keeps the input's position information:** affine identical to the T1c scan's; orientation codes `L, P, S` before and after.
+- **Our code versus the bundle's own pipeline:** the bundle's `inference.json` was run unchanged (through `monai.bundle.run`) on the same case. The two label maps differ in **17 of 8,928,000 voxels** (0.0002%). Expected small differences: the bundle notes GPU non-determinism, and its pipeline also switches on `cudnn.benchmark` (a speed setting that can change the order of arithmetic), which ours does not. Our readable version is a faithful copy.
+- A first attempt at the comparison failed because MONAI's command-line form needs an extra package (`fire`); calling the same runner from Python avoided it. Nothing else changed between the two versions of the run.
+
+---
+
+## 5. Regions and Dice (Session 8, Dec 18, 2026)
+
+- **Regions** (`evaluation/metrics.py`, `regions_from_labels`): WT = labels {1, 2, 4}, TC = {1, 4}, ET = {4}. Nested: ET inside TC inside WT. Any label other than 0, 1, 2, 4 stops the code with an error (it would mean the altered 2023 coding, label 3).
+- **Dice** (`dice`): 2 × |A ∩ B| / (|A| + |B|). Different grid shapes stop the code with an error. Both masks empty gives "not a number"; what is reported then is decided in `docs/METRIC_RULES.md`.
+- **Tests with known answers** (`evaluation/test_metrics.py`, 8 tests, all pass): the 4 × 4 example (two 2 × 2 blocks sharing 2 squares: 2 × 2 / (4 + 4) = 0.5); identical = 1.0; non-touching = 0.0; one empty = 0.0; both empty = nan; different shapes rejected; nesting of the regions on a 5-voxel example; label 3 rejected; the reference against itself = 1.0.
+- **Where scoring happens:** on the laptop, from files downloaded from Kaggle (predictions and copies of the reference). So every score is computed by this repo's tested code, and Kaggle only runs the model.
+- **Score of the seen case `BraTS2021_00106`** (`scripts/08_score_one_case.py`, `results/seen_sanity/session08_BraTS2021_00106_dice.json`; **optimistic, not the result**): WT 0.9504, TC 0.9329, ET 0.8747. Identical whether scored from the merged label map or from the raw channels; the raw channels were almost perfectly nested (25 ET voxels outside TC, 81 TC voxels outside WT).
+- Picture of three slices per region (reference in blue, model in orange dashes) saved as `C:\BrainTumorData\figures\session08_BraTS2021_00106_overlay.png`, not committed (it shows a brain). By eye, the two outlines run together closely on all nine slices.
+
+---
+
+## 6. Proving the pipeline is right (Session 10, Dec 18, 2026)
+
+Kaggle run `btv-10-seen-sanity` (made by `scripts/make_kaggle_run.py` from `kaggle/run_cases_template.py`; the run checked that its pasted case list has the frozen SHA-256 of `seen_sanity.csv` before starting). Scored by `scripts/10_score_seen_sanity.py`. Outputs: `results/seen_sanity/seen_sanity_summary.json`, `seen_sanity_dice_per_case.csv`, `swap_test_per_case.csv`, and the run's own summary `results/pipeline_checks/session10_run_summary.json`.
+
+**Pass/fail rules, written into the script before any of these results existed:** the seen-case mean Dice per region may be at most 0.05 below the bundle's reported number; the channel swap must lower mean Dice by at least 0.20 in every region; the reference scored against itself must give exactly 1.0 in every non-empty region.
+
+### 6.1 Why the seen-case number is optimistic and is never the result
+
+These 20 cases are BraTS 2018 training cases: the model learned from these exact scans and their outlines. Scoring a model on its own training cases measures how well it remembers, not how well it works on new patients, so the number is expected to be at least as good as on unseen cases. It is used only to show the pipeline (file order, normalisation, channel order, region rules, Dice code) is wired correctly: a badly wired pipeline scores far lower even on training cases.
+
+### 6.2 Results (all three tests pass)
+
+- **Run:** 20 of 20 cases finished; all 20 reference outlines have label values within {0, 1, 2, 4} (U14, for these cases); all 20 grids 240 × 240 × 155 with orientation `L, P, S`. Model time per case 0.405–0.739 s (median 0.409 s; the first case is slowest while the GPU warms up); peak GPU memory 2,981 MB.
+- **Seen-case check (optimistic):** mean Dice WT **0.8923**, TC **0.8661**, ET **0.7619** (bundle's reported: 0.9026, 0.8559, 0.7905). All within the 0.05 allowance. Lowest per case: WT 0.7377, TC 0.5338, ET 0.0.
+- **The ET zeros are not a bug.** Three of the 20 cases have **no enhancing tumor in the reference** (`BraTS2021_01480`, `01499`, both TCGA-LGG low-grade gliomas, and `01439`, Collection 4). The model marked 4,587 and 935 ET voxels in the first two, so their ET Dice is 0 by the formula; in `01439` it marked none, so ET is empty in both (0 / 0, left as "not a number" and left out of the mean above). These are exactly the cases `docs/METRIC_RULES.md` must give a rule for, and the rule visibly changes the ET mean.
+- **A note on WT:** the seen-case WT mean (0.8923) is slightly below the bundle's reported validation number, although these are training cases. A possible reason, not checked: the BraTS 2021 reference outlines were re-made in 2021 (fused, refined and approved again; `docs/DATA_ACCESS.md` 6.1), so they are not identical to the 2018 outlines the model trained on. It is within the rule fixed in advance and does not point to a wiring fault (the channel-swap test below shows the wiring matters and is right).
+- **Channel-swap test** (scans fed in reversed order, FLAIR, T2, T1, T1c, on the first 3 seen cases by rule: `00106`, `00107`, `00116`): mean Dice fell from 0.946 to 0.347 (WT), 0.916 to 0.179 (TC) and 0.848 to 0.185 (ET). The model clearly depends on the order, and our normal order is the one it was trained with.
+- **Label test:** every non-empty region of every reference scored exactly 1.0 against itself through our own code.
+
+---
+
 ## Limitations (notes for the Limitations section, Session 27)
 
 - **The full evaluation runs on the Kaggle copy** of the BraTS 2021 training data (`docs/DATA_ACCESS.md` 8.4), not on files downloaded from TCIA. Only the 8 demo cases are compared value by value with TCIA's own files (Session 14). The checksum comparison of the whole Kaggle copy with TCIA's list is a secondary check, because TCIA said Aspera checksums "have occasionally been unreliable". (Added Nov 19, 2026, at Debraj's request.)
