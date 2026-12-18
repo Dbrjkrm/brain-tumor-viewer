@@ -63,3 +63,74 @@ def dice(mask_a, mask_b):
     if total == 0:
         return float("nan")
     return float(2 * in_both / total)
+
+
+# -----------------------------------------------------------------------------
+# HD95 (Session 12), following docs/METRIC_RULES.md section 3.
+# -----------------------------------------------------------------------------
+from scipy import ndimage
+
+# The penalty for a miss or a false alarm (METRIC_RULES.md section 4): the
+# diagonal of the 240 x 240 x 155 mm scan box, the largest distance possible.
+HD95_PENALTY_MM = float(np.sqrt(240**2 + 240**2 + 155**2))
+
+
+def edge_voxels(mask):
+    """The voxels of a region that touch the outside on at least one face.
+
+    "Shrink" the region by one voxel (binary erosion with face-touching
+    neighbours only) and keep what was removed. Voxels outside the grid count
+    as outside the region (border_value=0).
+    """
+    mask = np.asarray(mask, dtype=bool)
+    face_neighbours = ndimage.generate_binary_structure(mask.ndim, 1)
+    shrunk = ndimage.binary_erosion(mask, structure=face_neighbours, border_value=0)
+    return mask & ~shrunk
+
+
+def directed_edge_distances(edges_from, edges_to, spacing):
+    """For every edge voxel of edges_from: the distance in mm to the nearest
+    edge voxel of edges_to.
+
+    distance_transform_edt gives every voxel its straight-line distance to the
+    nearest False voxel; giving it "not edges_to" makes that the distance to the
+    nearest edge voxel of edges_to. "sampling" is the voxel size in mm per axis.
+    """
+    distance_map = ndimage.distance_transform_edt(~edges_to, sampling=spacing)
+    return distance_map[edges_from]
+
+
+def hd95(mask_a, mask_b, spacing):
+    """Symmetric 95th-percentile Hausdorff distance in mm between two regions.
+
+    Both regions must be non-empty (the empty cases are handled by
+    score_region, following METRIC_RULES.md section 4).
+    """
+    edges_a, edges_b = edge_voxels(mask_a), edge_voxels(mask_b)
+    if not edges_a.any() or not edges_b.any():
+        raise ValueError("hd95 needs two non-empty regions")
+    a_to_b = np.percentile(directed_edge_distances(edges_a, edges_b, spacing), 95)
+    b_to_a = np.percentile(directed_edge_distances(edges_b, edges_a, spacing), 95)
+    return float(max(a_to_b, b_to_a))
+
+
+def score_region(predicted, reference, spacing):
+    """Dice and HD95 for one region of one case, with the empty-region rules.
+
+    Returns a dictionary: dice, hd95 (mm) and "case_type", one of
+    "both_present", "miss" (reference present, prediction empty),
+    "false_alarm" (reference empty, prediction present), "both_empty".
+    """
+    predicted = np.asarray(predicted, dtype=bool)
+    reference = np.asarray(reference, dtype=bool)
+    if predicted.shape != reference.shape:
+        raise ValueError(f"Shapes differ: {predicted.shape} vs {reference.shape}")
+    has_prediction, has_reference = predicted.any(), reference.any()
+    if has_prediction and has_reference:
+        return {"dice": dice(predicted, reference),
+                "hd95": hd95(predicted, reference, spacing), "case_type": "both_present"}
+    if has_reference:                     # the model missed the region
+        return {"dice": 0.0, "hd95": HD95_PENALTY_MM, "case_type": "miss"}
+    if has_prediction:                    # the model marked a region that is not there
+        return {"dice": 0.0, "hd95": HD95_PENALTY_MM, "case_type": "false_alarm"}
+    return {"dice": 1.0, "hd95": 0.0, "case_type": "both_empty"}   # correctly absent

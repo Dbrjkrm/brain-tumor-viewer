@@ -111,6 +111,95 @@ def test_reference_scores_one_against_itself():
         assert dice(prediction[name], reference[name]) == 1.0, name
 
 
+from metrics import HD95_PENALTY_MM, edge_voxels, hd95, score_region
+
+
+def brute_force_hd95(mask_a, mask_b, spacing):
+    """The slow, obvious way, written independently of metrics.py: list every
+    edge voxel's position in mm, measure every pair, keep the nearest."""
+    def edge_points(mask):
+        mask = np.asarray(mask, dtype=bool)
+        points = []
+        for index in zip(*np.nonzero(mask)):
+            on_edge = False
+            for axis in range(mask.ndim):
+                for step in (-1, 1):
+                    neighbour = list(index)
+                    neighbour[axis] += step
+                    outside_grid = not 0 <= neighbour[axis] < mask.shape[axis]
+                    if outside_grid or not mask[tuple(neighbour)]:
+                        on_edge = True
+            if on_edge:
+                points.append(np.array(index) * np.array(spacing, dtype=float))
+        return np.array(points)
+    a, b = edge_points(mask_a), edge_points(mask_b)
+    pairwise = np.sqrt(((a[:, None, :] - b[None, :, :]) ** 2).sum(axis=2))
+    return max(np.percentile(pairwise.min(axis=1), 95), np.percentile(pairwise.min(axis=0), 95))
+
+
+def test_hd95_identical_is_zero():
+    """Identical shapes: every edge point sits on the other's edge. HD95 = 0."""
+    a = np.zeros((12, 12, 12), dtype=bool)
+    a[3:9, 3:9, 3:9] = True
+    assert hd95(a, a, (1, 1, 1)) == 0.0
+
+
+def test_two_single_voxels():
+    """Two single voxels 3 apart along the first axis. By hand: 3 mm.
+    With voxels 2 mm long along that axis: 6 mm."""
+    a = np.zeros((10, 10, 10), dtype=bool)
+    b = np.zeros((10, 10, 10), dtype=bool)
+    a[2, 5, 5] = True
+    b[5, 5, 5] = True
+    assert hd95(a, b, (1, 1, 1)) == 3.0
+    assert hd95(a, b, (2, 1, 1)) == 6.0
+
+
+def test_shifted_cube():
+    """A 10-voxel cube and the same cube moved 2 voxels along the first axis.
+    Dice by hand: they share 8 x 10 x 10 = 800 voxels of 1,000 each:
+    2 x 800 / 2,000 = 0.8. HD95 is checked against the brute-force version."""
+    a = np.zeros((20, 16, 16), dtype=bool)
+    b = np.zeros((20, 16, 16), dtype=bool)
+    a[3:13, 3:13, 3:13] = True
+    b[5:15, 3:13, 3:13] = True
+    assert dice(a, b) == 0.8
+    for spacing in [(1, 1, 1), (1.5, 1, 0.5)]:
+        assert math.isclose(hd95(a, b, spacing), brute_force_hd95(a, b, spacing)), spacing
+
+
+def test_hd95_matches_brute_force_on_odd_shapes():
+    """Two irregular made-up blobs (fixed random seed), checked against brute force."""
+    generator = np.random.default_rng(20261218)
+    a = generator.random((14, 14, 14)) > 0.6
+    b = np.roll(a, 1, axis=1) | (generator.random((14, 14, 14)) > 0.9)
+    assert math.isclose(hd95(a, b, (1, 1, 1)), brute_force_hd95(a, b, (1, 1, 1)))
+
+
+def test_edge_of_a_solid_cube():
+    """A solid 4 x 4 x 4 cube has 64 voxels; the 2 x 2 x 2 inside are not on the
+    edge, so 64 - 8 = 56 edge voxels."""
+    a = np.zeros((8, 8, 8), dtype=bool)
+    a[2:6, 2:6, 2:6] = True
+    assert edge_voxels(a).sum() == 56
+
+
+def test_empty_region_rules():
+    """The four rows of METRIC_RULES.md section 4."""
+    present = np.zeros((6, 6, 6), dtype=bool)
+    present[2:4, 2:4, 2:4] = True
+    empty = np.zeros((6, 6, 6), dtype=bool)
+    assert score_region(present, present, (1, 1, 1)) == {"dice": 1.0, "hd95": 0.0,
+                                                         "case_type": "both_present"}
+    assert score_region(empty, present, (1, 1, 1)) == {"dice": 0.0, "hd95": HD95_PENALTY_MM,
+                                                       "case_type": "miss"}
+    assert score_region(present, empty, (1, 1, 1)) == {"dice": 0.0, "hd95": HD95_PENALTY_MM,
+                                                       "case_type": "false_alarm"}
+    assert score_region(empty, empty, (1, 1, 1)) == {"dice": 1.0, "hd95": 0.0,
+                                                     "case_type": "both_empty"}
+    assert math.isclose(HD95_PENALTY_MM, 373.128, abs_tol=0.001)
+
+
 if __name__ == "__main__":
     # Run every function whose name starts with "test_", and report each one.
     tests = [(name, item) for name, item in sorted(globals().items())
