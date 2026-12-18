@@ -9,8 +9,12 @@ body {
   background: #ffffff;
 }
 
-/* The "not for diagnosis" banner: a full-width strip at the very top. */
+/* The "not for diagnosis" banner: a full-width strip pinned to the top of the
+   window, so it stays visible even when the page is scrolled (project rules). */
 .banner {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   margin: 0;
   padding: 0.5rem 1rem;
   background: #fff4d6;
@@ -36,4 +40,34 @@ main {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+/* The controls: three small boxes side by side, wrapping on narrow screens. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.controls fieldset {
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+}
+.controls label {
+  display: block;
+}
+
+/* The legend: one line per colour, a small square of the colour then words. */
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+}
+.swatch {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.4em;
+  border-radius: 2px;
+  vertical-align: middle;
 }

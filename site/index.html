@@ -1,10 +1,10 @@
 <!doctype html>
 <!--
   site/index.html: the page the browser opens first. It holds the layout (a
-  banner, a title, a box for the viewer) and loads src/main.js, which draws the
-  scan into the <canvas>. A canvas is a blank rectangle that JavaScript can
-  paint pixels into; NiiVue uses it, through WebGL (the graphics card), to show
-  the scan.
+  banner, a title, the controls, a box for the viewer) and loads src/main.js,
+  which draws the scan into the <canvas>. A canvas is a blank rectangle that
+  JavaScript can paint pixels into; NiiVue uses it, through WebGL (the graphics
+  card), to show the scan.
 -->
 <html lang="en">
   <head>
@@ -23,11 +23,37 @@
     </header>
 
     <main>
+      <!-- The controls. Each one is read by main.js whenever it changes. -->
+      <form id="controls" class="controls">
+        <fieldset>
+          <legend>Outline shown</legend>
+          <label><input type="radio" name="source" value="ai" checked /> Pretrained model (AI)</label>
+          <label><input type="radio" name="source" value="reference" /> Expert-approved reference</label>
+          <label><input type="radio" name="source" value="both" /> Both, compared</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tumor regions</legend>
+          <label><input type="checkbox" name="region" value="WT" checked /> Whole tumor (WT)</label>
+          <label><input type="checkbox" name="region" value="TC" checked /> Tumor core (TC)</label>
+          <label><input type="checkbox" name="region" value="ET" checked /> Enhancing tumor (ET)</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Outline opacity</legend>
+          <input type="range" name="opacity" min="0" max="1" step="0.05" value="0.6" />
+        </fieldset>
+      </form>
+
+      <!-- What each colour means right now; main.js rewrites it when the
+           "Outline shown" choice changes, so colour is never the only clue. -->
+      <ul id="legend" class="legend"></ul>
+
       <!-- NiiVue draws the four views (axial, coronal, sagittal, 3D) in here. -->
       <div class="viewer">
         <canvas id="viewer-canvas"></canvas>
       </div>
-      <!-- Where the crosshair is, in mm and in voxels; updated by main.js. -->
+      <!-- Where the crosshair is, in mm; updated by main.js. -->
       <p id="location">Click a view to place the crosshair.</p>
     </main>
 

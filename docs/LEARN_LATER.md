@@ -126,3 +126,20 @@
 1. What does each of `index.html`, `main.js` and `package.json` do, in one sentence each?
 2. Why do the scans live outside the project folder, and how does the page still get them during development?
 3. Clicking the tumor showed "x = −90 mm". Using `docs/ORIENTATION.md`, which side of the patient is that, compared with the middle of the brain?
+
+## Session 17: tumor outlines and region switches (Dec 18, 2026)
+
+**Main ideas**
+- The outlines are label maps (0, 1, 2, 4) on the same grid as the scan. The page checks the grid and the labels before showing anything.
+- One coloured layer is computed voxel by voxel from the switches: in single view, the innermost region switched on decides the colour; in "both", the colour says who marked the voxel (reference only, AI only, both).
+- Colours were chosen with a colour-blind check, and a written legend always says what each colour means, so colour is never the only clue.
+- The picture was proven right by counting: the number of voxels of each colour on the page equals the count from the Python code.
+
+**Files to read**
+- `site/src/main.js` (functions `singleCode`, `bothCode`, `redraw`), `site/index.html`
+- `docs/METHODS_NOTES.md` section 9
+
+**Questions to answer later (no notes)**
+1. With only TC switched on, what colour does a voxel with label 4 get in the single view, and why?
+2. In "both, compared" for ET, what does an orange voxel mean about the model?
+3. Why count voxels to check the viewer, instead of just looking at the picture?
