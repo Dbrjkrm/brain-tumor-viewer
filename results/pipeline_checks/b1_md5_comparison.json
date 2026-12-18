@@ -1,0 +1,23 @@
+{
+  "what_this_is": "MD5 of each NIfTI file in the Kaggle copy versus TCIA's .sums list, matched by file name (secondary check, U5).",
+  "tcia_nifti_training_files": 6255,
+  "kaggle_nifti_file_names": 6255,
+  "kaggle_names_with_more_than_one_copy": [
+    "BraTS2021_00495_flair.nii.gz",
+    "BraTS2021_00495_seg.nii.gz",
+    "BraTS2021_00495_t1.nii.gz",
+    "BraTS2021_00495_t1ce.nii.gz",
+    "BraTS2021_00495_t2.nii.gz",
+    "BraTS2021_00621_flair.nii.gz",
+    "BraTS2021_00621_seg.nii.gz",
+    "BraTS2021_00621_t1.nii.gz",
+    "BraTS2021_00621_t1ce.nii.gz",
+    "BraTS2021_00621_t2.nii.gz"
+  ],
+  "matching": 6255,
+  "differing": 0,
+  "only_in_tcia_list": [],
+  "only_in_kaggle_copy": [],
+  "differing_by_tcia_folder": {},
+  "differing_files": []
+}

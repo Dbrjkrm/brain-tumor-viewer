@@ -1,0 +1,14 @@
+{
+  "id": "debrajkarmaker/btv-b1-md5",
+  "title": "btv b1 md5",
+  "code_file": "b1_md5.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": ["dschettler8845/brats-2021-task1"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
