@@ -1,0 +1,16 @@
+{
+  "id": "debrajkarmaker/btv-12-monai-check",
+  "title": "btv 12 monai check",
+  "code_file": "monai_check.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "debrajkarmaker/btv-10-seen-sanity"
+  ],
+  "model_sources": []
+}
