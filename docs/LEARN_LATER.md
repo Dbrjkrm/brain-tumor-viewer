@@ -108,3 +108,21 @@
 1. What is an "edge voxel", and why does HD95 measure between edges rather than between all voxels?
 2. Why compare our code with MONAI's if our own tests already pass?
 3. Give an example where Dice is high but HD95 is bad.
+
+## Session 16: first pixels in the browser (Dec 18, 2026)
+
+**Main ideas**
+- `index.html` is the page's skeleton (banner, title, a canvas). `src/main.js` is the program that runs in the browser: it creates NiiVue and loads the scan. `package.json` lists the tools the site needs (Vite, NiiVue) and the commands (`npm run dev`, `npm run build`).
+- Vite runs the site on the laptop at `http://localhost:5173` and, later, packs it into plain files for the web.
+- Scans never go in the project folder: during development, a small rule in `vite.config.js` hands them out from `C:\BrainTumorData\web_dev`, and that rule does not exist in a built site.
+- NiiVue draws with the graphics card (WebGL). All four views share one crosshair, so clicking one view moves the others.
+- NiiVue starts in neurological convention (patient's left on screen left). The project needs radiological convention, which is Session 18's job.
+
+**Files to read**
+- `site/index.html`, `site/src/main.js`, `site/vite.config.js`, `site/package.json`
+- `docs/METHODS_NOTES.md` section 9
+
+**Questions to answer later (no notes)**
+1. What does each of `index.html`, `main.js` and `package.json` do, in one sentence each?
+2. Why do the scans live outside the project folder, and how does the page still get them during development?
+3. Clicking the tumor showed "x = −90 mm". Using `docs/ORIENTATION.md`, which side of the patient is that, compared with the middle of the brain?

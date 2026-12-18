@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  site/index.html: the page the browser opens first. It holds the layout (a
+  banner, a title, a box for the viewer) and loads src/main.js, which draws the
+  scan into the <canvas>. A canvas is a blank rectangle that JavaScript can
+  paint pixels into; NiiVue uses it, through WebGL (the graphics card), to show
+  the scan.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brain Tumor Viewer</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Must stay visible without scrolling on every page (project rules). -->
+    <p class="banner">Research and education project. Not for diagnosis.</p>
+
+    <header>
+      <h1>Brain Tumor Viewer</h1>
+      <p id="status">Loading the scan…</p>
+    </header>
+
+    <main>
+      <!-- NiiVue draws the four views (axial, coronal, sagittal, 3D) in here. -->
+      <div class="viewer">
+        <canvas id="viewer-canvas"></canvas>
+      </div>
+      <!-- Where the crosshair is, in mm and in voxels; updated by main.js. -->
+      <p id="location">Click a view to place the crosshair.</p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

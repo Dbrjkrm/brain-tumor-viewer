@@ -218,6 +218,14 @@ Written before any locked-test case has been run, so the choice cannot be steere
 
 ---
 
+## 9. The viewer (Session 16, Dec 18, 2026)
+
+- **Tools and versions:** Vite 8.4.4 (runs the site on the laptop and packs it for the web), NiiVue 0.69.0 (draws the scans with the graphics card through WebGL; BSD-2-Clause licence). Installed with exact versions in `site/package.json`; Node 26.13.1, npm 11.20.0. NiiVue 1.0 exists only as release candidates (1.0.0-rc.304 on Dec 18, 2026), so the stable 0.69.0 is used. NiiVue functions were checked against the type definitions shipped in the 0.69.0 package, not from memory.
+- **Where scans come from during development:** `C:\BrainTumorData\web_dev`, served only by the development server at addresses starting `/local-data/` (a small plugin in `site/vite.config.js`, active only for `npm run dev`). A test build (`vite build`, Dec 18) contained no scan files.
+- **First check:** seen case `BraTS2021_00106` (T1c), four views (axial, coronal, sagittal, 3D). The crosshair readout in mm matches the file header (file column 90 gives x = −90 mm). NiiVue reorients every scan internally, so its voxel numbers differ from the file's; they are not shown. NiiVue's default display is neurological convention (the patient's left on the screen's left); the switch to radiological convention and the proof against 3D Slicer are Session 18.
+
+---
+
 ## Limitations (notes for the Limitations section, Session 27)
 
 - **The full evaluation runs on the Kaggle copy** of the BraTS 2021 training data (`docs/DATA_ACCESS.md` 8.4), not on files downloaded from TCIA. Only the 8 demo cases are compared value by value with TCIA's own files (Session 14). The checksum comparison of the whole Kaggle copy with TCIA's list is a secondary check, because TCIA said Aspera checksums "have occasionally been unreliable". (Added Nov 19, 2026, at Debraj's request.)

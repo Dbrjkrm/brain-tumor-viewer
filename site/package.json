@@ -1,0 +1,16 @@
+{
+  "name": "brain-tumor-viewer-site",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Brain Tumor Viewer website: plain JavaScript, Vite and NiiVue. Research and education only, not for diagnosis.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@niivue/niivue": "0.69.0",
+    "vite": "8.4.4"
+  }
+}
