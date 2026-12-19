@@ -1,0 +1,41 @@
+{
+  "checked_on": "2026-12-19",
+  "how": "results.html opened in the development site; the summary table and the test-set sentence read from the page and compared with results/summary.json, rounded per docs/METRIC_RULES.md 5, by separate Python code",
+  "table_shown": [
+    [
+      "Whole tumor (WT)",
+      "399",
+      "0.908 ± 0.110",
+      "0.941 (0.909 to 0.963)",
+      "8.0 ± 13.1",
+      "3.0 (1.7 to 7.8)",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "Tumor core (TC)",
+      "399",
+      "0.892 ± 0.177",
+      "0.954 (0.907 to 0.970)",
+      "8.2 ± 28.4",
+      "2.2 (1.0 to 5.0)",
+      "0",
+      "2",
+      "0"
+    ],
+    [
+      "Enhancing tumor (ET)",
+      "399",
+      "0.854 ± 0.148",
+      "0.903 (0.835 to 0.933)",
+      "7.3 ± 28.3",
+      "1.4 (1.0 to 3.5)",
+      "0",
+      "2",
+      "0"
+    ]
+  ],
+  "test_set_sentence_shown": "399 cases from 346 patients (53 patients contribute more than one scan; each scan counts as one case, as in BraTS).",
+  "differences": 0
+}

@@ -238,3 +238,18 @@
 1. Where does a number in the scores panel come from, step by step, from the Kaggle run to the screen?
 2. Why does choosing a case reload the whole page instead of swapping the files?
 3. What does HD95 = 26.9 mm mean for case 00021, in plain words?
+
+## Session 20: pages and the disclaimer (Dec 19, 2026)
+
+**Main ideas**
+- Three pages share one banner and one navigation bar. The banner is "sticky": it stays at the top of the window while the page scrolls.
+- The Results & Methods table is not typed in: the page reads `results/summary.json` and builds the table, rounding only for display. If the results file changed, the page would change with it.
+- The development server is only allowed to read `site/` and `results/`, so a typo in an address cannot expose other project files.
+
+**Files to read**
+- `site/results.html`, `site/src/summary.js`, `site/about.html`, `site/vite.config.js` (the Session 20 parts)
+
+**Questions to answer later (no notes)**
+1. Why is the summary table built from `results/summary.json` instead of typed into the page?
+2. The table shows mean ± SD and median (IQR). Why are both shown for HD95?
+3. What does the About page say was AI-assisted, and is every word of it true?

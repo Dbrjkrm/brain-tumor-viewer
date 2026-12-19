@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+  site/results.html: the Results & Methods page (Session 20 skeleton). It says
+  what was tested and how, and shows the summary table. Every number on it is
+  filled in by src/results-page.js from results/summary.json; none is typed
+  here. Later sessions add the remaining results (by source, seen versus held
+  out, the worst cases) and the full methods.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Results &amp; Methods: Brain Tumor Viewer</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Must stay visible without scrolling on every page (project rules). -->
+    <p class="banner">Research and education project. Not for diagnosis.</p>
+
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Viewer</a>
+      <a href="/results.html" aria-current="page">Results &amp; Methods</a>
+      <a href="/about.html">About</a>
+    </nav>
+
+    <main class="text-page">
+      <h1>Results &amp; Methods</h1>
+
+      <h2>What was tested</h2>
+      <p>A publicly available pretrained model (MONAI <code>brats_mri_segmentation</code>, version 0.5.4) outlined the tumor in held-out brain MRI cases from a public dataset (BraTS 2021). This project did not train the model. Its outlines were compared with the expert-approved reference outlines, once, on a locked test set of cases the model had not been trained on: <span id="test-set-size">(loading)</span></p>
+      <p>The scoring rules were written down before any result was seen (<code>docs/METRIC_RULES.md</code> in the project's repository).</p>
+
+      <h2>Summary of the locked test set</h2>
+      <p>Dice measures overlap, from 0 (none) to 1 (exact). HD95 measures how far apart the two outlines' edges are, in millimetres; lower is better. Every case counts in every region: if one outline has a region and the other does not (a miss or a false alarm), that case is scored Dice 0 and the largest distance possible inside the scan as its HD95.</p>
+      <!-- On a narrow screen the table scrolls sideways inside this box,
+           instead of making the whole page wider than the screen. -->
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Region</th>
+            <th>Cases</th>
+            <th>Dice, mean ± SD</th>
+            <th>Dice, median (IQR)</th>
+            <th>HD95 in mm, mean ± SD</th>
+            <th>HD95 in mm, median (IQR)</th>
+            <th>Misses</th>
+            <th>False alarms</th>
+            <th>Correctly absent</th>
+          </tr>
+        </thead>
+        <tbody id="summary-rows"></tbody>
+      </table>
+      </div>
+      <p>SD: standard deviation. IQR: interquartile range, from the 25th to the 75th percentile. Median and IQR are shown because HD95 is strongly skewed by a few large errors.</p>
+
+      <h2>What the viewer shows</h2>
+      <p>The website shows display copies of the scans: in each scan, the brightest 0.5% of brain voxels are shown as pure white, and brightness is stored in 256 steps. All scores were computed from the original files, not from these copies. The outlines are shown exactly as they are.</p>
+
+      <h2>Data</h2>
+      <p>Scans and reference outlines: the RSNA-ASNR-MICCAI BraTS 2021 dataset, The Cancer Imaging Archive, <a href="https://doi.org/10.7937/jc8x-9874">DOI 10.7937/jc8x-9874</a> (CC BY 4.0). Each demo case also credits its source collection on the viewer page. The full list of required citations is in <code>docs/DATA_ACCESS.md</code> in the project's repository.</p>
+
+      <p class="note">This page is a skeleton: more results and the full methods are added in later sessions.</p>
+    </main>
+
+    <script type="module" src="/src/results-page.js"></script>
+  </body>
+</html>

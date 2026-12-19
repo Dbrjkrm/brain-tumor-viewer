@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  site/about.html: the About page (Session 20 skeleton). Who made the project,
+  that it is independent and not affiliated with or endorsed by the
+  university, and what was AI-assisted. No numbers on this page.
+  Draft wording by the AI assistant; Debraj Karmaker reviews it before the
+  site is published.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About: Brain Tumor Viewer</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Must stay visible without scrolling on every page (project rules). -->
+    <p class="banner">Research and education project. Not for diagnosis.</p>
+
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Viewer</a>
+      <a href="/results.html">Results &amp; Methods</a>
+      <a href="/about.html" aria-current="page">About</a>
+    </nav>
+
+    <main class="text-page">
+      <h1>About</h1>
+
+      <h2>Who made this</h2>
+      <p>Debraj Karmaker, a first-year Life Sciences student at the University of Toronto Mississauga (UTM).</p>
+      <p>This is an independent personal project. It is not affiliated with or endorsed by the University of Toronto or UTM.</p>
+
+      <h2>What this project is</h2>
+      <p>A research and education project: a viewer for a small set of public, de-identified brain MRI cases, showing a pretrained model's tumor outline next to the expert-approved reference outline, with an honest report of how the model scored on held-out cases, including where it fails. It is not a diagnostic tool and has no clinical use.</p>
+      <p>Debraj did not train the model. It is a publicly available pretrained model (MONAI <code>brats_mri_segmentation</code>). His work is checking which cases the model had not seen, evaluating it on them, and building this viewer.</p>
+
+      <h2>What was AI-assisted</h2>
+      <p>This project was built with the help of an AI coding assistant. The assistant wrote most of the code, ran the commands and drafted the documentation, following rules Debraj set in writing. Debraj set the goals and rules, made the decisions (for example, approving the rule that picks the demo cases and the way scans are prepared for display), checked every demo case by eye in 3D Slicer, and reviewed the work. He wrote all emails to people outside the project himself.</p>
+      <p>The AI coding assistant is separate from the AI model whose outlines the viewer shows.</p>
+
+      <h2>Code</h2>
+      <p>The code is open source under the MIT License: <a href="https://github.com/Dbrjkrm/brain-tumor-viewer">github.com/Dbrjkrm/brain-tumor-viewer</a>. The licence covers the code only, not the scans, which keep their own licence.</p>
+
+      <p class="note">This page is a skeleton: it is completed in a later session.</p>
+    </main>
+  </body>
+</html>

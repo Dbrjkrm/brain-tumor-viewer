@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node test/regions.test.mjs && node test/scores.test.mjs"
+    "test": "node test/regions.test.mjs && node test/scores.test.mjs && node test/summary.test.mjs"
   },
   "dependencies": {
     "@niivue/niivue": "0.69.0",

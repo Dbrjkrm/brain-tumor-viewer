@@ -13,7 +13,12 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
+
+// This folder (site/) and the repo's results/ folder, as full paths.
+const SITE_FOLDER = fileURLToPath(new URL(".", import.meta.url));
+const RESULTS_FOLDER = path.resolve(SITE_FOLDER, "..", "results");
 
 // The folder on this laptop that holds the web-ready files for development.
 const LOCAL_DATA_FOLDER = "C:/BrainTumorData/web_dev";
@@ -49,4 +54,21 @@ const serveLocalData = {
 
 export default defineConfig({
   plugins: [serveLocalData],
+  // Session 20: the Results & Methods page reads results/summary.json from
+  // the repo, so the development server may read files in site/ and in
+  // results/, and nowhere else. (results/ holds numbers and lists only; no
+  // scans are ever there.)
+  server: {
+    fs: { allow: [SITE_FOLDER, RESULTS_FOLDER] },
+  },
+  // Session 20: the site has three pages. A build packs each of them.
+  build: {
+    rolldownOptions: {
+      input: {
+        viewer: path.resolve(SITE_FOLDER, "index.html"),
+        results: path.resolve(SITE_FOLDER, "results.html"),
+        about: path.resolve(SITE_FOLDER, "about.html"),
+      },
+    },
+  },
 });

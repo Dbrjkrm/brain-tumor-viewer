@@ -135,3 +135,46 @@ main {
 .case-source {
   font-size: 0.9rem;
 }
+
+/* Session 20: the site navigation, a row of three links under the banner.
+   The current page's link is bold and not underlined. */
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid #d0d0d0;
+}
+.site-nav a {
+  color: #1a4fa0;
+}
+.site-nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: none;
+  color: #191919;
+}
+
+/* Text pages (Results & Methods, About): a comfortable reading width. */
+.text-page {
+  max-width: 62rem;
+}
+.text-page table {
+  border-collapse: collapse;
+  margin: 0.5rem 0 1rem;
+}
+.text-page th,
+.text-page td {
+  border-bottom: 1px solid #d0d0d0;
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.text-page td.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A wide table scrolls sideways inside this box on narrow screens. */
+.table-scroll {
+  overflow-x: auto;
+}
