@@ -203,3 +203,18 @@
 - A check is only trusted after it has been seen to fail: one voxel was changed on purpose in a scratch copy, and the check caught it.
 
 4. If the MD5s of two files are equal, why must every voxel also be equal? And why can two files with equal voxels still have different MD5s (think of Session 3's note on compression)?
+
+## Session 15 Half B: web files (Dec 19, 2026)
+
+**Main ideas**
+- A web copy has to be small, so each scan becomes 8-bit: 256 grey levels instead of up to 65,536. The brightest 0.5% of brain voxels are cut off ("clipped") so a few very bright spots don't make everything else dark.
+- The position information (affine, qform, sform) is copied unchanged from TCIA's file. That is what keeps left and right correct.
+- "Nothing flipped" was checked by two independent readers (nibabel in Python, and 3D Slicer), and by comparing the picture itself: a flip would scramble which voxel holds which brightness.
+
+**Files to read**
+- `scripts/prepare_web_case.py` (the comment at the top), `docs/METHODS_NOTES.md` section 11
+
+**Questions to answer later (no notes)**
+1. What is lost when a scan is converted to 8-bit, and why does it not affect any score?
+2. Why is a voxel-by-voxel correlation between the original and the 8-bit copy a good test for a flip?
+3. Why are the outlines copied exactly instead of being converted like the scans?

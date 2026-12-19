@@ -275,6 +275,17 @@ Because the two outlines share no voxel, the case's files were checked before de
 
 ---
 
+## 11. Web files (Session 15 Half B, Dec 19, 2026)
+
+`scripts/prepare_web_case.py` turns one confirmed demo case into web files in `C:\BrainTumorData\web_dev\<case>\` (outside the repo), reading only TCIA's own files (Session 14) and the locked-test AI prediction.
+
+- **Scans** (T1c, T1, T2, FLAIR): for each scan, the 99.5th percentile of its brain (non-zero) voxels is the "top"; values are cut off at the top, scaled to 0–255, rounded and stored as 8-bit. Background stays 0. The header is the TCIA file's own, so the affine, qform and sform are copied unchanged; `cal_min` 0 and `cal_max` 255 tell viewers the display range; the header's description field says it is an 8-bit web copy. What is lost: fine brightness steps, and detail among the brightest 0.5% of brain voxels. The 99.5th percentile is a display choice by the AI assistant, not a scoring rule; no score is computed from these files.
+- **Outlines:** TCIA's reference and the AI's label map, copied exactly as 8-bit (values 0, 1, 2, 4), written with the T1c header so all six files share one affine.
+- **`case.json`:** scores per region (from `results/locked_test/metrics_per_case.csv`, full precision), group, description, source collection and citation (from `results/demo_cases.csv`), the clip values, and a plain statement of what was changed from TCIA's files (CC BY 4.0 asks for this).
+- **Checks in code, after re-reading every written file:** same shape, affine, qform, sform and their codes as the original; same orientation codes; values equal to the conversion recomputed independently; background still 0; correlation with the original inside the brain above 0.99 (a flip or shift would scramble it); outlines equal in every voxel. A second, independent reader, 3D Slicer 5.12.4 (`slicer_scripts/check_web_case.py`, run without a window), found every web file's voxel-to-patient matrix equal to the original T1c's, the reference equal in every voxel, and the same tumor centre in mm.
+- **First case, `BraTS2021_00477`** (`results/web_cases/BraTS2021_00477_prepare_report.json`, `..._slicer_check.json`): all checks pass; correlations 0.9969 (T1c), 0.9953 (T1), 0.9998 (T2), 0.9996 (FLAIR); about 8,300 brain voxels per scan (0.5%) clipped to 255, and 4 T2 brain voxels rounded down to 0. Sizes in bytes: `ai_labels.nii.gz` 35,794, `case.json` 3,063, `flair.nii.gz` 1,655,934, `reference_labels.nii.gz` 34,309, `t1.nii.gz` 1,443,175, `t1c.nii.gz` 1,464,634, `t2.nii.gz` 1,491,533; total 6,128,442, against 11,327,707 for TCIA's five originals.
+- **Still to do:** Debraj's check by eye in Slicer (original and web T1c laid over each other).
+
 ## Limitations (notes for the Limitations section, Session 27)
 
 - **The full evaluation runs on the Kaggle copy** of the BraTS 2021 training data (`docs/DATA_ACCESS.md` 8.4), not on files downloaded from TCIA. Only the 8 demo cases are compared value by value with TCIA's own files (Session 14). The checksum comparison of the whole Kaggle copy with TCIA's list is a secondary check, because TCIA said Aspera checksums "have occasionally been unreliable". (Added Nov 19, 2026, at Debraj's request.)
