@@ -3,9 +3,10 @@
 #
 # What this file is for:
 #   Three tests that the whole pipeline is right, run on the 20 seen_sanity
-#   cases (cases the model TRAINED on, from data_lists/seen_sanity.csv):
+#   cases (from the BraTS 2018 set used to develop the model; which of them were in
+#   its training group is unknown; data_lists/seen_sanity.csv):
 #     1. Seen-case check: Dice per region on all 20 cases, compared with the
-#        bundle's reported numbers. These scores are OPTIMISTIC BY DESIGN and
+#        bundle's reported numbers. These scores MAY BE OPTIMISTIC and
 #        must never be presented as the result.
 #     2. Channel-swap test: on 3 cases the scans were fed in reversed order
 #        (FLAIR, T2, T1, T1c). Dice should collapse, proving the order matters
@@ -96,8 +97,9 @@ def mean_ignoring_nan(values):
 
 
 summary = {
-    "WARNING": ("SEEN cases: the model was trained on these 20 cases (BraTS 2018). "
-                "These scores are optimistic by design and are NOT the project's result."),
+    "WARNING": ("SEEN cases: these 20 come from the BraTS 2018 set used to develop the model "
+                "(individual training assignments unknown). These scores may be optimistic "
+                "and are NOT the project's result."),
     "n_cases": len(rows),
     "all_reference_labels_ok": all(r["labels_ok"] for r in rows),
     "reported_by_bundle": REPORTED,

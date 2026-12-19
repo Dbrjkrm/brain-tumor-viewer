@@ -1,5 +1,5 @@
 {
-  "WARNING": "SEEN cases: the model was trained on these 20 cases (BraTS 2018). These scores are optimistic by design and are NOT the project's result.",
+  "WARNING": "SEEN cases: these 20 come from the BraTS 2018 set used to develop the model (individual training assignments unknown). These scores may be optimistic and are NOT the project's result.",
   "n_cases": 20,
   "all_reference_labels_ok": true,
   "reported_by_bundle": {

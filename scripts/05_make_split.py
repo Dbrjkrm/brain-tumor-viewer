@@ -4,8 +4,8 @@
 #   data_lists/locked_test.csv   about 400 unseen cases. All headline numbers and all demo cases come
 #                                from here. Never used to tune or choose anything.
 #   data_lists/dev_pool.csv      the other unseen cases. Kept for the fine-tuning stretch goal and v2.
-#   data_lists/seen_sanity.csv   20 cases the model was trained on (seen_2018). Used only to check the
-#                                pipeline works (Session 10); their numbers are optimistic by design.
+#   data_lists/seen_sanity.csv   20 cases from the BraTS 2018 set used to develop the model (seen_2018). Used only to check the
+#                                pipeline works (Session 10); their numbers may be optimistic.
 #
 # How it fits the project: Session 5, Half B. PLAN.md section 5.3. These lists are committed to Git
 # BEFORE any model is run on them, so their commit date proves they were not adjusted after results.

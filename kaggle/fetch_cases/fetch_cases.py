@@ -17,7 +17,7 @@ import json
 import os
 import tarfile
 
-# Seen cases only, from data_lists/seen_sanity.csv (the model trained on them).
+# Seen cases only, from data_lists/seen_sanity.csv (from the BraTS 2018 set used to develop the model).
 CASE_IDS = ["BraTS2021_00106", "BraTS2021_00107"]   # 00107 added Session 18 (tumor on the left)
 OUTPUT = "/kaggle/working/cases"
 

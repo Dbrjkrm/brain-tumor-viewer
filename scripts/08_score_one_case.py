@@ -9,7 +9,8 @@
 #
 # How it fits the project:
 #   PLAN.md Session 8. The case is BraTS2021_00106, a seen_sanity case: the
-#   model trained on it, so these scores are OPTIMISTIC and are never the result.
+#   model was developed on the BraTS 2018 set it comes from (training group
+#   unknown), so these scores may be OPTIMISTIC and are never the result.
 #   Inputs are read from C:\BrainTumorData (scan data never enters the repo).
 #   The scores (numbers only) are saved to results/seen_sanity/; the pictures
 #   show a brain, so they are saved to C:\BrainTumorData\figures, not the repo.
@@ -64,7 +65,7 @@ raw = np.asarray(channels_image.dataobj) > 0              # shape (240, 240, 155
 from_channels = {"TC": raw[..., 0], "WT": raw[..., 1], "ET": raw[..., 2]}
 
 scores = {"case_id": CASE_ID,
-          "note": "SEEN case (in the model's BraTS 2018 training data): optimistic, NOT the real result",
+          "note": "SEEN case (from the BraTS 2018 set used to develop the model; training assignment unknown): may be optimistic, NOT the real result",
           "dice_from_label_map": {}, "dice_from_raw_channels": {}, "voxel_counts": {}}
 for name in REGION_NAMES:
     scores["dice_from_label_map"][name] = round(dice(from_label_map[name], reference[name]), 4)

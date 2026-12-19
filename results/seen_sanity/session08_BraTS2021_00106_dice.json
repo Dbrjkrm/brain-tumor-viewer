@@ -1,6 +1,6 @@
 {
   "case_id": "BraTS2021_00106",
-  "note": "SEEN case (in the model's BraTS 2018 training data): optimistic, NOT the real result",
+  "note": "SEEN case (from the BraTS 2018 set used to develop the model; training assignment unknown): may be optimistic, NOT the real result",
   "dice_from_label_map": {
     "WT": 0.9504,
     "TC": 0.9329,

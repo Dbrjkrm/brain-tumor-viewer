@@ -48,7 +48,7 @@ Old and new hashes (all ten commits; every pair has the identical Git tree):
 
 ## 2. Leakage checks
 
-The model (MONAI `brats_mri_segmentation`, not trained by us) was trained on the 285 BraTS 2018 training cases. A case it may have seen must never be used to test it.
+The model (MONAI `brats_mri_segmentation`, not trained by us) was developed on the 285 BraTS 2018 training cases. Its authors split them into 200 for training, 42 for validation and 43 for testing (model card, the bundle's `docs/README.md`) and did not publish which case went where. These are cases from the BraTS 2018 set used to develop the model; their individual training assignments are unknown, so all 285 are excluded from the test. A case the model may have seen must never be used to test it. (Wording corrected Dec 18, 2026, after the independent audit, finding F01: earlier text said the model was trained on all 285.)
 
 ### 2.1 Check A: the organisers' ID mapping (Session 4)
 
@@ -100,7 +100,7 @@ Note: case `BraTS2021_00495` was opened in Session 3 (Nov 16), before these list
 
 ### 4.1 Where the model comes from
 
-- **Model:** MONAI `brats_mri_segmentation`, a SegResNet pretrained by the MONAI team on the 285 BraTS 2018 training cases. **We did not train it.** It outlines (segments) three tumor regions; it does not detect or diagnose anything.
+- **Model:** MONAI `brats_mri_segmentation`, a SegResNet pretrained by the MONAI team on BraTS 2018 data: of the 285 BraTS 2018 training cases, 200 were used for training, 42 for validation and 43 for testing, in a split whose case lists are not published. **We did not train it.** It outlines (segments) three tumor regions; it does not detect or diagnose anything.
 - **Source:** MONAI's official Hugging Face repository, https://huggingface.co/MONAI/brats_mri_segmentation, pinned to commit `370f7f9d062745fbac445e7fe6d6616d35df04ec` ("Upload brats_mri_segmentation version 0.5.4", Jun 30, 2025, signed by `project-monai`). Pinning the commit means every run gets exactly these files. The bundle's own `configs/metadata.json` says `"version": "0.5.4"` (checked inside the Kaggle run).
 - **Why not the newest version:** 0.5.5 appeared on Dec 11, 2026. Its only change is "add an optional ROCm inference config for AMD GPUs", which does not affect our runs. PLAN.md names 0.5.4, so we stay on it. The NVIDIA NGC "monaihosting" route lists versions only up to 0.4.5, so it was not used.
 - **Licence:** Apache 2.0 (the bundle's `LICENSE` file).
@@ -140,7 +140,7 @@ Read from the v0.5.4 file itself (fingerprint above).
 
 Kaggle run `btv-07-one-case` (version 2), report in `results/pipeline_checks/session07_one_case_report.json`.
 
-- **Case:** `BraTS2021_00106`, the first case in `data_lists/seen_sanity.csv` (chosen by that rule, before looking). It is in the model's training data, so every score from it is optimistic. No locked-test case was used (PLAN.md catch-up rules).
+- **Case:** `BraTS2021_00106`, the first case in `data_lists/seen_sanity.csv` (chosen by that rule, before looking). It is one of the BraTS 2018 cases used to develop the model (whether for training, validation or testing is unknown), so every score from it may be optimistic. No locked-test case was used (PLAN.md catch-up rules).
 - **Software inside the run:** Python 3.11.18, numpy 1.24.4, PyTorch 2.4.0+cu121, MONAI 1.4.0, nibabel 5.2.1, exactly the bundle's declared versions. Bundle version 0.5.4; the weights' SHA-256 matched the probe run's record.
 - **Input:** 4 × 240 × 240 × 155, files stacked as `t1ce, t1, t2, flair` = T1c, T1, T2, FLAIR. Reference label values: 0, 1, 2 and 4 only.
 - **Time and memory:** 0.69 s for the model on one case (sliding window, sigmoid and threshold; loading and normalising the files are not counted), peak GPU memory 2,981 MB, on one Tesla T4.
@@ -168,16 +168,18 @@ Kaggle run `btv-10-seen-sanity` (made by `scripts/make_kaggle_run.py` from `kagg
 
 **Pass/fail rules, written into the script before any of these results existed:** the seen-case mean Dice per region may be at most 0.05 below the bundle's reported number; the channel swap must lower mean Dice by at least 0.20 in every region; the reference scored against itself must give exactly 1.0 in every non-empty region.
 
-### 6.1 Why the seen-case number is optimistic and is never the result
+### 6.1 Why the seen-case number may be optimistic and is never the result
 
-These 20 cases are BraTS 2018 training cases: the model learned from these exact scans and their outlines. Scoring a model on its own training cases measures how well it remembers, not how well it works on new patients, so the number is expected to be at least as good as on unseen cases. It is used only to show the pipeline (file order, normalisation, channel order, region rules, Dice code) is wired correctly: a badly wired pipeline scores far lower even on training cases.
+These 20 cases come from the BraTS 2018 set used to develop the model. The authors split those 285 cases into 200 for training, 42 for validation and 43 for testing, and did not publish which case went where, so for any one of our 20 cases we do not know whether the model learned from it, was chosen with its help, or was tested on it. A score on cases that may have been used in development can be higher than on new patients, so it is never the result. It is used only to show the pipeline (file order, normalisation, channel order, region rules, Dice code) is wired correctly: a badly wired pipeline scores far lower even on these cases.
+
+*Correction, Dec 18, 2026 (audit finding F01):* this section first said the model "learned from these exact scans". That was stronger than the evidence: it is true only for those of the 20 that were in the authors' training group, which is unknown.
 
 ### 6.2 Results (all three tests pass)
 
 - **Run:** 20 of 20 cases finished; all 20 reference outlines have label values within {0, 1, 2, 4} (U14, for these cases); all 20 grids 240 × 240 × 155 with orientation `L, P, S`. Model time per case 0.405–0.739 s (median 0.409 s; the first case is slowest while the GPU warms up); peak GPU memory 2,981 MB.
 - **Seen-case check (optimistic):** mean Dice WT **0.8923**, TC **0.8661**, ET **0.7619** (bundle's reported: 0.9026, 0.8559, 0.7905). All within the 0.05 allowance. Lowest per case: WT 0.7377, TC 0.5338, ET 0.0.
 - **The ET zeros are not a bug.** Three of the 20 cases have **no enhancing tumor in the reference** (`BraTS2021_01480`, `01499`, both TCGA-LGG low-grade gliomas, and `01439`, Collection 4). The model marked 4,587 and 935 ET voxels in the first two, so their ET Dice is 0 by the formula; in `01439` it marked none, so ET is empty in both (0 / 0, left as "not a number" and left out of the mean above). These are exactly the cases `docs/METRIC_RULES.md` must give a rule for, and the rule visibly changes the ET mean.
-- **A note on WT:** the seen-case WT mean (0.8923) is slightly below the bundle's reported validation number, although these are training cases. A possible reason, not checked: the BraTS 2021 reference outlines were re-made in 2021 (fused, refined and approved again; `docs/DATA_ACCESS.md` 6.1), so they are not identical to the 2018 outlines the model trained on. It is within the rule fixed in advance and does not point to a wiring fault (the channel-swap test below shows the wiring matters and is right).
+- **A note on WT:** the seen-case WT mean (0.8923) is slightly below the bundle's reported validation number, although these cases were used to develop the model. Possible reasons, not checked: the BraTS 2021 reference outlines were re-made in 2021 (fused, refined and approved again; `docs/DATA_ACCESS.md` 6.1), so they are not identical to the 2018 outlines the model was developed with; and some of the 20 may have been in the authors' validation or test groups rather than their training group. It is within the rule fixed in advance and does not point to a wiring fault (the channel-swap test below shows the wiring matters and is right).
 - **Channel-swap test** (scans fed in reversed order, FLAIR, T2, T1, T1c, on the first 3 seen cases by rule: `00106`, `00107`, `00116`): mean Dice fell from 0.946 to 0.347 (WT), 0.916 to 0.179 (TC) and 0.848 to 0.185 (ET). The model clearly depends on the order, and our normal order is the one it was trained with.
 - **Label test:** every non-empty region of every reference scored exactly 1.0 against itself through our own code.
 
@@ -253,4 +255,4 @@ The 5 lowest case scores (mean of the three Dice values) in `results/worst_20_ca
 - **The full evaluation runs on the Kaggle copy** of the BraTS 2021 training data (`docs/DATA_ACCESS.md` 8.4), not on files downloaded from TCIA. Only the 8 demo cases are compared value by value with TCIA's own files (Session 14). The checksum comparison of the whole Kaggle copy with TCIA's list is a secondary check, because TCIA said Aspera checksums "have occasionally been unreliable". (Added Nov 19, 2026, at Debraj's request.)
 - **The leakage check trusts the organisers' records.** For private-collection cases (351 with no earlier TCIA copy) there is no public patient ID, so "this patient was not in BraTS 2018" rests on the organisers' mapping file alone; check B can confirm the source but not the patient's identity.
 - **The reference outlines started as computer output** and were then corrected and approved by experts (`docs/DATA_ACCESS.md` 6.4).
-- **`seen_sanity` scores are optimistic by design** (the model trained on those cases) and are never presented as the result.
+- **`seen_sanity` scores may be optimistic** (cases from the BraTS 2018 set used to develop the model; their individual training assignments are unknown) and are never presented as the result.

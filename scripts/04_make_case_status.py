@@ -3,10 +3,10 @@
 # What this file is for: it gives every BraTS 2021 training case a leakage status and a patient ID,
 # and saves them as data_lists/case_status.csv (IDs and labels only, no scan data).
 #
-# How it fits the project: Session 4 (Leakage check A). The pretrained model was trained on the
-# BraTS 2018 training cases. A case it may have seen must never be used to test it.
+# How it fits the project: Session 4 (Leakage check A). The pretrained model was developed on the
+# BraTS 2018 training cases (200 training, 42 validation, 43 testing; which case was where is unknown). A case it may have seen must never be used to test it.
 # The three statuses:
-#   seen_2018                 the patient has a scan in BraTS 2018: the model trained on it
+#   seen_2018                 the patient has a scan in BraTS 2018: the model may have been trained on it
 #   in_earlier_year_not_2018  the patient has a scan in BraTS 2017, 2019 or 2020, but not 2018
 #   new_in_2021               the patient has no scan in any earlier year: the only cases eligible for testing
 #

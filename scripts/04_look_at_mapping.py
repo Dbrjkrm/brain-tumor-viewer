@@ -6,7 +6,8 @@
 #
 # How it fits the project: Session 4 (Leakage check A). The mapping file lists every BraTS 2021
 # case with its ID in each earlier BraTS year. A case with an ID in the 2018 column was in the
-# data the pretrained model was trained on, so it cannot count as "unseen".
+# set used to develop the pretrained model (its individual training assignments are unknown),
+# so it cannot count as "unseen".
 # The file came from Synapse (see docs/DATA_ACCESS.md section 8.3) and lives outside the project,
 # in C:\BrainTumorData\meta, so it is never uploaded to GitHub.
 #

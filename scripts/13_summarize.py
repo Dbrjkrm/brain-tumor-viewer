@@ -102,7 +102,7 @@ pd.DataFrame(rows).sort_values("cases", ascending=False).to_csv(
 # ---- 3. Held out versus seen ---------------------------------------------------
 rows = []
 for label, table in [("locked test (held out): the result", locked),
-                     ("seen in training: optimistic, not the result", seen)]:
+                     ("BraTS 2018 development cases: may be optimistic, not the result", seen)]:
     for region in REGIONS:
         rows.append({"set": label, "region": region, "cases": len(table),
                      "dice_mean": table[f"dice_{region}"].mean(),

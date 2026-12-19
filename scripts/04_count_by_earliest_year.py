@@ -4,8 +4,8 @@
 # first BraTS year the same scan appeared in (2017, 2018, 2019, 2020, or "new in 2021"),
 # and prints how many cases fall in each group. It only reads and prints; it saves nothing.
 #
-# How it fits the project: Session 4 (Leakage check A). The pretrained model was trained on the
-# BraTS 2018 training cases, so these counts show how much of BraTS 2021 the model may already
+# How it fits the project: Session 4 (Leakage check A). The pretrained model was developed on the
+# BraTS 2018 training cases (200 training, 42 validation, 43 testing; which case was where is unknown), so these counts show how much of BraTS 2021 the model may already
 # have seen. The next script uses the same reading to label every case.
 #
 # How to run it, from the project folder:
@@ -62,4 +62,4 @@ print()
 
 # The number the leakage check cares about most: cases with a name in the 2018 column.
 in_2018 = (cases["BraTS2018"] != "N/A").sum()
-print("Cases that were in BraTS 2018 (the model's training year):", in_2018)
+print("Cases that were in BraTS 2018 (the set used to develop the model):", in_2018)

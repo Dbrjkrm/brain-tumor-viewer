@@ -15,7 +15,7 @@
 - Software versions matter. The bundle was made with MONAI 1.4.0, which needs an older numpy than Kaggle now has, so each run builds a separate Python 3.11 toolbox with the exact versions the bundle declares.
 - `inference.json` is the recipe: load the four scans in the order T1c, T1, T2, FLAIR; normalise each scan's brain voxels to mean 0 and spread 1; run the network over a sliding window; sigmoid; threshold at 0.5; output channels TC, WT, ET.
 - Channel order is checked, not assumed: each output channel should overlap best with the reference region of the same name.
-- The test case was a *seen* case (in the model's training data), chosen by a fixed rule (first in `seen_sanity.csv`). No locked-test case is touched until the metric rules are approved.
+- The test case was a *seen* case (from the BraTS 2018 set used to develop the model), chosen by a fixed rule (first in `seen_sanity.csv`). No locked-test case is touched until the metric rules are approved.
 
 **Files to read**
 - `docs/METHODS_NOTES.md` section 4
@@ -63,7 +63,7 @@
 
 **Main ideas**
 - Three tests with pass/fail rules fixed before seeing results: seen-case Dice near the reported numbers; a channel swap collapses Dice; the reference against itself scores 1.0.
-- Seen-case scores are optimistic by design (the model trained on those cases). They test the wiring, never the model's real ability.
+- Seen-case scores may be optimistic: the cases come from the BraTS 2018 set used to develop the model (200 training, 42 validation, 43 testing; which case was where is unknown). Corrected Dec 18, 2026: this line first said the model trained on them. They test the wiring, never the model's real ability.
 - Some tumors have no enhancing part. Then a few predicted ET voxels give ET Dice 0, and an empty prediction gives 0 / 0. The rule for these must be fixed before the locked-test results exist.
 - The batch run checks the case list's fingerprint before it starts, so it can only run on the frozen list.
 

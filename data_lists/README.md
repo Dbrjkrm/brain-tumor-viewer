@@ -14,7 +14,7 @@ One row per BraTS 2021 training case (1,251 rows). Made by `scripts/04_make_case
 |---|---|
 | `case_id` | The case's BraTS 2021 name, as used in the Kaggle copy, for example `BraTS2021_00097` |
 | `patient_id` | The patient: the BraTS 2023 name without its timepoint, for example `BraTS-GLI-00097`. 118 patients have two scans (two rows with the same `patient_id`) |
-| `status` | `seen_2018`: the patient has a scan in BraTS 2018, the data the model was trained on. `in_earlier_year_not_2018`: the patient has a scan in BraTS 2017, 2019 or 2020, but not 2018. `new_in_2021`: the patient has no scan in any earlier year |
+| `status` | `seen_2018`: the patient has a scan in BraTS 2018, the set used to develop the model (the authors' split: 200 training, 42 validation, 43 testing; which case is in which group is unknown, so all are excluded from the test). `in_earlier_year_not_2018`: the patient has a scan in BraTS 2017, 2019 or 2020, but not 2018. `new_in_2021`: the patient has no scan in any earlier year |
 
 The status is decided per patient: if any scan of a patient was in an earlier year, all of that patient's scans get that status.
 
@@ -39,6 +39,6 @@ Made by `scripts/05_make_split.py` with seed `20261119`. Columns: `case_id`, `pa
 |---|---|---|---|
 | `locked_test.csv` | 399 | 346 | All headline numbers and all 8 demo cases. Never used to tune or choose anything |
 | `dev_pool.csv` | 487 | 422 | The rest of the unseen pool. Fine-tuning stretch goal and v2 only |
-| `seen_sanity.csv` | 20 | 20 | Cases the model trained on. Pipeline check only (Session 10); their scores are optimistic by design and are never the result |
+| `seen_sanity.csv` | 20 | 20 | Cases from the BraTS 2018 set used to develop the model; their individual training assignments are unknown. Pipeline check only (Session 10); their scores may be optimistic and are never the result |
 
 The split is by patient (both scans of a two-scan patient are on the same side) and stratified by institution and by number of scans. How and why: `docs/METHODS_NOTES.md`.

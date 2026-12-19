@@ -60,7 +60,7 @@ For each region (WT, TC, ET) and each metric (Dice, HD95):
 - The second view from section 4 (reference not empty only).
 - **By source collection:** the same numbers for each institution group used in the split (`docs/METHODS_NOTES.md` 3), with n. Groups with fewer than 5 cases are shown with their n and a note that they are too small to compare.
 - **Cases versus patients:** 53 patients contribute two scans each (a scan and a later one). Each scan counts as one case, as BraTS does. This is stated, together with the patient count (346), as a limitation: two scans of one person are not independent.
-- **Seen versus held out:** the seen-sanity numbers next to the locked-test numbers, labelled "seen in training: optimistic, not the result".
+- **Seen versus held out:** the seen-sanity numbers next to the locked-test numbers, labelled "BraTS 2018 development cases: may be optimistic, not the result" (wording corrected Dec 18, 2026; see "Changes after approval").
 - **Rounding** happens only for display: Dice to 3 decimal places, HD95 to 1 decimal place in mm. Files in `results/` keep full precision. Every number shown anywhere is read from `results/`, never typed by hand.
 
 ## 6. Failures and re-runs
@@ -70,4 +70,6 @@ For each region (WT, TC, ET) and each metric (Dice, HD95):
 
 ## Changes after approval
 
-None yet.
+Each change below was made after the locked-test results were seen. None changes how any score is calculated, and no score changed.
+
+- **Dec 18, 2026, wording of the seen-case label (section 5).** It said "seen in training: optimistic, not the result". The model card splits the 285 BraTS 2018 cases into 200 training, 42 validation and 43 testing without saying which case is where, so "in training" was stronger than the evidence. New label: "BraTS 2018 development cases: may be optimistic, not the result". Found by the independent audit of commit `2791eec` (finding F01).
