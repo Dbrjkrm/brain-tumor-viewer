@@ -1,0 +1,63 @@
+{
+  "checked_on": "2026-12-19",
+  "changed_nothing": true,
+  "slicer_files_found": [
+    {
+      "path": "C:\\BrainTumorData\\cases\\BraTS2021_00106\\Reference (expert-approved).seg.nrrd",
+      "bytes": 42424,
+      "modified": "2026-12-18T18:59:27"
+    },
+    {
+      "path": "C:\\BrainTumorData\\cases\\BraTS2021_00107\\Reference (expert-approved).seg.nrrd",
+      "bytes": 23171,
+      "modified": "2026-12-18T18:59:18"
+    },
+    {
+      "path": "C:\\BrainTumorData\\kaggle_out\\07_one_case\\predictions\\Model prediction.seg.nrrd",
+      "bytes": 42845,
+      "modified": "2026-12-18T18:59:27"
+    },
+    {
+      "path": "C:\\Users\\debra\\OneDrive\\Documents\\2026-12-18-Scene.mrml",
+      "bytes": 17322,
+      "modified": "2026-12-18T18:59:27"
+    }
+  ],
+  "original_scans_and_outlines_vs_tcia_md5": {
+    "checked": 111,
+    "match": 111,
+    "differ": [],
+    "not_in_list": []
+  },
+  "locked_test_run": {
+    "local": "C:\\BrainTumorData\\kaggle_out\\12_locked_test\\12_locked_test",
+    "fresh_download": "C:\\BrainTumorData\\kaggle_out\\recheck_dec19\\12_locked_test\\12_locked_test",
+    "compared": 1597,
+    "identical": 1597,
+    "differ": [],
+    "missing_locally": [],
+    "extra_locally": []
+  },
+  "one_case_run_00106": {
+    "local": "C:\\BrainTumorData\\kaggle_out\\07_one_case\\predictions",
+    "fresh_download": "C:\\BrainTumorData\\kaggle_out\\recheck_dec19\\07_one_case\\predictions",
+    "compared": 2,
+    "identical": 2,
+    "differ": [],
+    "missing_locally": [],
+    "extra_locally": []
+  },
+  "cases_folder_copy_of_00106_prediction": {
+    "local": "C:\\BrainTumorData\\cases\\BraTS2021_00106",
+    "fresh_download": "C:\\BrainTumorData\\kaggle_out\\recheck_dec19\\07_one_case\\predictions",
+    "compared": 2,
+    "identical": 2,
+    "differ": [],
+    "missing_locally": [],
+    "extra_locally": []
+  },
+  "locked_test_pred_labels_files_identical": 399,
+  "slicer_files_tracked_in_repo": [],
+  "slicer_files_in_repo_folder": [],
+  "problems": []
+}
