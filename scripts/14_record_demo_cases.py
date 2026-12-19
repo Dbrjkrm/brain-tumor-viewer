@@ -92,8 +92,11 @@ def tumor_side(case_id):
     return "unclear"
 
 
+# Dice is shown to 3 decimal places, as docs/METRIC_RULES.md 5 says (changed from
+# 2 places on Dec 19, 2026, at Debraj's request, before the descriptions were
+# shown on the site).
 def dice_text(row):
-    return f"Dice WT {row['dice_WT']:.2f}, TC {row['dice_TC']:.2f}, ET {row['dice_ET']:.2f}"
+    return f"Dice WT {row['dice_WT']:.3f}, TC {row['dice_TC']:.3f}, ET {row['dice_ET']:.3f}"
 
 
 def describe(row, side):
@@ -123,7 +126,7 @@ def describe(row, side):
         pred, ref = int(f[f"predicted_voxels_{region}"]), int(f[f"reference_voxels_{region}"])
         what = {"under-call": "the AI marked too little", "over-call": "the AI marked too much"}[f["kind"]]
         return (f"A clear failure in which {what}: in the {REGION_NAMES[region]} it marked {pred:,} "
-                f"voxels where the reference has {ref:,} (Dice {row[f'dice_{region}']:.2f}). "
+                f"voxels where the reference has {ref:,} (Dice {row[f'dice_{region}']:.3f}). "
                 f"The reference whole tumor is about {mL:.0f} mL, on the patient's {side} "
                 f"(case score {row['case_score']:.3f}; {dice_text(row)}).")
     # group 4: variety

@@ -64,6 +64,7 @@ const singleRegionsBox = document.getElementById("regions-single");
 const compareRegionBox = document.getElementById("regions-compare");
 const casePicker = document.getElementById("case-picker");
 const caseGroupLine = document.getElementById("case-group");
+const caseDescriptionLine = document.getElementById("case-description");
 const scanPicker = document.getElementById("scan-picker");
 const loadingMessage = document.getElementById("loading");
 const scoresPanel = document.getElementById("scores");
@@ -229,6 +230,7 @@ async function chooseCase() {
     casePicker.append(option);
   });
   caseGroupLine.textContent = listing.cases[ids.indexOf(CASE_ID)].group_label;
+  caseDescriptionLine.textContent = listing.cases[ids.indexOf(CASE_ID)].description;
   casePicker.addEventListener("change", () => {
     window.location.search = `?case=${encodeURIComponent(casePicker.value)}`;
   });

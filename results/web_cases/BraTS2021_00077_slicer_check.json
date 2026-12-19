@@ -1,0 +1,51 @@
+{
+  "case_id": "BraTS2021_00077",
+  "slicer_version": "5.12.4",
+  "ijk_to_ras_original_t1c": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      239.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "tumor_centre_ras_mm_original": [
+    -97.94759099068037,
+    150.144241397844,
+    91.84730095630216
+  ],
+  "tumor_centre_ras_mm_web": [
+    -97.94759099068037,
+    150.144241397844,
+    91.84730095630216
+  ],
+  "checks": {
+    "t1c_matrix_equals_original_t1c": true,
+    "t1_matrix_equals_original_t1c": true,
+    "t2_matrix_equals_original_t1c": true,
+    "flair_matrix_equals_original_t1c": true,
+    "reference_labels_matrix_equals_original_t1c": true,
+    "ai_labels_matrix_equals_original_t1c": true,
+    "reference_every_voxel_equal": true,
+    "tumor_centre_same_mm": true
+  },
+  "all_pass": true
+}

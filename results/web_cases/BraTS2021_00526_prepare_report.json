@@ -72,8 +72,8 @@
       "sha256": "255f0109624d23047ed7e69eddc9747eced7bebb83bde623dcb007f9af224ad2"
     },
     "case.json": {
-      "bytes": 3335,
-      "sha256": "4e95b475565361e3485c8524db7676af1f126bf47c6461046bdd7b57aa2418fa"
+      "bytes": 3338,
+      "sha256": "10729b93cd05e984577ec371f1d9691d11946ddbe7753849db8a8ab6f12dbf89"
     },
     "flair.nii.gz": {
       "bytes": 1813014,
@@ -96,7 +96,7 @@
       "sha256": "63b192f2732e6c0016a4322a515168dd22f62c1f8f376bf7f25b2b2047de7c99"
     }
   },
-  "total_bytes": 6965883,
+  "total_bytes": 6965886,
   "original_tcia_bytes": 12643679,
   "scans": {
     "t1c": {

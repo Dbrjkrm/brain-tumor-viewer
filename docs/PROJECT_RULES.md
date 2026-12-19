@@ -76,7 +76,8 @@ Do not run ahead into later sessions, and do not add features that are not in PL
 
 - Author: Debraj Karmaker (full name) on the About page, README and repo.
 - Project name: "Brain Tumor Viewer". Repo: `brain-tumor-viewer`. Data repo: `brain-tumor-viewer-data`.
-- No "UTM" or "University of Toronto" in the project name or branding. The About page may say he is a first-year Life Sciences student at UTM, with a clear note that this is an independent personal project, not affiliated with or endorsed by the university.
+- No "UTM" or "University of Toronto" in the project name, branding or About page (changed Dec 19, 2026, at his request). The About page says "Debraj Karmaker, a first-year Life Sciences student." and "This is an independent personal project. It is not affiliated with or endorsed by any institution."
+- The About page names no AI tool; it says "AI coding assistants" (Dec 19, 2026, at his request).
 - The About page states honestly what was AI-assisted.
 
 ## Data rules

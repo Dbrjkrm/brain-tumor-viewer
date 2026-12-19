@@ -6,49 +6,57 @@
       "case_id": "BraTS2021_00477",
       "group": "1 typical",
       "group_label": "Typical case: overall score close to the middle (median) of the test cases it was chosen from",
-      "source_collection": "UCSF-PDGM"
+      "source_collection": "UCSF-PDGM",
+      "description": "A typical case: its score (0.919) is one of the 2 cases equally closest to the median score of the 250 eligible cases (0.919). A tumor of about 193 mL on the patient's left, where the AI and reference outlines largely overlap (Dice WT 0.911, TC 0.943, ET 0.903)."
     },
     {
       "case_id": "BraTS2021_00526",
       "group": "1 typical",
       "group_label": "Typical case: overall score close to the middle (median) of the test cases it was chosen from",
-      "source_collection": "UCSF-PDGM"
+      "source_collection": "UCSF-PDGM",
+      "description": "A typical case: its score (0.919) is one of the 2 cases equally closest to the median score of the 250 eligible cases (0.919). A tumor of about 163 mL on the patient's right, where the AI and reference outlines largely overlap (Dice WT 0.940, TC 0.967, ET 0.850)."
     },
     {
       "case_id": "BraTS2021_00077",
       "group": "2 good",
       "group_label": "Good case: overall score in the top quarter, but not the very best",
-      "source_collection": "UCSF-PDGM"
+      "source_collection": "UCSF-PDGM",
+      "description": "A good case: its score (0.954) is near the middle of the top quarter (87.5th percentile 0.954), not the very best. A tumor of about 197 mL on the patient's right, with close agreement between the outlines (Dice WT 0.956, TC 0.976, ET 0.929); image-quality note from the Slicer check: curved streaks on T1, much fainter on T1c, likely an MRI artifact such as patient motion; cause not confirmed."
     },
     {
       "case_id": "BraTS2021_00006",
       "group": "2 good",
       "group_label": "Good case: overall score in the top quarter, but not the very best",
-      "source_collection": "UCSF-PDGM"
+      "source_collection": "UCSF-PDGM",
+      "description": "A good case: its score (0.954) is near the middle of the top quarter (87.5th percentile 0.954), not the very best. A tumor of about 138 mL on the patient's left, with close agreement between the outlines (Dice WT 0.973, TC 0.975, ET 0.912)."
     },
     {
       "case_id": "BraTS2021_00021",
       "group": "3 failure",
       "group_label": "Failure: one of the lowest overall scores",
-      "source_collection": "UCSF-PDGM"
+      "source_collection": "UCSF-PDGM",
+      "description": "A clear failure in which the AI marked too little: in the enhancing tumor it marked 2,501 voxels where the reference has 6,769 (Dice 0.378). The reference whole tumor is about 89 mL, on the patient's right (case score 0.530; Dice WT 0.750, TC 0.462, ET 0.378)."
     },
     {
       "case_id": "BraTS2021_00753",
       "group": "3 failure",
       "group_label": "Failure: one of the lowest overall scores",
-      "source_collection": "UCSF-PDGM"
+      "source_collection": "UCSF-PDGM",
+      "description": "A clear failure in which the AI marked too much: in the whole tumor it marked 56,862 voxels where the reference has 6,880 (Dice 0.081). The reference whole tumor is about 7 mL, on the patient's right (case score 0.105; Dice WT 0.081, TC 0.099, ET 0.133)."
     },
     {
       "case_id": "BraTS2021_01054",
       "group": "4 variety",
       "group_label": "Variety: chosen for its small tumor",
-      "source_collection": "UPENN-GBM"
+      "source_collection": "UPENN-GBM",
+      "description": "The smallest reference whole tumor among the eligible cases (5,904 voxels, about 6 mL), on the patient's left. The AI outline has 10,838 whole-tumor voxels (Dice WT 0.701, TC 0.890, ET 0.805), and 1 of them lies just outside the brain's edge."
     },
     {
       "case_id": "BraTS2021_00732",
       "group": "4 variety",
       "group_label": "Variety: chosen for its small tumor",
-      "source_collection": "UCSF-PDGM"
+      "source_collection": "UCSF-PDGM",
+      "description": "Stands in for a case without enhancing tumor, because no eligible case lacks one (the rule's stated fallback): the second-smallest reference whole tumor (6,046 voxels), on the patient's left. The AI outline has 17,675 whole-tumor voxels (Dice WT 0.488, TC 0.895, ET 0.719), and 626 of them lie just outside the brain's edge."
     }
   ]
 }

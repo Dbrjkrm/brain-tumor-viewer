@@ -1,0 +1,2 @@
+case_id,checked_on,checked_by,what_was_checked,result
+BraTS2021_00477,2026-12-19,Debraj Karmaker,"original TCIA T1c underneath, 8-bit web T1c on top at half strength (slicer_scripts/check_web_case.py); faded between them in the axial, coronal and sagittal views","nothing moved, jumped or flipped"

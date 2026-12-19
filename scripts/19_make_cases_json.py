@@ -12,7 +12,8 @@
 #       exactly (so the site can only show numbers that come from results/).
 #
 # How it fits the project:
-#   cases.json holds names and labels only, no scan data and no scores. It is
+#   cases.json holds names, labels and each case's two-sentence description
+#   (added Dec 19, 2026), no scan data. It is
 #   written next to the web files (C:\BrainTumorData\web_dev, which the
 #   development server serves at /local-data/) and a copy is kept in the repo
 #   at results/web_cases/cases.json as a record.
@@ -74,12 +75,16 @@ for _, row in final.iterrows():
                 or shown["hd95_mm"] != float(metrics.loc[case_id, f"hd95_{region}_mm"])
                 or shown["case_type"] != metrics.loc[case_id, f"case_type_{region}"]):
             problems.append(f"{case_id} {region}: case.json scores differ from metrics_per_case.csv")
-    # ---- 3. The picker entry: names and labels only -----------------------------------
+    # ---- 3. Its description equals results/demo_cases.csv (Dice to 3 decimals) -------
+    if case_info["description"] != row["description"]:
+        problems.append(f"{case_id}: case.json description differs from demo_cases.csv")
+    # ---- 4. The picker entry: names, labels and the description -----------------------
     cases.append({
         "case_id": case_id,
         "group": row["group"],
         "group_label": GROUP_LABELS[row["group"]],
         "source_collection": row["source_collection"],
+        "description": row["description"],
     })
 
 if problems:

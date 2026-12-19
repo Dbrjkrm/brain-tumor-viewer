@@ -178,3 +178,10 @@ main {
 .table-scroll {
   overflow-x: auto;
 }
+
+/* The case's two-sentence description: its own full-width line. */
+.case-description {
+  flex-basis: 100%;
+  margin: 0;
+  max-width: 62rem;
+}
