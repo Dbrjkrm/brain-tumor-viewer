@@ -197,3 +197,9 @@
 1. Why does the "good" group take cases near the 87.5th percentile instead of the 3 best cases?
 2. The median of 250 numbers is the average of the 125th and 126th. Why does that make those two cases tie, and which one does the rule put first?
 3. In case 00732 the AI marked 626 voxels outside the brain, and the reference marked none. Is that a reason to drop the case? Why or why not?
+
+**Added after the TCIA download (same day)**
+- TCIA's own files were compared with the Kaggle copy in two ways: the MD5 fingerprint (are the bytes identical?) and the picture itself (same grid, same position information, same value in every voxel). Both agreed for all 40 files.
+- A check is only trusted after it has been seen to fail: one voxel was changed on purpose in a scratch copy, and the check caught it.
+
+4. If the MD5s of two files are equal, why must every voxel also be equal? And why can two files with equal voxels still have different MD5s (think of Session 3's note on compression)?

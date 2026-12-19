@@ -448,6 +448,10 @@ Done by Debraj in his own browser with the IBM Aspera desktop app 1.1.2 (install
 - **Checks on the check:** the Kaggle-side MD5 of `BraTS2021_00118_seg.nii.gz` equals the value computed from Debraj's own TCIA download (8.5); the 6,255 files have 6,255 different MD5s; and when one value was changed on purpose in a test copy, the script reported exactly 1 difference.
 - **What it does not prove:** TCIA warned that Aspera checksum lists have occasionally been unreliable (10.1). Here the list agrees with an independent download for one file and with the Kaggle copy for all files, so that risk did not show up. Only TCIA's own files are still the ones displayed, and the 8 demo cases are still compared value by value in Session 14, as planned.
 
+### 8.7 The 8 demo cases from TCIA (Session 14, Dec 19, 2026) (CONFIRMED)
+
+Downloaded by Debraj with IBM Aspera in his own browser, one case folder at a time from `RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/<collection>/`, never a whole collection: 40 files, 82,403,500 bytes, kept in `C:\BrainTumorData\tcia_cases\<case>\` (outside the repo). All 40 have the MD5 that the `.sums` list gives, are byte for byte the Kaggle copies, and are equal to them in grid, orientation and every voxel (`results/demo_selection/tcia_vs_kaggle.json`; METHODS_NOTES 7.1). Checked by eye in 3D Slicer by Debraj: all 8 fine. Sources and citations: section 3.6.
+
 ## 9. Still unconfirmed
 
 | # | Open item | Blocks publishing? | When it gets checked |
