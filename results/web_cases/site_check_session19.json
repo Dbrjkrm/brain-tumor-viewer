@@ -1,0 +1,145 @@
+{
+  "checked_on": "2026-12-19",
+  "how": "each case opened in the development site; the scores table and the number of coloured voxels (AI outline, all regions on) read from the page, compared with results/locked_test/metrics_per_case.csv rounded per docs/METRIC_RULES.md 5",
+  "cases": {
+    "BraTS2021_00477": {
+      "table": [
+        [
+          "0.911",
+          "3.7 mm"
+        ],
+        [
+          "0.943",
+          "4.1 mm"
+        ],
+        [
+          "0.903",
+          "1.4 mm"
+        ]
+      ],
+      "ai_coloured_voxels": 172245
+    },
+    "BraTS2021_00526": {
+      "table": [
+        [
+          "0.940",
+          "3.7 mm"
+        ],
+        [
+          "0.967",
+          "1.0 mm"
+        ],
+        [
+          "0.850",
+          "2.2 mm"
+        ]
+      ],
+      "ai_coloured_voxels": 156458
+    },
+    "BraTS2021_00077": {
+      "table": [
+        [
+          "0.956",
+          "4.3 mm"
+        ],
+        [
+          "0.976",
+          "1.0 mm"
+        ],
+        [
+          "0.929",
+          "1.0 mm"
+        ]
+      ],
+      "ai_coloured_voxels": 192166
+    },
+    "BraTS2021_00006": {
+      "table": [
+        [
+          "0.973",
+          "1.4 mm"
+        ],
+        [
+          "0.975",
+          "2.0 mm"
+        ],
+        [
+          "0.912",
+          "1.0 mm"
+        ]
+      ],
+      "ai_coloured_voxels": 137011
+    },
+    "BraTS2021_00021": {
+      "table": [
+        [
+          "0.750",
+          "26.9 mm"
+        ],
+        [
+          "0.462",
+          "14.7 mm"
+        ],
+        [
+          "0.378",
+          "11.4 mm"
+        ]
+      ],
+      "ai_coloured_voxels": 68694
+    },
+    "BraTS2021_00753": {
+      "table": [
+        [
+          "0.081",
+          "58.3 mm"
+        ],
+        [
+          "0.099",
+          "56.8 mm"
+        ],
+        [
+          "0.133",
+          "56.6 mm"
+        ]
+      ],
+      "ai_coloured_voxels": 56862
+    },
+    "BraTS2021_01054": {
+      "table": [
+        [
+          "0.701",
+          "13.6 mm"
+        ],
+        [
+          "0.890",
+          "1.7 mm"
+        ],
+        [
+          "0.805",
+          "2.2 mm"
+        ]
+      ],
+      "ai_coloured_voxels": 10838
+    },
+    "BraTS2021_00732": {
+      "table": [
+        [
+          "0.488",
+          "13.6 mm"
+        ],
+        [
+          "0.895",
+          "2.2 mm"
+        ],
+        [
+          "0.719",
+          "2.8 mm"
+        ]
+      ],
+      "ai_coloured_voxels": 17675
+    }
+  },
+  "differences": 0,
+  "only_t1c_and_outlines_downloaded_at_start": true,
+  "case_not_in_list_refused": "BraTS2021_00106: 'is not one of the demo cases'"
+}

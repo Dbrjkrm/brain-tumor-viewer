@@ -23,6 +23,23 @@
     </header>
 
     <main>
+      <!-- Session 19: choose one of the 8 demo cases, and the scan type shown
+           behind the outlines. Kept outside the outline controls below, because
+           changing them loads new files instead of recolouring. -->
+      <div class="pickers">
+        <label>Case
+          <select id="case-picker"></select>
+        </label>
+        <p id="case-group" class="case-group"></p>
+        <fieldset id="scan-picker">
+          <legend>Scan shown</legend>
+          <label><input type="radio" name="scan" value="t1c" checked /> T1c (with contrast)</label>
+          <label><input type="radio" name="scan" value="t1" /> T1</label>
+          <label><input type="radio" name="scan" value="t2" /> T2</label>
+          <label><input type="radio" name="scan" value="flair" /> FLAIR</label>
+        </fieldset>
+      </div>
+
       <!-- The controls. Each one is read by main.js whenever it changes. -->
       <form id="controls" class="controls">
         <fieldset>
@@ -64,11 +81,26 @@
       <!-- NiiVue draws the four views (axial, coronal, sagittal, 3D) in here. -->
       <div class="viewer">
         <canvas id="viewer-canvas"></canvas>
+        <!-- Shown while files download (Session 19); main.js hides it. -->
+        <p id="loading" class="loading">Loading…</p>
       </div>
       <!-- Explains the left-right convention to visitors (Session 18). -->
       <p class="note">Views follow the radiology convention: the patient's left side is on the right of the screen, as if facing the patient. The letters on each view (R, L, A, P, S, I) mark the patient's right, left, front, back, top and bottom.</p>
       <!-- Where the crosshair is, in mm; updated by main.js. -->
       <p id="location">Click a view to place the crosshair.</p>
+
+      <!-- Session 19: this case's scores, filled in by main.js from the case's
+           case.json (copied from results/ by scripts/prepare_web_case.py). -->
+      <section id="scores" class="scores" hidden>
+        <h2>How the AI outline compares with the reference for this case</h2>
+        <p>The AI outline was made by a pretrained model (MONAI brats_mri_segmentation v0.5.4); this project did not train it. Scores were computed on the original files, not on the display copies shown here.</p>
+        <table>
+          <thead><tr><th>Region</th><th>Dice</th><th>HD95</th><th>In plain words</th></tr></thead>
+          <tbody id="scores-rows"></tbody>
+        </table>
+        <p id="case-source" class="case-source"></p>
+        <p class="note">The scans are display copies: the brightest 0.5% of brain voxels are shown as pure white, and brightness is stored in 256 steps.</p>
+      </section>
     </main>
 
     <script type="module" src="/src/main.js"></script>

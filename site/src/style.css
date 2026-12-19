@@ -76,3 +76,62 @@ main {
 .legend-title {
   font-weight: bold;
 }
+
+/* Session 19: the case and scan pickers, side by side. */
+.pickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+.pickers fieldset {
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+}
+.pickers fieldset label {
+  margin-right: 0.6rem;
+}
+.case-group {
+  margin: 0;
+  font-style: italic;
+}
+
+/* The "Loading…" message, laid over the middle of the black viewer box. */
+.viewer {
+  position: relative;
+}
+.loading {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 1.2rem;
+}
+.loading[hidden] {
+  display: none;
+}
+
+/* The scores panel: a plain table with lines between rows. */
+.scores {
+  max-width: 1000px;
+  margin: 1rem 0 2rem;
+}
+.scores table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.scores th,
+.scores td {
+  border-bottom: 1px solid #d0d0d0;
+  padding: 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+.case-source {
+  font-size: 0.9rem;
+}

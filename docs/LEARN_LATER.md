@@ -218,3 +218,23 @@
 1. What is lost when a scan is converted to 8-bit, and why does it not affect any score?
 2. Why is a voxel-by-voxel correlation between the original and the 8-bit copy a good test for a flip?
 3. Why are the outlines copied exactly instead of being converted like the scans?
+
+## Session 15 Half B, addendum: the check that failed (Dec 19, 2026)
+
+- The first flip check (correlation above 0.99 with the original scan) failed on 3 T1c scans. The files were fine; the check was measuring the clipping too. It was changed only with Debraj's approval, after the failure was committed, and the new check was shown to catch a flip, a one-voxel shift and a wrong affine.
+- Question to answer later: why must a changed check be tested on deliberately broken copies before it is trusted?
+
+## Session 19: case picker and scores (Dec 19, 2026)
+
+**Main ideas**
+- `cases.json` is a menu: it lists the 8 cases. Each case's own `case.json` carries its scores, copied by a script from `results/` and checked equal.
+- Only the T1c scan downloads at first; the other three only when asked ("lazy loading"), so a visitor does not wait for files they never look at.
+- The panel rounds only for display (Dice 3 decimals, HD95 1 decimal), as `docs/METRIC_RULES.md` says.
+
+**Files to read**
+- `site/src/scores.js`, `site/src/main.js` (the parts marked Session 19), `scripts/19_make_cases_json.py`
+
+**Questions to answer later (no notes)**
+1. Where does a number in the scores panel come from, step by step, from the Kaggle run to the screen?
+2. Why does choosing a case reload the whole page instead of swapping the files?
+3. What does HD95 = 26.9 mm mean for case 00021, in plain words?

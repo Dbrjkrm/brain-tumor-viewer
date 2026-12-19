@@ -1,0 +1,54 @@
+{
+  "what_this_is": "The 8 demo cases, chosen by the rule in docs/METHODS_NOTES.md 7 and confirmed by Debraj Karmaker on Dec 19, 2026.",
+  "made_by": "scripts/19_make_cases_json.py from results/demo_cases.csv",
+  "cases": [
+    {
+      "case_id": "BraTS2021_00477",
+      "group": "1 typical",
+      "group_label": "Typical case: overall score close to the middle (median) of the test cases it was chosen from",
+      "source_collection": "UCSF-PDGM"
+    },
+    {
+      "case_id": "BraTS2021_00526",
+      "group": "1 typical",
+      "group_label": "Typical case: overall score close to the middle (median) of the test cases it was chosen from",
+      "source_collection": "UCSF-PDGM"
+    },
+    {
+      "case_id": "BraTS2021_00077",
+      "group": "2 good",
+      "group_label": "Good case: overall score in the top quarter, but not the very best",
+      "source_collection": "UCSF-PDGM"
+    },
+    {
+      "case_id": "BraTS2021_00006",
+      "group": "2 good",
+      "group_label": "Good case: overall score in the top quarter, but not the very best",
+      "source_collection": "UCSF-PDGM"
+    },
+    {
+      "case_id": "BraTS2021_00021",
+      "group": "3 failure",
+      "group_label": "Failure: one of the lowest overall scores",
+      "source_collection": "UCSF-PDGM"
+    },
+    {
+      "case_id": "BraTS2021_00753",
+      "group": "3 failure",
+      "group_label": "Failure: one of the lowest overall scores",
+      "source_collection": "UCSF-PDGM"
+    },
+    {
+      "case_id": "BraTS2021_01054",
+      "group": "4 variety",
+      "group_label": "Variety: chosen for its small tumor",
+      "source_collection": "UPENN-GBM"
+    },
+    {
+      "case_id": "BraTS2021_00732",
+      "group": "4 variety",
+      "group_label": "Variety: chosen for its small tumor",
+      "source_collection": "UCSF-PDGM"
+    }
+  ]
+}

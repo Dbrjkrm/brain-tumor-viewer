@@ -9,20 +9,30 @@
 // Session 18: radiological convention (patient's left on screen right).
 // Dec 18, 2026 (audit finding F04): "both, compared" compares exactly one
 //   region, chosen by the visitor; the colour rules live in regions.js.
-// Cases: development cases on this laptop only (00106 by default; never published).
+// Session 19: a case picker for the 8 demo cases (listed in cases.json), a
+//   "Loading…" message, a scan-type switch (T1c, T1, T2, FLAIR; the other three
+//   are downloaded only when asked for), and the case's scores panel.
+// Cases: the 8 demo cases' web copies, on this laptop only (not published).
 // NiiVue version: 0.69.0 (functions checked against its own type definitions).
 // =============================================================================
 
 import { Niivue, NVImage, SLICE_TYPE, MULTIPLANAR_TYPE, SHOW_RENDER } from "@niivue/niivue";
 import { REGION_NAMES, singleCode, compareCode } from "./regions.js";
+import { scoreRows } from "./scores.js";
 
 // ---- Where the files come from ------------------------------------------------
 // "/local-data/" only exists on the development server (see vite.config.js);
-// it reads from C:\BrainTumorData\web_dev.
-// During development the case can be chosen in the address, for example
-// http://localhost:5173/?case=BraTS2021_00107 (the case picker is Session 19).
-const CASE_ID = new URLSearchParams(window.location.search).get("case") || "BraTS2021_00106";
-const CASE_FOLDER = `/local-data/${CASE_ID}`;
+// it reads from C:\BrainTumorData\web_dev. cases.json there lists the 8 demo
+// cases (written by scripts/19_make_cases_json.py). The case shown is the one
+// named in the address (for example ?case=BraTS2021_00077), or else the first
+// in the list; only listed cases can be opened.
+const DATA_FOLDER = "/local-data";
+const REQUESTED_CASE = new URLSearchParams(window.location.search).get("case");
+let CASE_ID = null;
+let CASE_FOLDER = null;
+
+// The four scan types and their names on the page.
+const SCAN_NAMES = { t1c: "T1c", t1: "T1", t2: "T2", flair: "FLAIR" };
 
 // ---- Label values allowed in an outline (the regions are in regions.js) -------
 const ALLOWED_LABELS = new Set([0, 1, 2, 4]);
@@ -52,6 +62,13 @@ const controls = document.getElementById("controls");
 const legendList = document.getElementById("legend");
 const singleRegionsBox = document.getElementById("regions-single");
 const compareRegionBox = document.getElementById("regions-compare");
+const casePicker = document.getElementById("case-picker");
+const caseGroupLine = document.getElementById("case-group");
+const scanPicker = document.getElementById("scan-picker");
+const loadingMessage = document.getElementById("loading");
+const scoresPanel = document.getElementById("scores");
+const scoresRows = document.getElementById("scores-rows");
+const caseSourceLine = document.getElementById("case-source");
 
 // ---- The viewer ------------------------------------------------------------------
 // isRadiologicalConvention: show the patient's left on the screen's RIGHT in
@@ -90,6 +107,10 @@ viewer.onLocationChange = (data) => {
 let aiLabels = null;
 let referenceLabels = null;
 let displayLayer = null;
+// Scans already downloaded, by type, so switching back costs nothing; and the
+// type on screen now.
+const loadedScans = {};
+let scanOnScreen = "t1c";
 
 // ---- Checks on the files -----------------------------------------------------------
 // Two label maps can only be compared voxel by voxel if they sit on exactly the
@@ -174,11 +195,100 @@ function writeLegend(source, regions, compareRegion) {
   }
 }
 
+// ---- Loading message -----------------------------------------------------------------
+function showLoading(text) {
+  loadingMessage.textContent = text;
+  loadingMessage.hidden = false;
+}
+function hideLoading() {
+  loadingMessage.hidden = true;
+}
+
+// Read a small JSON file (the case list or a case's details).
+async function fetchJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} could not be loaded (${response.status}).`);
+  return response.json();
+}
+
+// ---- Case picker -----------------------------------------------------------------------
+// Fill the picker from cases.json and decide which case to show. Choosing
+// another case reloads the page with that case in the address: the simplest
+// way to be sure nothing from the previous case is left on screen.
+async function chooseCase() {
+  const listing = await fetchJson(`${DATA_FOLDER}/cases.json`);
+  const ids = listing.cases.map((entry) => entry.case_id);
+  CASE_ID = REQUESTED_CASE || ids[0];
+  if (!ids.includes(CASE_ID)) throw new Error(`${CASE_ID} is not one of the demo cases.`);
+  CASE_FOLDER = `${DATA_FOLDER}/${CASE_ID}`;
+  listing.cases.forEach((entry, index) => {
+    const option = document.createElement("option");
+    option.value = entry.case_id;
+    option.textContent = `${index + 1}. ${entry.case_id} (${entry.group.replace(/^\d+ /, "")})`;
+    option.selected = entry.case_id === CASE_ID;
+    casePicker.append(option);
+  });
+  caseGroupLine.textContent = listing.cases[ids.indexOf(CASE_ID)].group_label;
+  casePicker.addEventListener("change", () => {
+    window.location.search = `?case=${encodeURIComponent(casePicker.value)}`;
+  });
+}
+
+// ---- Scan switch -----------------------------------------------------------------------
+// Put another scan type behind the outlines. It is downloaded the first time
+// it is asked for, checked to be on the same grid as the outlines, and then
+// swapped in as the bottom layer (layer 0); the outline layer stays on top.
+async function showScan(type) {
+  if (type === scanOnScreen) return;
+  scanPicker.disabled = true;
+  try {
+    if (!loadedScans[type]) {
+      showLoading(`Loading the ${SCAN_NAMES[type]} scan…`);
+      const scan = await NVImage.loadFromUrl({ url: `${CASE_FOLDER}/${type}.nii.gz`, colormap: "gray" });
+      if (!sameGrid(scan, aiLabels)) throw new Error(`The ${SCAN_NAMES[type]} scan is not on the outlines' grid.`);
+      loadedScans[type] = scan;
+    }
+    const previous = viewer.volumes[0];
+    viewer.addVolume(loadedScans[type]);
+    viewer.setVolume(loadedScans[type], 0);
+    viewer.removeVolume(previous);
+    scanOnScreen = type;
+  } finally {
+    hideLoading();
+    scanPicker.disabled = false;
+  }
+}
+
+// ---- Scores panel ----------------------------------------------------------------------
+// Fill the table from the case's case.json (its numbers are copied from
+// results/locked_test/metrics_per_case.csv by scripts/prepare_web_case.py and
+// checked by scripts/19_make_cases_json.py), and credit the scan's source.
+function showScores(caseInfo) {
+  scoresRows.innerHTML = "";
+  for (const row of scoreRows(caseInfo.scores)) {
+    const line = document.createElement("tr");
+    for (const text of [row.region, row.dice, row.hd95, row.sentence]) {
+      const cell = document.createElement("td");
+      cell.textContent = text;
+      line.append(cell);
+    }
+    scoresRows.append(line);
+  }
+  caseSourceLine.textContent =
+    `Scans and reference outline: ${caseInfo.source_collection} collection, via the ` +
+    `RSNA-ASNR-MICCAI BraTS 2021 dataset on The Cancer Imaging Archive. ` +
+    `Cite: ${caseInfo.source_collection_citation} Also cite: ${caseInfo.also_cite}.`;
+  scoresPanel.hidden = false;
+}
+
 // ---- Start-up --------------------------------------------------------------------
 async function start() {
-  if (!/^BraTS2021_\d{5}$/.test(CASE_ID)) throw new Error("unknown case name " + CASE_ID);
+  showLoading("Loading the case list…");
+  await chooseCase();
+  showLoading(`Loading ${CASE_ID}: the T1c scan and both outlines…`);
   await viewer.attachTo("viewer-canvas");
   await viewer.loadVolumes([{ url: `${CASE_FOLDER}/t1c.nii.gz`, colormap: "gray" }]);
+  loadedScans.t1c = viewer.volumes[0];
 
   // Load both outlines into memory without drawing them.
   aiLabels = await NVImage.loadFromUrl({ url: `${CASE_FOLDER}/ai_labels.nii.gz` });
@@ -205,19 +315,28 @@ async function start() {
 
   controls.addEventListener("input", redraw);
   redraw();
+  showScores(await fetchJson(`${CASE_FOLDER}/case.json`));
+  scanPicker.addEventListener("change", () => {
+    // The ticked button's value: "t1c", "t1", "t2" or "flair".
+    const type = scanPicker.querySelector("input:checked").value;
+    showScan(type).catch(reportError);
+  });
+  hideLoading();
 
   // Development only (removed from built sites): let testing tools count the
   // coloured voxels, to check them against the Python scoring code.
   if (import.meta.env.DEV) {
-    window.btvForTesting = { viewer, displayLayer, aiLabels, referenceLabels };
+    window.btvForTesting = { viewer, displayLayer, aiLabels, referenceLabels, loadedScans };
   }
   statusLine.textContent =
-    `Case ${CASE_ID} (development only, on this laptop; this case is not shown publicly).`;
+    `Case ${CASE_ID} (on this laptop only; not published yet).`;
 }
 
 // If anything fails (file missing, grids differ, bad labels, no WebGL), say so
 // on the page instead of failing silently.
-start().catch((error) => {
+function reportError(error) {
+  hideLoading();
   statusLine.textContent = "Could not load the case: " + error.message;
   console.error(error);
-});
+}
+start().catch(reportError);
