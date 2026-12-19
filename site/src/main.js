@@ -7,11 +7,14 @@
 // Session 17: the AI outline and the expert-approved reference outline, region
 //   switches (WT, TC, ET), a "both, compared" view, and an opacity slider.
 // Session 18: radiological convention (patient's left on screen right).
-// Cases: seen cases (00106 by default), for development only (never published).
+// Dec 18, 2026 (audit finding F04): "both, compared" compares exactly one
+//   region, chosen by the visitor; the colour rules live in regions.js.
+// Cases: development cases on this laptop only (00106 by default; never published).
 // NiiVue version: 0.69.0 (functions checked against its own type definitions).
 // =============================================================================
 
 import { Niivue, NVImage, SLICE_TYPE, MULTIPLANAR_TYPE, SHOW_RENDER } from "@niivue/niivue";
+import { REGION_NAMES, singleCode, compareCode } from "./regions.js";
 
 // ---- Where the files come from ------------------------------------------------
 // "/local-data/" only exists on the development server (see vite.config.js);
@@ -21,9 +24,7 @@ import { Niivue, NVImage, SLICE_TYPE, MULTIPLANAR_TYPE, SHOW_RENDER } from "@nii
 const CASE_ID = new URLSearchParams(window.location.search).get("case") || "BraTS2021_00106";
 const CASE_FOLDER = `/local-data/${CASE_ID}`;
 
-// ---- The three regions, built from the label values 0, 1, 2, 4 ---------------
-// Same rule as evaluation/metrics.py: WT = {1, 2, 4}, TC = {1, 4}, ET = {4}.
-const REGION_LABELS = { WT: [1, 2, 4], TC: [1, 4], ET: [4] };
+// ---- Label values allowed in an outline (the regions are in regions.js) -------
 const ALLOWED_LABELS = new Set([0, 1, 2, 4]);
 
 // ---- Colours ---------------------------------------------------------------------
@@ -37,7 +38,7 @@ const COLOURS = {
 };
 // What colour codes 1, 2, 3 mean in each view.
 const MEANINGS = {
-  single: { 1: "Whole tumor (WT)", 2: "Tumor core (TC)", 3: "Enhancing tumor (ET)" },
+  single: { 1: REGION_NAMES.WT, 2: REGION_NAMES.TC, 3: REGION_NAMES.ET },
   both: {
     1: "Only in the expert-approved reference (the model missed it)",
     2: "Only in the AI outline (the model added it)",
@@ -49,6 +50,8 @@ const statusLine = document.getElementById("status");
 const locationLine = document.getElementById("location");
 const controls = document.getElementById("controls");
 const legendList = document.getElementById("legend");
+const singleRegionsBox = document.getElementById("regions-single");
+const compareRegionBox = document.getElementById("regions-compare");
 
 // ---- The viewer ------------------------------------------------------------------
 // isRadiologicalConvention: show the patient's left on the screen's RIGHT in
@@ -113,71 +116,60 @@ function checkLabels(volume, name) {
 }
 
 // ---- Turning the controls into colours ----------------------------------------------
-// Read the controls: which outline, which regions, what opacity.
+// Read the controls: which outline, which regions (one outline), which single
+// region (both, compared), what opacity.
 function readControls() {
   const form = new FormData(controls);
   return {
     source: form.get("source"),
     regions: form.getAll("region"),
+    compareRegion: form.get("compareRegion"),
     opacity: Number(form.get("opacity")),
   };
-}
-
-// Single outline: a voxel takes the colour of the innermost region that is
-// switched on and contains it (ET inside TC inside WT); 0 means not coloured.
-function singleCode(label, regions) {
-  if (regions.includes("ET") && REGION_LABELS.ET.includes(label)) return 3;
-  if (regions.includes("TC") && REGION_LABELS.TC.includes(label)) return 2;
-  if (regions.includes("WT") && REGION_LABELS.WT.includes(label)) return 1;
-  return 0;
-}
-
-// Is this label inside any region that is switched on?
-function inRegions(label, regions) {
-  return regions.some((region) => REGION_LABELS[region].includes(label));
-}
-
-// Both, compared: for the regions switched on, does each outline mark the voxel?
-function bothCode(aiLabel, referenceLabel, regions) {
-  const inAI = inRegions(aiLabel, regions);
-  const inReference = inRegions(referenceLabel, regions);
-  if (inAI && inReference) return 3;
-  if (inAI) return 2;
-  if (inReference) return 1;
-  return 0;
 }
 
 // Recalculate the drawn layer voxel by voxel (8.9 million voxels; takes a
 // fraction of a second), then ask NiiVue to redraw.
 function redraw() {
-  const { source, regions, opacity } = readControls();
+  const { source, regions, compareRegion, opacity } = readControls();
+  // Show only the region controls that apply to this view.
+  singleRegionsBox.hidden = source === "both";
+  compareRegionBox.hidden = source !== "both";
   const out = displayLayer.img;
   const ai = aiLabels.img;
   const reference = referenceLabels.img;
   for (let i = 0; i < out.length; i++) {
-    if (source === "both") out[i] = bothCode(ai[i], reference[i], regions);
+    if (source === "both") out[i] = compareCode(ai[i], reference[i], compareRegion);
     else if (source === "ai") out[i] = singleCode(ai[i], regions);
     else out[i] = singleCode(reference[i], regions);
   }
   viewer.setOpacity(viewer.volumes.indexOf(displayLayer), opacity);
   viewer.updateGLVolume();
-  writeLegend(source, regions);
+  writeLegend(source, regions, compareRegion);
 }
 
 // The legend: a colour swatch plus words for each colour in use right now.
-function writeLegend(source, regions) {
-  const meanings = source === "both" ? MEANINGS.both : MEANINGS.single;
+// In "both, compared" the first line names the one region being compared.
+function writeLegend(source, regions, compareRegion) {
   legendList.innerHTML = "";
+  if (source !== "both" && regions.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = "No overlay selected";
+    legendList.append(item);
+    return;
+  }
+  if (source === "both") {
+    const item = document.createElement("li");
+    item.className = "legend-title";
+    item.textContent = `Comparing: ${REGION_NAMES[compareRegion]}`;
+    legendList.append(item);
+  }
   for (const code of [1, 2, 3]) {
     if (source !== "both" && !regions.includes(["WT", "TC", "ET"][code - 1])) continue;
     const item = document.createElement("li");
     item.innerHTML = `<span class="swatch" style="background:${COLOURS[code].css}"></span>`;
-    item.append(`${meanings[code]} (${COLOURS[code].name})`);
-    legendList.append(item);
-  }
-  if (source === "both") {
-    const item = document.createElement("li");
-    item.textContent = `Compared over: ${regions.length ? regions.join(", ") : "no region selected"}`;
+    const meaning = source === "both" ? MEANINGS.both[code] : MEANINGS.single[code];
+    item.append(`${meaning} (${COLOURS[code].name})`);
     legendList.append(item);
   }
 }
@@ -220,7 +212,7 @@ async function start() {
     window.btvForTesting = { viewer, displayLayer, aiLabels, referenceLabels };
   }
   statusLine.textContent =
-    `Seen case ${CASE_ID} (development only; this case is not shown publicly).`;
+    `Case ${CASE_ID} (development only, on this laptop; this case is not shown publicly).`;
 }
 
 // If anything fails (file missing, grids differ, bad labels, no WebGL), say so

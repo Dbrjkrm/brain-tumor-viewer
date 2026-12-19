@@ -71,3 +71,8 @@ main {
   border-radius: 2px;
   vertical-align: middle;
 }
+
+/* The legend's first line in "both, compared": names the region being compared. */
+.legend-title {
+  font-weight: bold;
+}

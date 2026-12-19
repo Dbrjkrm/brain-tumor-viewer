@@ -144,6 +144,9 @@ gh auth status
 # Run the metric tests (Sessions 8 and 12).
 .\.venv\Scripts\python.exe evaluation\test_metrics.py
 
+# Run the website's colour-rule tests (Dec 18, 2026).
+npm --prefix site test
+
 # Run the website on this laptop at http://localhost:5173 (Session 16). Stop it with Ctrl+C.
 # Scans for it are read from C:\BrainTumorData\web_dev, never from the project folder.
 npm --prefix site run dev

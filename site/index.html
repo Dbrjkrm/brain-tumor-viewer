@@ -32,11 +32,23 @@
           <label><input type="radio" name="source" value="both" /> Both, compared</label>
         </fieldset>
 
-        <fieldset>
+        <!-- One outline: any mix of regions, drawn nested (shown for "AI" and
+             "reference"). -->
+        <fieldset id="regions-single">
           <legend>Tumor regions</legend>
           <label><input type="checkbox" name="region" value="WT" checked /> Whole tumor (WT)</label>
           <label><input type="checkbox" name="region" value="TC" checked /> Tumor core (TC)</label>
           <label><input type="checkbox" name="region" value="ET" checked /> Enhancing tumor (ET)</label>
+        </fieldset>
+
+        <!-- Both, compared: exactly one region at a time (shown only for "Both,
+             compared"). Comparing several at once would only compare their
+             outer edge, the whole tumor (audit finding F04, Dec 18, 2026). -->
+        <fieldset id="regions-compare" hidden>
+          <legend>Region compared</legend>
+          <label><input type="radio" name="compareRegion" value="WT" checked /> Whole tumor (WT)</label>
+          <label><input type="radio" name="compareRegion" value="TC" /> Tumor core (TC)</label>
+          <label><input type="radio" name="compareRegion" value="ET" /> Enhancing tumor (ET)</label>
         </fieldset>
 
         <fieldset>

@@ -162,6 +162,8 @@
 2. In "both, compared" for ET, what does an orange voxel mean about the model?
 3. Why count voxels to check the viewer, instead of just looking at the picture?
 
+**Correction, Dec 18, 2026 (audit finding F04):** "Both, compared" used to compare all switched-on regions at once, which (because the regions are nested) only ever compared the whole tumor. It now compares one region at a time. Question to answer later: the AI says label 2 and the reference says label 4 at one voxel. Which colour does that voxel get when comparing WT, TC and ET, and why?
+
 ## Session 18: left and right, proven (Dec 18, 2026)
 
 **Main ideas**
