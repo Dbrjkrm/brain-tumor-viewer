@@ -1,0 +1,246 @@
+{
+  "versions": {
+    "monai": "1.4.0",
+    "numpy": "1.24.4",
+    "scipy": "1.13.1",
+    "torch": "2.4.0+cu121"
+  },
+  "metrics_py_sha256": "2de9cd8c1d7674d2f67d4b021bfb0411c10aa7cf212eb0043f648b85f2cc2ea4",
+  "cases": [
+    "BraTS2021_00000",
+    "BraTS2021_00002",
+    "BraTS2021_00006",
+    "BraTS2021_00011",
+    "BraTS2021_00014"
+  ],
+  "regions_compared": 15,
+  "largest_dice_difference": 2.7039448347032646e-08,
+  "largest_hd95_difference_mm": 4.385301810572173e-07,
+  "rows": [
+    {
+      "case_id": "BraTS2021_00000",
+      "region": "WT",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.9182094295432539,
+      "dice_monai": 0.918209433555603,
+      "hd95_ours_mm": 11.575836902790225,
+      "hd95_monai_mm": 11.575837135314941,
+      "dice_difference": 4.012349119619785e-09,
+      "hd95_difference_mm": 2.3252471592627444e-07
+    },
+    {
+      "case_id": "BraTS2021_00000",
+      "region": "TC",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.9761068884420055,
+      "dice_monai": 0.9761068820953369,
+      "hd95_ours_mm": 1.0,
+      "hd95_monai_mm": 1.0,
+      "dice_difference": 6.346668635082153e-09,
+      "hd95_difference_mm": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00000",
+      "region": "ET",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.9356073790462931,
+      "dice_monai": 0.935607373714447,
+      "hd95_ours_mm": 1.0,
+      "hd95_monai_mm": 1.0,
+      "dice_difference": 5.331846075762314e-09,
+      "hd95_difference_mm": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00002",
+      "region": "WT",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.7105359924585319,
+      "dice_monai": 0.710536003112793,
+      "hd95_ours_mm": 18.841443681416774,
+      "hd95_monai_mm": 18.84144401550293,
+      "dice_difference": 1.0654261028975043e-08,
+      "hd95_difference_mm": 3.340861560729991e-07
+    },
+    {
+      "case_id": "BraTS2021_00002",
+      "region": "TC",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.8426616608210246,
+      "dice_monai": 0.8426616787910461,
+      "hd95_ours_mm": 6.4031242374328485,
+      "hd95_monai_mm": 6.4031243324279785,
+      "dice_difference": 1.7970021581881213e-08,
+      "hd95_difference_mm": 9.499512998445425e-08
+    },
+    {
+      "case_id": "BraTS2021_00002",
+      "region": "ET",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.6655335014804254,
+      "dice_monai": 0.6655334830284119,
+      "hd95_ours_mm": 6.6332495807108,
+      "hd95_monai_mm": 6.633249759674072,
+      "dice_difference": 1.8452013583747373e-08,
+      "hd95_difference_mm": 1.7896327264566025e-07
+    },
+    {
+      "case_id": "BraTS2021_00006",
+      "region": "WT",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.9734397392715025,
+      "dice_monai": 0.9734397530555725,
+      "hd95_ours_mm": 1.4142135623730951,
+      "hd95_monai_mm": 1.4142135381698608,
+      "dice_difference": 1.3784069996525261e-08,
+      "hd95_difference_mm": 2.4203234305630872e-08
+    },
+    {
+      "case_id": "BraTS2021_00006",
+      "region": "TC",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.9751692143889269,
+      "dice_monai": 0.9751692414283752,
+      "hd95_ours_mm": 2.0,
+      "hd95_monai_mm": 2.0,
+      "dice_difference": 2.7039448347032646e-08,
+      "hd95_difference_mm": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00006",
+      "region": "ET",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.9122197785237489,
+      "dice_monai": 0.912219762802124,
+      "hd95_ours_mm": 1.0,
+      "hd95_monai_mm": 1.0,
+      "dice_difference": 1.5721624890829844e-08,
+      "hd95_difference_mm": 0.0
+    },
+    {
+      "case_id": "BraTS2021_00011",
+      "region": "WT",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.9445544412914663,
+      "dice_monai": 0.9445544481277466,
+      "hd95_ours_mm": 2.23606797749979,
+      "hd95_monai_mm": 2.2360680103302,
+      "dice_difference": 6.836280319610921e-09,
+      "hd95_difference_mm": 3.283041039026102e-08
+    },
+    {
+      "case_id": "BraTS2021_00011",
+      "region": "TC",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.9251437532671197,
+      "dice_monai": 0.9251437783241272,
+      "hd95_ours_mm": 1.4142135623730951,
+      "hd95_monai_mm": 1.4142135381698608,
+      "dice_difference": 2.5057007468909376e-08,
+      "hd95_difference_mm": 2.4203234305630872e-08
+    },
+    {
+      "case_id": "BraTS2021_00011",
+      "region": "ET",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.9017208413001913,
+      "dice_monai": 0.9017208218574524,
+      "hd95_ours_mm": 1.7320508075688772,
+      "hd95_monai_mm": 1.7320507764816284,
+      "dice_difference": 1.9442738863340026e-08,
+      "hd95_difference_mm": 3.1087248775207854e-08
+    },
+    {
+      "case_id": "BraTS2021_00014",
+      "region": "WT",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.8133669958939075,
+      "dice_monai": 0.8133670091629028,
+      "hd95_ours_mm": 10.44030650891055,
+      "hd95_monai_mm": 10.440306663513184,
+      "dice_difference": 1.3268995346926715e-08,
+      "hd95_difference_mm": 1.5460263291799947e-07
+    },
+    {
+      "case_id": "BraTS2021_00014",
+      "region": "TC",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.4907469556045642,
+      "dice_monai": 0.49074694514274597,
+      "hd95_ours_mm": 13.601470508735444,
+      "hd95_monai_mm": 13.601470947265625,
+      "dice_difference": 1.046181824504444e-08,
+      "hd95_difference_mm": 4.385301810572173e-07
+    },
+    {
+      "case_id": "BraTS2021_00014",
+      "region": "ET",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dice_ours": 0.8034222045364107,
+      "dice_monai": 0.803422212600708,
+      "hd95_ours_mm": 2.449489742783178,
+      "hd95_monai_mm": 2.4494898319244385,
+      "dice_difference": 8.064297341014992e-09,
+      "hd95_difference_mm": 8.914126059522687e-08
+    }
+  ]
+}

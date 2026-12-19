@@ -16,7 +16,11 @@
 #
 # Outputs (in the output folder):
 #   summary.json            the headline numbers, per region and metric
-#   summary_by_source.csv   the same, split by source collection
+#   summary_by_source.csv   short table by raw source label (10 labels)
+#   summary_by_institution.csv  every METRIC_RULES.md 5 statistic for the 8
+#                           institution groups used in the split (source
+#                           label without "_Additional"), one row per region
+#   summary_all_vs_present.csv  all cases next to reference-present cases
 #   held_out_vs_seen.csv    locked test next to the seen cases
 #   worst_20_cases.csv      the 20 cases with the lowest case score
 #   figures/dice_histograms.png   how Dice is spread, one panel per region
@@ -82,6 +86,13 @@ for region in REGIONS:
             "hd95_mm": describe(locked.loc[present, f"hd95_{region}_mm"])},
         "case_type_counts": {t: int((locked[f"case_type_{region}"] == t).sum())
                              for t in CASE_TYPES},
+        # Extra count, added after the results were seen (METRIC_RULES.md,
+        # "Changes after approval"); it changes no score. Both outlines exist
+        # but share no voxel at all. With both present, Dice is exactly 0 only
+        # when the shared voxel count is 0.
+        "both_present_but_no_shared_voxels": int(
+            ((locked[f"case_type_{region}"] == "both_present")
+             & (locked[f"dice_{region}"] == 0)).sum()),
     }
 with open(os.path.join(out_folder, "summary.json"), "w") as handle:
     json.dump(summary, handle, indent=2)
@@ -98,6 +109,43 @@ for source, group in locked.groupby("source"):
     rows.append(row)
 pd.DataFrame(rows).sort_values("cases", ascending=False).to_csv(
     os.path.join(out_folder, "summary_by_source.csv"), index=False)
+
+# ---- 2b. By institution group (METRIC_RULES.md 5) -------------------------------
+# The groups the split was stratified by (scripts/05_make_split.py): the source
+# label without "_Additional", because e.g. UCSF-PDGM and UCSF-PDGM_Additional
+# are the same hospital. Every statistic the rules ask for, per region.
+locked["institution"] = locked["source"].str.replace("_Additional", "", regex=False)
+rows = []
+for institution, group in locked.groupby("institution"):
+    for region in REGIONS:
+        row = {"institution": institution, "cases": len(group),
+               "patients": group["patient_id"].nunique(),
+               "too_small_to_compare": len(group) < SMALL_GROUP, "region": region}
+        for metric, column in [("dice", f"dice_{region}"), ("hd95_mm", f"hd95_{region}_mm")]:
+            stats = describe(group[column])
+            for key in ["mean", "sd", "median", "q25", "q75"]:
+                row[f"{metric}_{key}"] = stats[key]
+        for case_type in CASE_TYPES:
+            row[case_type] = int((group[f"case_type_{region}"] == case_type).sum())
+        row["both_present_but_no_shared_voxels"] = int(
+            ((group[f"case_type_{region}"] == "both_present") & (group[f"dice_{region}"] == 0)).sum())
+        rows.append(row)
+institutions = pd.DataFrame(rows)
+institutions = institutions.sort_values(["cases", "institution"], ascending=[False, True], kind="stable")
+institutions.to_csv(os.path.join(out_folder, "summary_by_institution.csv"), index=False)
+
+# ---- 2c. All cases next to reference-present cases (METRIC_RULES.md 4) -----------
+rows = []
+for region in REGIONS:
+    for view in ["all_cases", "reference_region_present_only"]:
+        row = {"region": region, "view": view}
+        for metric in ["dice", "hd95_mm"]:
+            stats = summary["regions"][region][view][metric]
+            row["n"] = stats["n"]
+            for key in ["mean", "sd", "median", "q25", "q75"]:
+                row[f"{metric}_{key}"] = stats[key]
+        rows.append(row)
+pd.DataFrame(rows).to_csv(os.path.join(out_folder, "summary_all_vs_present.csv"), index=False)
 
 # ---- 3. Held out versus seen ---------------------------------------------------
 rows = []

@@ -58,7 +58,8 @@
         "miss": 0,
         "false_alarm": 0,
         "both_empty": 0
-      }
+      },
+      "both_present_but_no_shared_voxels": 1
     },
     "TC": {
       "all_cases": {
@@ -110,7 +111,8 @@
         "miss": 0,
         "false_alarm": 2,
         "both_empty": 0
-      }
+      },
+      "both_present_but_no_shared_voxels": 2
     },
     "ET": {
       "all_cases": {
@@ -162,7 +164,8 @@
         "miss": 0,
         "false_alarm": 2,
         "both_empty": 0
-      }
+      },
+      "both_present_but_no_shared_voxels": 3
     }
   }
 }
