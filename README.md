@@ -20,7 +20,7 @@ Done so far: the frozen case lists, the evaluation on the locked test set, the v
 ## What this is not
 
 - It is not a diagnostic tool and has no clinical use. The model segments (outlines) tumor regions; it does not detect or diagnose anything.
-- I did not train the model. It is a publicly available pretrained model, the MONAI `brats_mri_segmentation` bundle. My work is checking which cases the model had not seen, evaluating it on them, and building the viewer.
+- I did not train the model. It is a publicly available pretrained model, the MONAI `brats_mri_segmentation` bundle. This project checks which cases the model had not seen, evaluates it on them, and shows examples in a viewer.
 
 ## Results
 

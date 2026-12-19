@@ -159,6 +159,12 @@ FACTS["00753_ref_pieces_WT"] = comma(w["reference_pieces"])
 FACTS["00753_ai_pieces_WT"] = comma(w["predicted_pieces"])
 FACTS["00753_centres_mm_WT"] = f"{w['centre_distance_mm']:.0f}"
 FACTS["00753_ratio_WT"] = f"{metrics.loc['BraTS2021_00753', 'predicted_voxels_WT'] / metrics.loc['BraTS2021_00753', 'reference_voxels_WT']:.0f}"
+# The lowest-scoring case of the whole test set (case score = mean of the three
+# Dice values, as in the demo rule). Only named if exactly one case is lowest.
+case_scores = metrics[["dice_WT", "dice_TC", "dice_ET"]].mean(axis=1)
+only_one_lowest = (case_scores == case_scores.min()).sum() == 1
+FACTS["lowest_case_in_test"] = case_scores.idxmin() if only_one_lowest else None
+FACTS["lowest_case_score"] = d3(case_scores.min())
 FACTS["00753_patient_cases"] = comma((metrics["patient_id"] == metrics.loc["BraTS2021_00753", "patient_id"]).sum())
 
 # ---- Numbers allowed without a tag, each with its reason ---------------------------
