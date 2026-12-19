@@ -45,6 +45,7 @@ https://www.cancerimagingarchive.net/analysis-result/rsna-asnr-miccai-brats-2021
 - The Data Access table lists the package "Challenge data both tasks" (Segmentation and MR, DICOM and NIfTI, 142 GB, 1,480 subjects, 7,131 series, 407,245 images) with the licence **"CC BY 4.0"**. The ID crosswalk spreadsheet is listed with the same licence.
 - The package includes the label files. The page says the group "provides brain-extracted Segmentation task BraTS 2021 challenge TRAINING and VALIDATION set data in NIfTI that do not pose DUA-level risk of potential facial reidentification, and segmentations to go with them."
   - "Brain-extracted" means the skull and face have been removed from the images, so a face cannot be rebuilt from them. "DUA" means data use agreement.
+- **"De-identified" (added Dec 19, 2026, source given by Debraj and checked on PubMed the same day).** TCIA's own paper, Prior, F., et al. (2017). The public cancer radiology imaging collections of The Cancer Imaging Archive. *Scientific Data* 4, 170124, https://doi.org/10.1038/sdata.2017.124, says in its abstract that "TCIA staff carefully de-identify and curate all incoming collections" before release. This is about TCIA in general, not a statement about this collection; the BraTS 2021 collection page itself says "brain-extracted" (above). The About page's word "de-identified" rests on these two.
 - On where the scans came from, the page says they are "a collection of data from existing TCIA collections, but also cases provided by individual institutions and willing to share with a cc-by license."
 - The segmentation-task NIfTI part is much smaller than the whole package: "Segmentation task nifti: Number of Images  7,131 (Seg) , Images Size (GB)12 (Seg)".
 - The page carries a note dated April 2026 saying that updates to the source data manifests do not affect the challenge downloads.
@@ -461,10 +462,10 @@ Downloaded by Debraj with IBM Aspera in his own browser, one case folder at a ti
 | U3 | Closed Dec 18, 2026 (Buffer B1). A single-file Aspera transfer works on this laptop, from a normal browser (not the AI assistant's browser pane). Section 8.5 | No | Done |
 | U4 | Closed Dec 18, 2026 (Buffer B1). One line per file: an MD5 checksum, a space, and the file's path in the package; 407,245 lines; confirmed MD5 on `BraTS2021_00118_seg.nii.gz`. TCIA's caution that Aspera checksums "have occasionally been unreliable" (section 10.1) still applies to the comparison in U5. Section 8.5 | No | Done |
 | U5 | Closed Dec 18, 2026 (Buffer B1). All 6,255 NIfTI files of the Kaggle copy have the same MD5 as TCIA's `.sums` list (0 differ, 0 missing); doubts D3 and D5 did not show up. Section 8.6 | No | Done |
-| U6 | Whether hosting 8 derived cases makes this project a "Data Analysis Center" under TCIA's policy, and whether TCIA wants anything beyond section 4 | **Yes** (PLAN.md 5.9: launch waits on the answer, the build does not) | Still open. TCIA's reply of Nov 19, 2026 did not answer it; Debraj's follow-up of the same day asks it again (sections 10.1, 10.2). Waiting |
+| U6 | Whether hosting 8 derived cases makes this project a "Data Analysis Center" under TCIA's policy, and whether TCIA wants anything beyond section 4 | **Yes** (PLAN.md 5.9: launch waits on the answer, the build does not) | **Answered without a decision** (recorded Dec 19, 2026). TCIA's reply to Debraj's follow-up (Nov 19, 2026, 10:27 AM; section 10.3) says TCIA "cannot provide legal advice or assess whether a particular use, publication, or redistribution complies with applicable terms". TCIA neither approved nor refused the plan, so this is not permission. The "Data Analysis Center" question was not answered. No second follow-up will be sent (Debraj, Dec 19, 2026). What this means for the launch gate is Debraj's decision (not yet made) |
 | U7 | Closed Nov 19, 2026 by TCIA's reply (section 10.1): cite each demo case's own source collection, read from the mapping table on the collection page (`BraTS2021_MappingToTCIA.xlsx`), plus the BraTS papers. So a case from IvyGAP, CPTAC-GBM or ACRIN-FMISO-Brain cites that collection too | No | Done. Applied when the 8 cases are chosen (Session 14) |
 | U15 | New Nov 19, 2026. Some cases have no TCIA source collection to cite: in the mapping table their collection is `Collection1`, `Collection3`, `Collection 5`, `Collection 7`, `Collection 9`, `UCSF-PDGM_Additional` or `UPENN-GBM_Additional`, and their TCIA patient ID is `new-not-previously-in-TCIA`. For these, the plan is to cite the BraTS 2021 dataset DOI and papers and name the collection label as the table gives it (OUR READING; TCIA has not said) | **Yes**, if a demo case is one of these | Closed for the demo Dec 19, 2026 (Session 14): the approved rule only allowed cases from named TCIA collections, and all 8 are UCSF-PDGM or UPENN-GBM (section 3.6). Still applies to the results tables, which cite the dataset DOI and papers |
-| U16 | New Nov 19, 2026. Whether UTM Library's copyright office has any objection to the planned use (TCIA suggested asking a supervisor or the school's legal team; Debraj has no supervisor on this project). Debraj writes and sends the email himself, the week of Nov 19, 2026. Whatever the library says is recorded word for word in section 10. No reply does not count as no objection (Debraj, Nov 19, 2026); if there is no reply a week after sending, he sends one follow-up himself | **Yes**: the data repo is created only if the reply raises no objection (an explicit yes is not required). Until then Session 21 deploys with one placeholder case | Before Session 21 |
+| U16 | New Nov 19, 2026. Whether UTM Library's copyright office has any objection to the planned use (TCIA suggested asking a supervisor or the school's legal team; Debraj has no supervisor on this project). **Sent Dec 19, 2026, waiting** (section 10.4). Whatever the library says is recorded word for word in section 10. No reply does not count as no objection (Debraj, Nov 19, 2026, repeated Dec 19, 2026). If there is no reply, Debraj follows up once after Jan 9, 2027 | **Yes**: the data repo is created only if the reply raises no objection (an explicit yes is not required). Until then Session 21 deploys with one placeholder case | Before Session 21 |
 | U8 | Subject counts disagree: 1,480 (TCIA table), "about 1,479" (package note), 1,470 (Synapse 2023 page; 1,251 + 219 in the paper) | No | Count the cases ourselves in Sessions 4 and 5 |
 | U9 | Synapse ID in the acknowledgement: syn25829067 (TCIA) or syn25829070 (Synapse rules page) | No | Follow TCIA; mention in the helpdesk email only if there is room |
 | U10 | The CC BY 4.0 legal code was not read in full; only the deed was | No | Session 33 review |
@@ -480,9 +481,10 @@ Downloaded by Debraj with IBM Aspera in his own browser, one case folder at a ti
 | Date | Who | Question | Answer |
 |---|---|---|---|
 | Sent Nov 18, 2026 (drafted Nov 16; Debraj made small wording edits before sending) | TCIA helpdesk, by email from Debraj's university account | The three questions in `docs/TCIA_HELPDESK_EMAIL.md`: (1) is the planned hosting of 8 converted cases consistent with TCIA's policy, and is it "mirroring" or a Data Analysis Center (U6); (2) is `RSNA-ASNR-MICCAI-BraTS-2021.sums` the right file to compare the Kaggle copy against, and which checksum type it uses (U4, U5); (3) should IvyGAP, CPTAC-GBM or ACRIN-FMISO-Brain be cited if a demo case comes from one of them (U7) | **Answered** by Tracy Nolan, TCIA Support Team, ticket TH-60610 (recorded Nov 19, 2026; text in 10.1). Answers U7. Gives a caution on checksums (U4, U5). Does not answer U6 |
-| Recorded Nov 19, 2026 (sent by then), through the TCIA portal, ticket TH-60610. Written by Debraj himself | Tracy Nolan, TCIA Support Team | Follow-up (text in 10.2): says the 8 cases will be taken straight from the TCIA package and cited with both BraTS papers and each case's source collection, and checked by eye; asks again whether hosting the 8 converted cases on a small free education site is OK under TCIA's policy (U6) | **Waiting** |
+| Recorded Nov 19, 2026 (sent by then), through the TCIA portal, ticket TH-60610. Written by Debraj himself | Tracy Nolan, TCIA Support Team | Follow-up (text in 10.2): says the 8 cases will be taken straight from the TCIA package and cited with both BraTS papers and each case's source collection, and checked by eye; asks again whether hosting the 8 converted cases on a small free education site is OK under TCIA's policy (U6) | **Answered** Thu Nov 19, 2026, 10:27 AM, by Tracy Nolan (ticket TH-60610; text in 10.3; missed until Dec 19, 2026). TCIA cannot advise or assess; neither approval nor refusal. The Data Analysis Center question was not answered. No second follow-up will be sent |
+| Sent Dec 19, 2026, by email. First draft by Debraj; an AI assistant corrected it (as Debraj recorded) | Yayo Umetsubo, UTM Library | Subject "Copyright question about showing public MRI scans on a student website": whether converting 8 de-identified BraTS 2021 scans (CC BY 4.0) to smaller files and posting them publicly on GitHub, with credit, a note of the changes and a not-for-diagnosis disclaimer, raises any copyright concern (U16; section 10.4) | **Waiting.** No reply is not "no objection". If there is no reply, Debraj follows up once after Jan 9, 2027 |
 
-Debraj sends emails himself and, from Nov 19, 2026, writes them himself too (TCIA said the first email read as AI-written); the AI assistant only checks the facts in them. When a reply arrives, its date and exact wording are added to this table.
+Debraj sends emails himself and, from Nov 19, 2026, writes them himself too (TCIA said the first email read as AI-written); the AI assistant only checks the facts in them. (The Dec 19, 2026 library email: first draft by Debraj, corrected by an AI assistant, as Debraj recorded.) When a reply arrives, its date and exact wording are added to this table.
 
 ### 10.1 TCIA's reply, ticket TH-60610 (verbatim)
 
@@ -501,7 +503,7 @@ What it settles (OUR READING):
 
 - **U7 closed.** Each demo case cites its own source collection, read from the mapping table on the collection page (`BraTS2021_MappingToTCIA.xlsx`, section 8.1), plus the BraTS papers. "The 2 BraTS Challenge papers (2017)" is her wording; it does not say which two. We keep all three papers in section 3.3, since citing one more paper costs nothing.
 - **Checksums are a weaker proof than we assumed.** She says Aspera package checksums "have occasionally been unreliable" and suggests looking at the images by eye. See U4 and U5.
-- **U6 not answered.** She did not say whether hosting the 8 cases is OK under TCIA's policy, or whether it makes us a Data Analysis Center. She suggests asking a supervisor and the school's legal team. Debraj has no supervisor on this project.
+- **U6 not answered in this reply.** (Her later reply, section 10.3, says TCIA cannot assess it.) She did not say whether hosting the 8 cases is OK under TCIA's policy, or whether it makes us a Data Analysis Center. She suggests asking a supervisor and the school's legal team. Debraj has no supervisor on this project.
 - **Kaggle as a source.** She suggests citing the Kaggle source if case IDs were picked there.
 
 ### 10.2 Debraj's follow-up, sent through the portal (verbatim)
@@ -513,6 +515,23 @@ Recorded Nov 19, 2026 (sent by then). Written by Debraj himself.
 > One question left: is it OK under TCIA's policy to host those 8 cases (converted to 8-bit, with full attribution) on a small free education site?
 > Thanks,
 > Debraj Karmaker
+
+### 10.3 TCIA's answer to the follow-up, ticket TH-60610 (verbatim)
+
+Thu Nov 19, 2026, 10:27 AM, Tracy Nolan, TCIA Support Team. Missed at the time; recorded Dec 19, 2026, word for word as Debraj gave it.
+
+> TCIA cannot provide legal advice or assess whether a particular use, publication, or redistribution complies with applicable terms. For guidance specific to your circumstances, please consult your institution's legal or scholarly communications office, or your publisher's permissions team.
+
+What it settles (OUR READING):
+
+- **Not permission, and not a refusal.** TCIA declined to judge the plan. Nothing here may be described as TCIA approving the site.
+- **The Data Analysis Center question (U6) stays unanswered.**
+- It points to the institution's legal or scholarly communications office: the library email in 10.4 is that route.
+- No second follow-up will be sent to TCIA (Debraj, Dec 19, 2026).
+
+### 10.4 Email to UTM Library (Dec 19, 2026)
+
+Sent by Debraj on Dec 19, 2026, to Yayo Umetsubo at UTM Library. Subject: "Copyright question about showing public MRI scans on a student website". Debraj wrote the first draft and an AI assistant corrected it (as Debraj recorded). It asked about converting 8 de-identified BraTS 2021 scans (CC BY 4.0) to smaller files and posting them publicly on GitHub, with credit, a note of the changes and a not-for-diagnosis disclaimer. The sent text is in Debraj's sent mail and is not copied here. Status: waiting (U16). No reply is not "no objection"; if there is no reply, Debraj follows up once after Jan 9, 2027.
 
 ---
 

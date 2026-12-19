@@ -6,7 +6,7 @@ Read this file and the current session in PLAN.md before doing anything. PROJECT
 
 ## Who you are working with
 
-- Debraj Karmaker, first-year Life Sciences student at UTM, aiming for trauma surgery.
+- Debraj Karmaker, first-year Life Sciences student, aiming for trauma surgery.
 - Coding level: light Java from a Grade 11 intro course. No Python, JavaScript, Git or machine-learning background. Assume nothing; explain everything once, plainly.
 - He must be able to explain every part of this project without notes, to a research PI or a med-school interviewer. **His understanding matters more than speed.** Priority order when they conflict: 1. rigor, 2. his understanding, 3. polish.
 - He may cross-check your work with Codex and Gemini. Write code and explanations that hold up to that.
