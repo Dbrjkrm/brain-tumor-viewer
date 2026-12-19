@@ -1,0 +1,832 @@
+{
+  "what_this_is": "Session 14: Kaggle-copy files of the 12 shortlisted cases, checked before Slicer.",
+  "cases": {
+    "BraTS2021_00526": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UCSF-PDGM/BraTS2021_00526",
+      "source_collection_from_tcia_folder": "UCSF-PDGM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1828945,
+          "max": 10591.0
+        },
+        "t1": {
+          "non_zero_voxels": 1828945,
+          "max": 6936.0
+        },
+        "t2": {
+          "non_zero_voxels": 1828945,
+          "max": 2677.0
+        },
+        "flair": {
+          "non_zero_voxels": 1828945,
+          "max": 2401.0
+        }
+      },
+      "files": {
+        "BraTS2021_00526_t1ce.nii.gz": {
+          "bytes": 3289651,
+          "md5": "d61b2f067d0335e00df7cccd962cd9bd",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00526_t1.nii.gz": {
+          "bytes": 3240181,
+          "md5": "3aa309db313d626906ef541341ee0412",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00526_t2.nii.gz": {
+          "bytes": 2973718,
+          "md5": "b39417d406e657183eff8fde4cb2a7ff",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00526_flair.nii.gz": {
+          "bytes": 3058179,
+          "md5": "e4c4f04213d6b424790f71f00fccdf40",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00526_seg.nii.gz": {
+          "bytes": 81950,
+          "md5": "d262f203022cc53cb7d50c9fa6b47749",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_00477": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UCSF-PDGM/BraTS2021_00477",
+      "source_collection_from_tcia_folder": "UCSF-PDGM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1669750,
+          "max": 14604.0
+        },
+        "t1": {
+          "non_zero_voxels": 1669293,
+          "max": 2391.0
+        },
+        "t2": {
+          "non_zero_voxels": 1669750,
+          "max": 2700.0
+        },
+        "flair": {
+          "non_zero_voxels": 1669750,
+          "max": 3667.0
+        }
+      },
+      "files": {
+        "BraTS2021_00477_t1ce.nii.gz": {
+          "bytes": 3065104,
+          "md5": "962cb20147fc33bda16903294bfb4d52",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00477_t1.nii.gz": {
+          "bytes": 2562596,
+          "md5": "4482b1e230a06e89dbff976e619f4340",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00477_t2.nii.gz": {
+          "bytes": 2742912,
+          "md5": "c16b172e2fd4ce4137a0d903d820f6d5",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00477_flair.nii.gz": {
+          "bytes": 2868857,
+          "md5": "126dfee0bb2faf9dfb119c7dc61c5f34",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00477_seg.nii.gz": {
+          "bytes": 88238,
+          "md5": "e5f57f15fdbbc4e0dfd6610acfa8de06",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_01074": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UPENN-GBM/BraTS2021_01074",
+      "source_collection_from_tcia_folder": "UPENN-GBM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1400518,
+          "max": 2370.0
+        },
+        "t1": {
+          "non_zero_voxels": 1400518,
+          "max": 759.0
+        },
+        "t2": {
+          "non_zero_voxels": 1400461,
+          "max": 2352.0
+        },
+        "flair": {
+          "non_zero_voxels": 1400466,
+          "max": 803.0
+        }
+      },
+      "files": {
+        "BraTS2021_01074_t1ce.nii.gz": {
+          "bytes": 2162197,
+          "md5": "5efe6474c6834548da3787f203b67847",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01074_t1.nii.gz": {
+          "bytes": 2112607,
+          "md5": "723cbf03abf8ae00b0432fbb6ca9495e",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01074_t2.nii.gz": {
+          "bytes": 2258038,
+          "md5": "d1ab461ae02c07b7ef16aa957c4bda04",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01074_flair.nii.gz": {
+          "bytes": 2023993,
+          "md5": "3c53728ca313650b07fa358c2d93ccd1",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01074_seg.nii.gz": {
+          "bytes": 34231,
+          "md5": "a618305efd8bffb21787827a179f71d5",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_00077": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UCSF-PDGM/BraTS2021_00077",
+      "source_collection_from_tcia_folder": "UCSF-PDGM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1676376,
+          "max": 11232.0
+        },
+        "t1": {
+          "non_zero_voxels": 1676375,
+          "max": 3425.0
+        },
+        "t2": {
+          "non_zero_voxels": 1676376,
+          "max": 2519.0
+        },
+        "flair": {
+          "non_zero_voxels": 1676376,
+          "max": 2826.0
+        }
+      },
+      "files": {
+        "BraTS2021_00077_t1ce.nii.gz": {
+          "bytes": 3007814,
+          "md5": "995d22a76f58ac3b3068eabd897a5efc",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00077_t1.nii.gz": {
+          "bytes": 2703357,
+          "md5": "b34ed0a3c6dd4141d87bb73fc6801761",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00077_t2.nii.gz": {
+          "bytes": 2803520,
+          "md5": "1f3d7aff69769d258e8ffe3bbaf817fb",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00077_flair.nii.gz": {
+          "bytes": 2847958,
+          "md5": "1dd321884cd0d08a0b837e94587a3fa2",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00077_seg.nii.gz": {
+          "bytes": 82212,
+          "md5": "c69c3376717248b07458328734c385cc",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_00006": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UCSF-PDGM/BraTS2021_00006",
+      "source_collection_from_tcia_folder": "UCSF-PDGM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1519600,
+          "max": 15956.0
+        },
+        "t1": {
+          "non_zero_voxels": 1519600,
+          "max": 2059.0
+        },
+        "t2": {
+          "non_zero_voxels": 1519597,
+          "max": 3060.0
+        },
+        "flair": {
+          "non_zero_voxels": 1519600,
+          "max": 4050.0
+        }
+      },
+      "files": {
+        "BraTS2021_00006_t1ce.nii.gz": {
+          "bytes": 2705917,
+          "md5": "54d04f39d49b22d7073ceb091cdd8a85",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00006_t1.nii.gz": {
+          "bytes": 2386395,
+          "md5": "f2b66f03947fb98c19a42154c003e0c2",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00006_t2.nii.gz": {
+          "bytes": 2479204,
+          "md5": "d06b67853da0496bd48dfafb6b79c842",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00006_flair.nii.gz": {
+          "bytes": 2588071,
+          "md5": "15fbd67d64749a460a363c3134bb6fdb",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00006_seg.nii.gz": {
+          "bytes": 70475,
+          "md5": "f7425d0a782c58d35f9022c7823af78c",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_01085": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UPENN-GBM/BraTS2021_01085",
+      "source_collection_from_tcia_folder": "UPENN-GBM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1387570,
+          "max": 2203.0
+        },
+        "t1": {
+          "non_zero_voxels": 1387570,
+          "max": 600.0
+        },
+        "t2": {
+          "non_zero_voxels": 1387517,
+          "max": 1295.0
+        },
+        "flair": {
+          "non_zero_voxels": 1387521,
+          "max": 603.0
+        }
+      },
+      "files": {
+        "BraTS2021_01085_t1ce.nii.gz": {
+          "bytes": 2072364,
+          "md5": "107135f399817cb906d5da7e103f864a",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01085_t1.nii.gz": {
+          "bytes": 2010462,
+          "md5": "ec98c80f114dfb151b314950badcd107",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01085_t2.nii.gz": {
+          "bytes": 2130914,
+          "md5": "1111057fc16b6d9417f59d1beacdc598",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01085_flair.nii.gz": {
+          "bytes": 1849553,
+          "md5": "f71d6c2098964b1bc0625c3141aee59a",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01085_seg.nii.gz": {
+          "bytes": 124894,
+          "md5": "215dce8f383fafadc843328f3b168655",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_00021": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UCSF-PDGM/BraTS2021_00021",
+      "source_collection_from_tcia_folder": "UCSF-PDGM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1449609,
+          "max": 12138.0
+        },
+        "t1": {
+          "non_zero_voxels": 1449609,
+          "max": 3697.0
+        },
+        "t2": {
+          "non_zero_voxels": 1449609,
+          "max": 2563.0
+        },
+        "flair": {
+          "non_zero_voxels": 1449609,
+          "max": 4097.0
+        }
+      },
+      "files": {
+        "BraTS2021_00021_t1ce.nii.gz": {
+          "bytes": 2567807,
+          "md5": "e7fc8ba3445176b3dc39ad76fe3b96bb",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00021_t1.nii.gz": {
+          "bytes": 2318838,
+          "md5": "60489e2d73e70635d474d888d3875218",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00021_t2.nii.gz": {
+          "bytes": 2356301,
+          "md5": "db51663f6687b1b4505977fa9fda234e",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00021_flair.nii.gz": {
+          "bytes": 2468343,
+          "md5": "0e1c491c0e02b7d20a2f93c43d22765e",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00021_seg.nii.gz": {
+          "bytes": 107210,
+          "md5": "e039489629aba073d7c093f945e3f1d3",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_00753": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UCSF-PDGM/BraTS2021_00753",
+      "source_collection_from_tcia_folder": "UCSF-PDGM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1413043,
+          "max": 13567.0
+        },
+        "t1": {
+          "non_zero_voxels": 1413043,
+          "max": 2402.0
+        },
+        "t2": {
+          "non_zero_voxels": 1413043,
+          "max": 3147.0
+        },
+        "flair": {
+          "non_zero_voxels": 1413043,
+          "max": 3603.0
+        }
+      },
+      "files": {
+        "BraTS2021_00753_t1ce.nii.gz": {
+          "bytes": 2624429,
+          "md5": "b103cbeea19fe1ac833f147ab2cccbec",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00753_t1.nii.gz": {
+          "bytes": 2312970,
+          "md5": "56b1bb51a568b4490fa41ec9d8a766af",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00753_t2.nii.gz": {
+          "bytes": 2411294,
+          "md5": "ec2c1820dc2936bae2cc16685dae9b82",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00753_flair.nii.gz": {
+          "bytes": 2458724,
+          "md5": "fe42d07e693f6f355d3a4cb72a39e260",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00753_seg.nii.gz": {
+          "bytes": 43983,
+          "md5": "83828d455bcc9dcdcfa5e6ab45609fcc",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_00621": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UCSF-PDGM/BraTS2021_00621",
+      "source_collection_from_tcia_folder": "UCSF-PDGM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1557221,
+          "max": 15284.0
+        },
+        "t1": {
+          "non_zero_voxels": 1557221,
+          "max": 5885.0
+        },
+        "t2": {
+          "non_zero_voxels": 1557220,
+          "max": 2107.0
+        },
+        "flair": {
+          "non_zero_voxels": 1557221,
+          "max": 2409.0
+        }
+      },
+      "files": {
+        "BraTS2021_00621_t1ce.nii.gz": {
+          "bytes": 2821612,
+          "md5": "e76e9972233706b6b90acd4d6fab6ea8",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00621_t1.nii.gz": {
+          "bytes": 2754874,
+          "md5": "d19b27e2ae78805ad4a129b459e822e9",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00621_t2.nii.gz": {
+          "bytes": 2518267,
+          "md5": "105ee008bd5119a03d5a5b2c233f5e58",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00621_flair.nii.gz": {
+          "bytes": 2631287,
+          "md5": "e8a6913e41ef17e749d2cc11773ed8e9",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00621_seg.nii.gz": {
+          "bytes": 26095,
+          "md5": "3424bd0f28ab86e641b0afcbb4cccc00",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_01054": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UPENN-GBM/BraTS2021_01054",
+      "source_collection_from_tcia_folder": "UPENN-GBM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1391558,
+          "max": 1072.0
+        },
+        "t1": {
+          "non_zero_voxels": 1391558,
+          "max": 393.0
+        },
+        "t2": {
+          "non_zero_voxels": 1391539,
+          "max": 1841.0
+        },
+        "flair": {
+          "non_zero_voxels": 1391432,
+          "max": 675.0
+        }
+      },
+      "files": {
+        "BraTS2021_01054_t1ce.nii.gz": {
+          "bytes": 1995461,
+          "md5": "cf20459db81e081d0af723537a43c5f4",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01054_t1.nii.gz": {
+          "bytes": 1856621,
+          "md5": "a2abffd79e29fa65b4908a04358b1d9b",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01054_t2.nii.gz": {
+          "bytes": 2134917,
+          "md5": "c5b085a9d894c2caabd913191b00d0cb",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01054_flair.nii.gz": {
+          "bytes": 1949736,
+          "md5": "3584314811d3d605fbafe57a786c7ec1",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_01054_seg.nii.gz": {
+          "bytes": 19676,
+          "md5": "d5207349ff62fbdc311f1ac955dcb08e",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_00732": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UCSF-PDGM/BraTS2021_00732",
+      "source_collection_from_tcia_folder": "UCSF-PDGM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1314200,
+          "max": 16800.0
+        },
+        "t1": {
+          "non_zero_voxels": 1314200,
+          "max": 3508.0
+        },
+        "t2": {
+          "non_zero_voxels": 1314200,
+          "max": 4236.0
+        },
+        "flair": {
+          "non_zero_voxels": 1314200,
+          "max": 4489.0
+        }
+      },
+      "files": {
+        "BraTS2021_00732_t1ce.nii.gz": {
+          "bytes": 2412960,
+          "md5": "40593dade64db5ca07fde00410c5172b",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00732_t1.nii.gz": {
+          "bytes": 2138103,
+          "md5": "8a8a2463c1c82fe5270cea1b088f5dc5",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00732_t2.nii.gz": {
+          "bytes": 2245756,
+          "md5": "5ebc75b2244d3a1562871fa16a164301",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00732_flair.nii.gz": {
+          "bytes": 2290823,
+          "md5": "5153fdbd4d1293bd62d00798c2260125",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00732_seg.nii.gz": {
+          "bytes": 43239,
+          "md5": "04c08465e1c078f5f8f626ab140a91b7",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    },
+    "BraTS2021_00605": {
+      "tcia_folder": "RSNA-ASNR-MICCAI-BraTS-2021/BraTS2021_TrainingSet/UCSF-PDGM/BraTS2021_00605",
+      "source_collection_from_tcia_folder": "UCSF-PDGM",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "orientation": "LPS",
+      "voxel_size_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_labels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "reference_voxels_differing_from_locked_run_copy": 0,
+      "scans": {
+        "t1ce": {
+          "non_zero_voxels": 1543404,
+          "max": 15094.0
+        },
+        "t1": {
+          "non_zero_voxels": 1543404,
+          "max": 6959.0
+        },
+        "t2": {
+          "non_zero_voxels": 1543404,
+          "max": 2878.0
+        },
+        "flair": {
+          "non_zero_voxels": 1543404,
+          "max": 3562.0
+        }
+      },
+      "files": {
+        "BraTS2021_00605_t1ce.nii.gz": {
+          "bytes": 2830475,
+          "md5": "1314306ba75215e0145b2bc439b94ceb",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00605_t1.nii.gz": {
+          "bytes": 2765317,
+          "md5": "3f3d720f8db1aeff8243d32ef9009e75",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00605_t2.nii.gz": {
+          "bytes": 2578645,
+          "md5": "98cd5deca7ff856868f7a4915eaec39b",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00605_flair.nii.gz": {
+          "bytes": 2665436,
+          "md5": "25a37d40fef3e8033fc8e53c694e0856",
+          "md5_matches_tcia_list": true
+        },
+        "BraTS2021_00605_seg.nii.gz": {
+          "bytes": 94346,
+          "md5": "5e988ec6e527a544b1565813f8cb5b2e",
+          "md5_matches_tcia_list": true
+        }
+      },
+      "problems": [],
+      "ok": true
+    }
+  },
+  "all_ok": true
+}

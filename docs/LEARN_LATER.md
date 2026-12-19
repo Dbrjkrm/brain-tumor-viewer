@@ -179,3 +179,21 @@
 1. Why test two cases with tumors on opposite sides, instead of one case twice?
 2. A brain's centre is at x = −118.6 mm and a click reads x = −85.2 mm. Which side of the patient is that point on?
 3. If someone deleted `isRadiologicalConvention: true`, what would visitors see wrongly, and which check would catch it?
+
+## Session 14: choosing and checking the demo cases (Dec 19, 2026)
+
+**Main ideas**
+- The 8 cases on the website were chosen by a rule written and approved *before* any locked-test result existed, then applied by a script. That stops anyone (including us) from picking cases that make the model look good.
+- The shortlist has four groups: typical (near the median score), good (middle of the top quarter, not the very best), clear failures of two kinds (marked too little, marked too much), and variety (very small or very large tumors).
+- A case may only be dropped for a problem with the files, never for how the AI outline looks. The check was done twice: by code (checksums, grids, labels) and by eye in 3D Slicer.
+- Computers store numbers with about 16 digits, so two numbers that are equal on paper can differ in the last digit. A rule that says "ties go to the lower case number" has to treat such near-equal numbers as equal, or the computer quietly breaks the tie its own way.
+- An image artifact (the streaks on 00077's T1) is not damage to the file: the file is exactly TCIA's (same MD5). It is recorded, not fixed.
+
+**Files to read**
+- `docs/METHODS_NOTES.md` sections 7 and 7.1, and the last two Limitations
+- `scripts/14_choose_demo_cases.py`, `results/demo_selection/shortlist_12.csv`, `results/demo_cases.csv`
+
+**Questions to answer later (no notes)**
+1. Why does the "good" group take cases near the 87.5th percentile instead of the 3 best cases?
+2. The median of 250 numbers is the average of the 125th and 126th. Why does that make those two cases tie, and which one does the rule put first?
+3. In case 00732 the AI marked 626 voxels outside the brain, and the reference marked none. Is that a reason to drop the case? Why or why not?

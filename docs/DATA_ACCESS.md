@@ -125,6 +125,23 @@ The model ran on a copy of the BraTS 2021 training data that one Kaggle user upl
 
 Put next to it a line saying it was used to run the model only, and that the displayed scans are TCIA's own files.
 
+### 3.6 Source collection of each demo case (added Dec 19, 2026, Session 14)
+
+Read from TCIA's mapping table (`data_lists/case_status.csv`, column `source`) and checked against the TCIA package folder each file sits in (`RSNA-ASNR-MICCAI-BraTS-2021.sums`); the two agree for all 12 shortlisted cases. Full list, folders and citations in `results/demo_cases.csv`.
+
+| Case | Source collection | Cite (section 3.4) |
+|---|---|---|
+| `BraTS2021_00477` | UCSF-PDGM | item 5, https://doi.org/10.7937/tcia.bdgf-8v37 |
+| `BraTS2021_00526` | UCSF-PDGM | item 5 |
+| `BraTS2021_00077` | UCSF-PDGM | item 5 |
+| `BraTS2021_00006` | UCSF-PDGM | item 5 |
+| `BraTS2021_00021` | UCSF-PDGM | item 5 |
+| `BraTS2021_00753` | UCSF-PDGM | item 5 |
+| `BraTS2021_01054` | UPENN-GBM | item 6, https://doi.org/10.7937/TCIA.709X-DN49 |
+| `BraTS2021_00732` | UCSF-PDGM | item 5 |
+
+Every demo case also carries the data citation (3.1), the acknowledgement sentence (3.2) and the three papers (3.3). No demo case comes from a group without a named TCIA collection, so U15 does not arise for the demo.
+
 That Kaggle page also copies the BraTS 2021 Synapse conditions, which ask for the three papers in 3.3 (already cited), the two TCGA segmentation-label citations (items 1 and 2 in 3.4, already cited) and an acknowledgement sentence naming "Synapse ID (syn25829067)". Copy that sentence exactly from the Kaggle page in Session 26; it is not retyped here from memory.
 
 ---
@@ -442,7 +459,7 @@ Done by Debraj in his own browser with the IBM Aspera desktop app 1.1.2 (install
 | U5 | Closed Dec 18, 2026 (Buffer B1). All 6,255 NIfTI files of the Kaggle copy have the same MD5 as TCIA's `.sums` list (0 differ, 0 missing); doubts D3 and D5 did not show up. Section 8.6 | No | Done |
 | U6 | Whether hosting 8 derived cases makes this project a "Data Analysis Center" under TCIA's policy, and whether TCIA wants anything beyond section 4 | **Yes** (PLAN.md 5.9: launch waits on the answer, the build does not) | Still open. TCIA's reply of Nov 19, 2026 did not answer it; Debraj's follow-up of the same day asks it again (sections 10.1, 10.2). Waiting |
 | U7 | Closed Nov 19, 2026 by TCIA's reply (section 10.1): cite each demo case's own source collection, read from the mapping table on the collection page (`BraTS2021_MappingToTCIA.xlsx`), plus the BraTS papers. So a case from IvyGAP, CPTAC-GBM or ACRIN-FMISO-Brain cites that collection too | No | Done. Applied when the 8 cases are chosen (Session 14) |
-| U15 | New Nov 19, 2026. Some cases have no TCIA source collection to cite: in the mapping table their collection is `Collection1`, `Collection3`, `Collection 5`, `Collection 7`, `Collection 9`, `UCSF-PDGM_Additional` or `UPENN-GBM_Additional`, and their TCIA patient ID is `new-not-previously-in-TCIA`. For these, the plan is to cite the BraTS 2021 dataset DOI and papers and name the collection label as the table gives it (OUR READING; TCIA has not said) | **Yes**, if a demo case is one of these | Session 14, when the 8 are chosen; ask TCIA if one is picked |
+| U15 | New Nov 19, 2026. Some cases have no TCIA source collection to cite: in the mapping table their collection is `Collection1`, `Collection3`, `Collection 5`, `Collection 7`, `Collection 9`, `UCSF-PDGM_Additional` or `UPENN-GBM_Additional`, and their TCIA patient ID is `new-not-previously-in-TCIA`. For these, the plan is to cite the BraTS 2021 dataset DOI and papers and name the collection label as the table gives it (OUR READING; TCIA has not said) | **Yes**, if a demo case is one of these | Closed for the demo Dec 19, 2026 (Session 14): the approved rule only allowed cases from named TCIA collections, and all 8 are UCSF-PDGM or UPENN-GBM (section 3.6). Still applies to the results tables, which cite the dataset DOI and papers |
 | U16 | New Nov 19, 2026. Whether UTM Library's copyright office has any objection to the planned use (TCIA suggested asking a supervisor or the school's legal team; Debraj has no supervisor on this project). Debraj writes and sends the email himself, the week of Nov 19, 2026. Whatever the library says is recorded word for word in section 10. No reply does not count as no objection (Debraj, Nov 19, 2026); if there is no reply a week after sending, he sends one follow-up himself | **Yes**: the data repo is created only if the reply raises no objection (an explicit yes is not required). Until then Session 21 deploys with one placeholder case | Before Session 21 |
 | U8 | Subject counts disagree: 1,480 (TCIA table), "about 1,479" (package note), 1,470 (Synapse 2023 page; 1,251 + 219 in the paper) | No | Count the cases ourselves in Sessions 4 and 5 |
 | U9 | Synapse ID in the acknowledgement: syn25829067 (TCIA) or syn25829070 (Synapse rules page) | No | Follow TCIA; mention in the helpdesk email only if there is room |

@@ -1,0 +1,31 @@
+{
+  "rule": "docs/METHODS_NOTES.md section 7, approved Dec 18, 2026",
+  "inputs": [
+    "results/locked_test/metrics_per_case.csv",
+    "data_lists/case_status.csv"
+  ],
+  "notes": [
+    "No eligible case lacks an enhancing tumor, so slot 4(b) uses the rule's stated fallback: the second-smallest whole tumor (one person once)."
+  ],
+  "locked_test_cases": 399,
+  "eligible_cases": 250,
+  "excluded_by_reason": {
+    "no named TCIA source collection to cite (U15)": 148,
+    "looked at in Session 3, before the lists existed": 1
+  },
+  "eligible_by_source": {
+    "ACRIN-FMISO-Brain (ACRIN 6684)": 2,
+    "CPTAC-GBM": 15,
+    "UCSF-PDGM": 118,
+    "UPENN-GBM": 115
+  },
+  "median_case_score": 0.9188927997954099,
+  "p87_5_case_score": 0.9537029148091798,
+  "p10_case_score": 0.8062586019352579,
+  "failure_pool_size": 25,
+  "failure_pool_kinds": {
+    "over-call": 17,
+    "under-call": 8
+  },
+  "eligible_cases_without_enhancing_tumor": 0
+}
