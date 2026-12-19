@@ -1,0 +1,53 @@
+{
+  "case_used": "BraTS2021_00477",
+  "results": {
+    "good": {
+      "checks_failed": [],
+      "must_fail": [],
+      "correlation_with_clipped_original": 0.9999585466113888,
+      "as_expected": true
+    },
+    "flipped_left_right": {
+      "checks_failed": [
+        "values_equal_the_conversion",
+        "background_still_zero",
+        "correlation_with_clipped_above_0_999",
+        "brightness_order_kept"
+      ],
+      "must_fail": [
+        "correlation_with_clipped_above_0_999",
+        "brightness_order_kept"
+      ],
+      "correlation_with_clipped_original": 0.322726468363821,
+      "as_expected": true
+    },
+    "shifted_one_voxel": {
+      "checks_failed": [
+        "values_equal_the_conversion",
+        "background_still_zero",
+        "correlation_with_clipped_above_0_999",
+        "brightness_order_kept"
+      ],
+      "must_fail": [
+        "correlation_with_clipped_above_0_999",
+        "brightness_order_kept"
+      ],
+      "correlation_with_clipped_original": 0.8854412074354233,
+      "as_expected": true
+    },
+    "wrong_affine": {
+      "checks_failed": [
+        "same_position",
+        "same_orientation_codes"
+      ],
+      "must_fail": [
+        "same_position",
+        "same_orientation_codes"
+      ],
+      "correlation_with_clipped_original": 0.9999585466113888,
+      "as_expected": true
+    }
+  },
+  "all_as_expected": true,
+  "scratch_copies_deleted": true
+}

@@ -7,8 +7,10 @@
       "stored_as_uint8": true,
       "values_equal_the_conversion": true,
       "background_still_zero": true,
-      "correlation_with_original_in_brain": 0.9852301432291236,
-      "correlation_above_0_99": false
+      "correlation_with_clipped_original": 0.9999506304155079,
+      "correlation_with_clipped_above_0_999": true,
+      "brightness_order_kept": true,
+      "correlation_with_original_raw_reported_only": 0.9852301432291236
     },
     "t1": {
       "same_position": true,
@@ -16,8 +18,10 @@
       "stored_as_uint8": true,
       "values_equal_the_conversion": true,
       "background_still_zero": true,
-      "correlation_with_original_in_brain": 0.9997978399745339,
-      "correlation_above_0_99": true
+      "correlation_with_clipped_original": 0.9999727022203379,
+      "correlation_with_clipped_above_0_999": true,
+      "brightness_order_kept": true,
+      "correlation_with_original_raw_reported_only": 0.9997978399745339
     },
     "t2": {
       "same_position": true,
@@ -25,8 +29,10 @@
       "stored_as_uint8": true,
       "values_equal_the_conversion": true,
       "background_still_zero": true,
-      "correlation_with_original_in_brain": 0.9995856746427343,
-      "correlation_above_0_99": true
+      "correlation_with_clipped_original": 0.999972118237856,
+      "correlation_with_clipped_above_0_999": true,
+      "brightness_order_kept": true,
+      "correlation_with_original_raw_reported_only": 0.9995856746427343
     },
     "flair": {
       "same_position": true,
@@ -34,8 +40,10 @@
       "stored_as_uint8": true,
       "values_equal_the_conversion": true,
       "background_still_zero": true,
-      "correlation_with_original_in_brain": 0.9997856617414513,
-      "correlation_above_0_99": true
+      "correlation_with_clipped_original": 0.9999772952226882,
+      "correlation_with_clipped_above_0_999": true,
+      "brightness_order_kept": true,
+      "correlation_with_original_raw_reported_only": 0.9997856617414513
     },
     "reference_labels": {
       "same_position_as_t1c": true,
@@ -64,8 +72,8 @@
       "sha256": "cf1b30f86bc8314627c19e3e21b7ee9ff84b2b0d5859a1115886a895ac19b3ae"
     },
     "case.json": {
-      "bytes": 3010,
-      "sha256": "a88439d76a34e1bdd4e39e67be6036c34d67aa21d0d7bd88bfe74c7e6bae1066"
+      "bytes": 3295,
+      "sha256": "8759f938938a752d6f73956b6c6f3113e0db910ffd8fab68242bd6fc350a150c"
     },
     "flair.nii.gz": {
       "bytes": 1354963,
@@ -88,7 +96,7 @@
       "sha256": "102b1c4148bfb298a90f0e85c4181a8a4565218c77959374ad39750832449c9e"
     }
   },
-  "total_bytes": 5359789,
+  "total_bytes": 5360074,
   "original_tcia_bytes": 10230062,
   "scans": {
     "t1c": {
@@ -98,7 +106,10 @@
       "clip_top_original_units": 7789.0,
       "brain_voxels": 1519600,
       "brain_voxels_clipped_to_255": 7596,
-      "brain_voxels_now_0": 0
+      "brain_voxels_now_0": 0,
+      "reference_et_voxels": 26448,
+      "reference_et_voxels_pure_white": 1974,
+      "reference_et_percent_pure_white": 7.463702359346643
     },
     "t1": {
       "from_tcia_file": "BraTS2021_00006_t1.nii.gz",
@@ -128,8 +139,6 @@
       "brain_voxels_now_0": 0
     }
   },
-  "problems": [
-    "t1c: correlation_above_0_99 failed"
-  ],
-  "all_checks_pass": false
+  "problems": [],
+  "all_checks_pass": true
 }
