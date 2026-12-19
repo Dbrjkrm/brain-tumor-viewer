@@ -1,11 +1,12 @@
 // =============================================================================
 // site/src/results-page.js: the code for results.html (Results & Methods).
-// It reads results/summary.json directly from the repo's results folder (Vite
+// It reads results/summary.json (and results/web_cases/cases.json) directly from the repo's results folder (Vite
 // copies its numbers into the built page), so no number on this page is typed
 // by hand. If the summary file changes, the page changes with it.
 // =============================================================================
 
 import summary from "../../results/summary.json";
+import demoCases from "../../results/web_cases/cases.json";
 import { summaryRows } from "./summary.js";
 
 // The sentence above the table: how many cases and patients, from the file.
@@ -36,4 +37,21 @@ for (const row of summaryRows(summary)) {
     line.append(cell);
   }
   body.append(line);
+}
+
+// The demo-case sources table: one row per demo case, read from
+// results/web_cases/cases.json (made by scripts/19_make_cases_json.py from
+// TCIA's mapping table). Each case name links to that case in the viewer.
+const sources = document.getElementById("demo-sources");
+for (const demo of demoCases.cases) {
+  const line = document.createElement("tr");
+  const caseCell = document.createElement("td");
+  const link = document.createElement("a");
+  link.href = `/?case=${encodeURIComponent(demo.case_id)}`;
+  link.textContent = demo.case_id;
+  caseCell.append(link);
+  const sourceCell = document.createElement("td");
+  sourceCell.textContent = demo.source_collection;
+  line.append(caseCell, sourceCell);
+  sources.append(line);
 }

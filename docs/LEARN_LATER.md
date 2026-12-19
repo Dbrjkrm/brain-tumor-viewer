@@ -253,3 +253,21 @@
 1. Why is the summary table built from `results/summary.json` instead of typed into the page?
 2. The table shows mean ± SD and median (IQR). Why are both shown for HD95?
 3. What does the About page say was AI-assisted, and is every word of it true?
+
+## Session 26: Results & Methods text, part 1 (Dec 19, 2026)
+
+The page text is a draft by the AI assistant. Rewriting it in your own words is part of the parked learning.
+
+**Main ideas**
+- The Methods section tells a reader exactly what was done, so someone else could repeat it: which data, which model, and how the test cases were kept apart from the model's training data.
+- Citations are how a public dataset is "paid for": the licence (CC BY 4.0) requires credit, a link to the licence, and a note of what was changed.
+- A number typed into a sentence can go stale or be mistyped. Each one now carries a tag naming the record it comes from, and `scripts/check_site_numbers.py` recomputes it and refuses the page if it differs.
+
+**Files to read**
+- `site/results.html` (the dataset, model and "Keeping the test fair" sections), `scripts/check_site_numbers.py`, `docs/DATA_ACCESS.md` 3
+
+**Questions to answer later (no notes)**
+1. Why were 365 of the 1,251 cases left out before the split, and what two independent records were used to decide which?
+2. Why does the page cite a Kaggle dataset when the viewer shows TCIA's own files?
+3. What would `check_site_numbers.py` do if someone typed "400" into the page instead of the tagged 399?
+

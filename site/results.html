@@ -1,10 +1,19 @@
 <!doctype html>
 <!--
-  site/results.html: the Results & Methods page (Session 20 skeleton). It says
-  what was tested and how, and shows the summary table. Every number on it is
-  filled in by src/results-page.js from results/summary.json; none is typed
-  here. Later sessions add the remaining results (by source, seen versus held
-  out, the worst cases) and the full methods.
+  site/results.html: the Results & Methods page.
+  Session 20: skeleton and summary table. Sessions 26-27 (Dec 19, 2026): the
+  dataset, model and leakage-check sections, the results with two charts, the
+  two failure cases, the limitations, and the full citations.
+
+  DRAFT: all text on this page was drafted by the AI assistant from
+  docs/METHODS_NOTES.md and docs/DATA_ACCESS.md, for Debraj Karmaker to
+  rewrite in his own words (PLAN.md, Sessions 26-27).
+
+  Numbers: the summary table and the test-set sentence are filled in by
+  src/results-page.js from results/summary.json. Every number written in a
+  sentence sits in <span data-fact="...">, and scripts/check_site_numbers.py
+  recomputes each one from the records and fails if the page differs. Never
+  type a number here without a data-fact tag.
 -->
 <html lang="en">
   <head>
@@ -27,11 +36,28 @@
       <h1>Results &amp; Methods</h1>
 
       <h2>What was tested</h2>
-      <p>A publicly available pretrained model (MONAI <code>brats_mri_segmentation</code>, version 0.5.4) outlined the tumor in held-out brain MRI cases from a public dataset (BraTS 2021). This project did not train the model. Its outlines were compared with the expert-approved reference outlines, once, on a locked test set of cases the model had not been trained on: <span id="test-set-size">(loading)</span></p>
+      <p>A publicly available pretrained model outlined the tumor in brain MRI scans from a public dataset. This project did not train the model. Its outlines were compared with the expert-approved reference outlines, once, on a locked test set of cases the model had not been developed on: <span id="test-set-size">(loading)</span></p>
       <p>The scoring rules were written down before any result was seen (<code>docs/METRIC_RULES.md</code> in the project's repository).</p>
 
+      <h2>The dataset</h2>
+      <p>The scans and reference outlines come from the RSNA-ASNR-MICCAI BraTS 2021 dataset, released by The Cancer Imaging Archive (TCIA) under the CC BY 4.0 licence. Its training set has <span data-fact="all_cases">1,251</span> cases. Each case has four MRI scans of the same brain (T1, T1 with contrast, called T1c, T2 and FLAIR) and a reference outline that marks three kinds of tumor tissue: the necrotic core, the swelling around the tumor (edema), and the enhancing tumor. According to the dataset paper, all scans were aligned to one brain template, resampled to 1 mm voxels and skull-stripped (everything outside the brain removed).</p>
+      <p>The reference outlines are expert-approved. According to the dataset paper, they began as a draft merged from three earlier computer methods, were corrected by hand by volunteer neuroradiology experts, and were then reviewed and approved by senior neuroradiologists.</p>
+      <p>Three regions are scored, each built from those tissue labels: the <strong>whole tumor</strong> (all three kinds), the <strong>tumor core</strong> (necrotic core and enhancing tumor) and the <strong>enhancing tumor</strong>. Each lies inside the one before.</p>
+      <p>The model was run on a copy of the training data that one user uploaded to Kaggle (credited below), because the model ran on Kaggle's free computers. All <span data-fact="kaggle_files_md5_checked">6,255</span> scan and outline files of that copy have the same MD5 checksum as TCIA's own list (<span data-fact="kaggle_files_md5_differing">0</span> differ). The <span data-fact="demo_cases">8</span> cases shown in the viewer are TCIA's own files, downloaded from TCIA and checked to be identical, file by file and voxel by voxel, to the copy the model was run on (<span data-fact="tcia_files_compared">40</span> files compared).</p>
+
+      <h2>The model</h2>
+      <p>The model is MONAI <code>brats_mri_segmentation</code>, version 0.5.4: a SegResNet network pretrained by the MONAI team and published under the Apache 2.0 licence. This project did not train, change or tune it. It segments (outlines) three tumor regions in a scan; it does not detect or diagnose anything.</p>
+      <p>Its authors developed it on the <span data-fact="seen_2018_cases">285</span> BraTS 2018 training cases, divided into training, validation and test groups whose case lists are not published. They report Dice <span data-fact="bundle_dice_WT">0.9026</span> (whole tumor), <span data-fact="bundle_dice_TC">0.8559</span> (tumor core) and <span data-fact="bundle_dice_ET">0.7905</span> (enhancing tumor) on their own validation group. Those cases, those outlines and their scoring differ from this project's, so the numbers are not comparable with the results below.</p>
+      <p>How it was run: on a Kaggle GPU (NVIDIA Tesla T4), with exactly the software versions the model declares (MONAI 1.4.0, PyTorch 2.4.0), and with the model files fixed to one published version and checked by fingerprint before every run. For each case, the four scans go in, in the order the model was trained on (T1c, T1, T2, FLAIR); each scan's brightness is put on a common scale; the model gives every voxel a score for each region; a voxel is marked where that score is above 0.5; and the three regions are merged into one outline. That merged outline is what was scored and what the viewer shows. Scoring was done on a laptop, by this project's own tested code, from the files the model wrote.</p>
+
+      <h2>Keeping the test fair</h2>
+      <p>A test only means something if the model has never seen the test cases. Of the <span data-fact="all_cases">1,251</span> cases, <span data-fact="seen_2018_cases">285</span> come from BraTS 2018, the data the model was developed on, and <span data-fact="earlier_year_cases">80</span> more appeared in other earlier BraTS years. All of them were left out. Only the <span data-fact="new_2021_cases">886</span> cases that are new in 2021 (<span data-fact="new_2021_patients">768</span> patients) could be used.</p>
+      <p>Two independent records were checked against each other. <strong>Check A</strong> used the organisers' own table linking old and new case names. <strong>Check B</strong> used TCIA's table of where each case came from, made by a different organisation. They agreed with no contradiction: for example, every case from the TCGA collections is among the BraTS 2018 cases, and no usable case comes from TCGA.</p>
+      <p>The usable cases were then split <strong>by patient</strong>, so both scans of a patient who was scanned twice landed on the same side, with a fixed random seed, keeping each hospital's cases in about the same proportion on both sides: a <strong>locked test set</strong> of <span data-fact="locked_cases">399</span> cases from <span data-fact="locked_patients">346</span> patients, and a development pool of <span data-fact="dev_cases">487</span> cases from <span data-fact="dev_patients">422</span> patients. The lists were saved and published on GitHub before the model was run on any case, and have not been changed since. The locked test set was scored once and was never used to tune or adjust anything.</p>
+      <p><strong>Checking the pipeline first.</strong> Before the locked test, the whole pipeline was run on <span data-fact="seen_cases">20</span> BraTS 2018 cases. Their scores may be optimistic, because the model was developed on them, so they are never the result; they only show the pipeline is wired correctly. Feeding the scans in the wrong order dropped mean whole-tumor Dice from <span data-fact="swap_WT_before">0.946</span> to <span data-fact="swap_WT_after">0.346</span> on <span data-fact="swap_cases">3</span> of them, so the order matters and ours is the right one, and every region of every reference outline scored exactly 1 against itself. The scoring code was tested on examples worked out by hand, and it agreed with MONAI's own functions on <span data-fact="monai_check_cases">5</span> locked-test cases.</p>
+
       <h2>Summary of the locked test set</h2>
-      <p>Dice measures overlap, from 0 (none) to 1 (exact). HD95 measures how far apart the two outlines' edges are, in millimetres; lower is better. Every case counts in every region: if one outline has a region and the other does not (a miss or a false alarm), that case is scored Dice 0 and the largest distance possible inside the scan as its HD95.</p>
+      <p>Dice measures overlap, from 0 (none) to 1 (exact). HD95 measures how far apart the two outlines' edges are, in millimetres; lower is better. Every case counts in every region: if one outline has a region and the other does not (a miss or a false alarm), that case is scored Dice 0 and, as its HD95, the largest distance possible inside the scan box (a penalty this project chose). If neither outline has the region, it is correctly absent: Dice 1 and HD95 0.</p>
       <!-- On a narrow screen the table scrolls sideways inside this box,
            instead of making the whole page wider than the screen. -->
       <div class="table-scroll">
@@ -57,10 +83,51 @@
       <h2>What the viewer shows</h2>
       <p>The website shows display copies of the scans: in each scan, the brightest 0.5% of brain voxels are shown as pure white, and brightness is stored in 256 steps. All scores were computed from the original files, not from these copies. The outlines are shown exactly as they are.</p>
 
-      <h2>Data</h2>
-      <p>Scans and reference outlines: the RSNA-ASNR-MICCAI BraTS 2021 dataset, The Cancer Imaging Archive, <a href="https://doi.org/10.7937/jc8x-9874">DOI 10.7937/jc8x-9874</a> (CC BY 4.0). Each demo case also credits its source collection on the viewer page. The full list of required citations is in <code>docs/DATA_ACCESS.md</code> in the project's repository.</p>
+      <h2>Data, credit and citations</h2>
+      <p>The scans and reference outlines are from the RSNA-ASNR-MICCAI BraTS 2021 dataset at The Cancer Imaging Archive, used under CC BY 4.0. The website shows display copies: converted to 8-bit, with the brightest brain voxels clipped, and recompressed; the outlines are unchanged. The results shown here are in whole or part based upon data generated by the TCGA Research Network: <a href="http://cancergenome.nih.gov/">http://cancergenome.nih.gov/</a>. Data used in this publication were obtained as part of the RSNA-ASNR-MICCAI Brain Tumor Segmentation (BraTS) Challenge project through Synapse ID (syn25829067).</p>
 
-      <p class="note">This page is a skeleton: more results and the full methods are added in later sessions.</p>
+      <h3>The dataset</h3>
+      <ol class="citations">
+        <li>Baid, U., Ghodasara, S., Mohan, S., Bilello, M., Calabrese, E., Colak, E., Farahani, K., Kalpathy-Cramer, J., Kitamura, F. C., Pati, S., Prevedello, L., Rudie, J., Sako, C., Shinohara, R., Bergquist, T., Chai, R., Eddy, J., Elliott, J., Reade, W., Schaffter, T., Yu, T., Zheng, J., Davatzikos, C., Mongan, J., Hess, C., Cha, S., Villanueva-Meyer, J., Freymann, J. B., Kirby, J. S., Wiestler, B., Crivellaro, P., Colen, R. R., Kotrotsou, A., Marcus, D., Milchenko, M., Nazeri, A., Fathallah-Shaykh, H., Wiest, R., Jakab, A., Weber, M-A., Mahajan, A., Menze, B., Flanders, A E., Bakas, S., (2023) RSNA-ASNR-MICCAI-BraTS-2021 Dataset. The Cancer Imaging Archive DOI: <a href="https://doi.org/10.7937/jc8x-9874">10.7937/jc8x-9874</a></li>
+      </ol>
+
+      <h3>The three papers</h3>
+      <ol class="citations">
+        <li>Baid, U., et al. (2021). The RSNA-ASNR-MICCAI BraTS 2021 Benchmark on Brain Tumor Segmentation and Radiogenomic Classification (Version 2). arXiv. DOI: <a href="https://doi.org/10.48550/arXiv.2107.02314">10.48550/arXiv.2107.02314</a></li>
+        <li>Menze, B. H., Jakab, A., Bauer, S., Kalpathy-Cramer, J., Farahani, K., Kirby, J., Burren, Y., Porz, N., Slotboom, J., Wiest, R., Lanczi, L., Gerstner, E., Weber, M.-A., Arbel, T., Avants, B. B., Ayache, N., Buendia, P., Collins, D. L., Cordier, N., … Van Leemput, K. (2015). The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS). In IEEE Transactions on Medical Imaging (Vol. 34, Issue 10, pp. 1993–2024). Institute of Electrical and Electronics Engineers (IEEE). DOI: <a href="https://doi.org/10.1109/tmi.2014.2377694">10.1109/tmi.2014.2377694</a></li>
+        <li>Bakas, S., Akbari, H., Sotiras, A., Bilello, M., Rozycki, M., Kirby, J. S., Freymann, J. B., Farahani, K., &amp; Davatzikos, C. (2017). Advancing The Cancer Genome Atlas glioma MRI collections with expert segmentation labels and radiomic features. In Scientific Data (Vol. 4, Issue 1). <a href="https://doi.org/10.1038/sdata.2017.117">https://doi.org/10.1038/sdata.2017.117</a></li>
+      </ol>
+
+      <h3>The six collections that were part of the challenge</h3>
+      <ol class="citations">
+        <li>Bakas, S., Akbari, H., Sotiras, A., Bilello, M., Rozycki, M., Kirby, J., Freymann, J., Farahani, K., &amp; Davatzikos, C. (2017). Segmentation Labels for the Pre-operative Scans of the TCGA-GBM collection [Data set]. The Cancer Imaging Archive. <a href="https://doi.org/10.7937/K9/TCIA.2017.KLXWJJ1Q">https://doi.org/10.7937/K9/TCIA.2017.KLXWJJ1Q</a></li>
+        <li>Bakas, S., Akbari, H., Sotiras, A., Bilello, M., Rozycki, M., Kirby, J., Freymann, J., Farahani, K., &amp; Davatzikos, C. (2017). Segmentation Labels for the Pre-operative Scans of the TCGA-LGG collection [Data set]. The Cancer Imaging Archive. <a href="https://doi.org/10.7937/K9/TCIA.2017.GJQ7R0EF">https://doi.org/10.7937/K9/TCIA.2017.GJQ7R0EF</a></li>
+        <li>Scarpace, L., Mikkelsen, T., Cha, S., Rao, S., Tekchandani, S., Gutman, D., Saltz, J. H., Erickson, B. J., Pedano, N., Flanders, A. E., Barnholtz-Sloan, J., Ostrom, Q., Barboriak, D., &amp; Pierce, L. J. (2016). The Cancer Genome Atlas Glioblastoma Multiforme Collection (TCGA-GBM) (Version 4) [Data set]. The Cancer Imaging Archive. <a href="https://doi.org/10.7937/K9/TCIA.2016.RNYFUYE9">https://doi.org/10.7937/K9/TCIA.2016.RNYFUYE9</a></li>
+        <li>Pedano, N., Flanders, A. E., Scarpace, L., Mikkelsen, T., Eschbacher, J. M., Hermes, B., Sisneros, V., Barnholtz-Sloan, J., &amp; Ostrom, Q. (2016). The Cancer Genome Atlas Low Grade Glioma Collection (TCGA-LGG) (Version 3) [Data set]. The Cancer Imaging Archive. <a href="https://doi.org/10.7937/K9/TCIA.2016.L4LTD3TK">https://doi.org/10.7937/K9/TCIA.2016.L4LTD3TK</a></li>
+        <li>Calabrese, E., Villanueva-Meyer, J., Rudie, J., Rauschecker, A., Baid, U., Bakas, S., Cha, S., Mongan, J., &amp; Hess, C. (2022). The University of California San Francisco Preoperative Diffuse Glioma MRI (UCSF-PDGM) (Version 1) [Data set]. The Cancer Imaging Archive. <a href="https://doi.org/10.7937/tcia.bdgf-8v37">https://doi.org/10.7937/tcia.bdgf-8v37</a></li>
+        <li>Bakas, S., Sako, C., Akbari, H., Bilello, M., Sotiras, A., Shukla, G., Rudie, J. D., Flores Santamaria, N., Fathi Kazerooni, A., Pati, S., Rathore, S., Mamourian, E., Ha, S. M., Parker, W., Doshi, J., Baid, U., Bergman, M., Binder, Z. A., Verma, R., … Davatzikos, C. (2021). Multi-parametric magnetic resonance imaging (mpMRI) scans for de novo Glioblastoma (GBM) patients from the University of Pennsylvania Health System (UPENN-GBM) (Version 2) [Data set]. The Cancer Imaging Archive. <a href="https://doi.org/10.7937/TCIA.709X-DN49">https://doi.org/10.7937/TCIA.709X-DN49</a></li>
+      </ol>
+
+      <h3>Where each demo case comes from</h3>
+      <p>Each demo case also cites its own source collection, read from TCIA's mapping table. <span data-fact="demo_from_ucsf">7</span> of the <span data-fact="demo_cases">8</span> come from UCSF-PDGM (the fifth collection above) and the other from UPENN-GBM (the sixth). The viewer page names the source of the case on screen.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Case</th><th>Source collection</th></tr></thead>
+        <tbody id="demo-sources"></tbody>
+      </table>
+      </div>
+
+      <h3>Where the model ran: the compute copy</h3>
+      <ol class="citations">
+        <li>Schettler, D. (2021). BRaTS 2021 Task 1 Dataset (Version 1) [Data set]. Kaggle. <a href="https://www.kaggle.com/datasets/dschettler8845/brats-2021-task1">https://www.kaggle.com/datasets/dschettler8845/brats-2021-task1</a></li>
+      </ol>
+      <p>This copy was used only to run the model and compute the scores. The scans shown in the viewer are TCIA's own files.</p>
+
+      <h3>The model and the viewer</h3>
+      <ol class="citations">
+        <li>MONAI brats_mri_segmentation, version 0.5.4 (pretrained model bundle, Apache 2.0). <a href="https://huggingface.co/MONAI/brats_mri_segmentation">https://huggingface.co/MONAI/brats_mri_segmentation</a></li>
+        <li>NiiVue, version 0.69.0 (web viewer, BSD-2-Clause licence).</li>
+      </ol>
     </main>
 
     <script type="module" src="/src/results-page.js"></script>
