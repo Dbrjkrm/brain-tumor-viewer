@@ -288,3 +288,20 @@ The page text is a draft by the AI assistant, for you to rewrite.
 2. Case 00753: the model's whole tumor is about 8 times the reference's. Why is that a failure even though the model covers some of the real tumor?
 3. Pick one limitation and explain to a PI how it changes what the headline numbers mean.
 
+## Session 28: About page and README (Dec 19, 2026)
+
+The new README and the "Data and credit" text are drafts by the AI assistant, for you to rewrite.
+
+**Main ideas**
+- The README is the front door of the repository: a stranger should learn what the project is, what it is not, how to run it and how far to trust it, without reading anything else.
+- The README's results table is written by a script from `results/summary.json`, and the number checker fails if anyone edits it by hand. This is the same rule as the site: no hand-typed results.
+- Licences are separate for each part: the code (MIT), the scans (CC BY 4.0), the model (Apache 2.0) and the viewer library (BSD-2-Clause). One licence never covers another's work.
+
+**Files to read**
+- `README.md`, `scripts/make_readme_results.py`, `site/about.html`
+
+**Questions to answer later (no notes)**
+1. Why does the README say the site is not online yet instead of giving a link?
+2. What would happen if someone changed a number in the README's results table by hand, and why is that a good thing?
+3. Which parts of the project did AI coding assistants do, and which did you do? Say it without notes.
+

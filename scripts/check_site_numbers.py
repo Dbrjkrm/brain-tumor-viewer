@@ -181,6 +181,17 @@ ALLOWED = {
 # A written date ("Dec 19, 2026", "November 16, 2026") is not a result: such
 # dates are removed before numbers are looked for.
 DATE = re.compile(r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}, \d{4}")
+# Also not results: pointers to a section of a document ("section 3",
+# "sections 1–2") and the numbers of a numbered list ("1. " at a line start).
+SECTION_REF = re.compile(r"\bsections? \d+(?:[–-]\d+)?")
+LIST_NUMBER = re.compile(r"^\d+\. ", re.M)
+
+
+def not_results_removed(text):
+    """The text with dates, section pointers and list numbers taken out."""
+    for pattern in (DATE, SECTION_REF, LIST_NUMBER):
+        text = pattern.sub("", text)
+    return text
 
 # A number: digits, optional thousands commas and decimals. Not part of a word
 # (T1c, HD95), a path, or "8-bit" (a storage format, not a result).
@@ -234,7 +245,7 @@ for page in ("index.html", "results.html", "about.html"):
             elif text.strip() != FACTS[fact]:
                 problems.append(f"{page}: {fact} shows '{text.strip()}', records give '{FACTS[fact]}'")
             continue
-        for token in NUMBER.findall(DATE.sub("", text)):
+        for token in NUMBER.findall(not_results_removed(text)):
             if token not in ALLOWED:
                 problems.append(f"{page}: untagged number '{token}' in: {text.strip()[:90]}")
 
@@ -252,10 +263,11 @@ if os.path.exists(readme_path):
         rest = readme
     rest = re.sub(r"<!-- citations:start -->.*?<!-- citations:end -->", "", rest, flags=re.S)
     rest = re.sub(r"```.*?```", "", rest, flags=re.S)
+    rest = re.sub(r"<!--.*?-->", "", rest, flags=re.S)  # comments are not shown
     rest = re.sub(r"`[^`]*`", "", rest)
     rest = re.sub(r"\]\([^)]*\)", "]", rest)
     rest = re.sub(r"https?://\S+", "", rest)
-    for token in NUMBER.findall(DATE.sub("", rest)):
+    for token in NUMBER.findall(not_results_removed(rest)):
         if token not in ALLOWED:
             problems.append(f"README: untagged number '{token}'")
 

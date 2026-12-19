@@ -9,6 +9,9 @@
   project does" and "what was AI-assisted". "De-identified" rests on
   docs/DATA_ACCESS.md (TCIA's 2017 paper, and "brain-extracted"). Do not add
   that he "reviewed the work" until the main review (Sessions 32-34) is done.
+  Session 28 (Dec 19, 2026): finished with the data credit and licences.
+  DRAFT: the new "Data and credit" text was drafted by the AI assistant for
+  Debraj to rewrite; the sections above it are his wording.
 -->
 <html lang="en">
   <head>
@@ -42,10 +45,13 @@
       <p>This project was built with AI coding assistants. They wrote the code, ran the commands and drafted the documentation, under written rules that Debraj approved. Debraj chose the project and its goals, made the key decisions (for example, approving the rule that picks the demo cases and the way scans are prepared for display), and checked every demo case by eye in 3D Slicer.</p>
       <p>The AI coding assistants are separate from the AI model whose outlines the viewer shows.</p>
 
+      <h2>Data and credit</h2>
+      <p>The scans and expert-approved reference outlines are from the RSNA-ASNR-MICCAI BraTS 2021 dataset at The Cancer Imaging Archive (TCIA), used under the CC BY 4.0 licence. The viewer shows display copies of the scans; the outlines are unchanged. The full citations, and the source collection of each demo case, are on the <a href="/results.html">Results &amp; Methods</a> page.</p>
+      <p>The model is MONAI <code>brats_mri_segmentation</code> (Apache 2.0 licence). The scans are drawn with NiiVue (BSD-2-Clause licence).</p>
+
       <h2>Code</h2>
       <p>The code is open source under the MIT License: <a href="https://github.com/Dbrjkrm/brain-tumor-viewer">github.com/Dbrjkrm/brain-tumor-viewer</a>. The licence covers the code only, not the scans, which keep their own licence.</p>
 
-      <p class="note">This page is a skeleton: it is completed in a later session.</p>
     </main>
   </body>
 </html>
