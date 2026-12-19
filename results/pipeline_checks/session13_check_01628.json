@@ -1,0 +1,117 @@
+{
+  "case_id": "BraTS2021_01628",
+  "md5_matches_tcia": {
+    "BraTS2021_01628_flair.nii.gz": true,
+    "BraTS2021_01628_seg.nii.gz": true,
+    "BraTS2021_01628_t1.nii.gz": true,
+    "BraTS2021_01628_t1ce.nii.gz": true,
+    "BraTS2021_01628_t2.nii.gz": true
+  },
+  "run_reference_equals_tcia_outline": true,
+  "same_grid_and_affine": true,
+  "orientation": "LPS",
+  "brain_centre_mm": [
+    -118.5,
+    100.8,
+    79.6
+  ],
+  "outlines": {
+    "reference_WT": {
+      "voxels": 2808,
+      "pieces": 1,
+      "largest_piece_voxels": 2808,
+      "centre_mm": [
+        -96.8,
+        85.9,
+        47.2
+      ],
+      "median_brightness_percentile": {
+        "t1ce": 55.3,
+        "t1": 46.8,
+        "t2": 75.6,
+        "flair": 83.9
+      }
+    },
+    "reference_TC": {
+      "voxels": 961,
+      "pieces": 1,
+      "largest_piece_voxels": 961,
+      "centre_mm": [
+        -97.3,
+        90.4,
+        48.6
+      ],
+      "median_brightness_percentile": {
+        "t1ce": 99.1,
+        "t1": 44.3,
+        "t2": 65.6,
+        "flair": 72.5
+      }
+    },
+    "reference_ET": {
+      "voxels": 800,
+      "pieces": 1,
+      "largest_piece_voxels": 800,
+      "centre_mm": [
+        -97.2,
+        90.5,
+        48.5
+      ],
+      "median_brightness_percentile": {
+        "t1ce": 99.2,
+        "t1": 46.5,
+        "t2": 67.2,
+        "flair": 70.3
+      }
+    },
+    "ai_WT": {
+      "voxels": 12885,
+      "pieces": 4,
+      "largest_piece_voxels": 11315,
+      "centre_mm": [
+        -139.0,
+        76.4,
+        24.9
+      ],
+      "median_brightness_percentile": {
+        "t1ce": 44.0,
+        "t1": 46.7,
+        "t2": 70.9,
+        "flair": 90.8
+      }
+    },
+    "ai_TC": {
+      "voxels": 8085,
+      "pieces": 1,
+      "largest_piece_voxels": 8085,
+      "centre_mm": [
+        -139.1,
+        76.9,
+        21.8
+      ],
+      "median_brightness_percentile": {
+        "t1ce": 43.9,
+        "t1": 47.3,
+        "t2": 72.4,
+        "flair": 92.8
+      }
+    },
+    "ai_ET": {
+      "voxels": 311,
+      "pieces": 1,
+      "largest_piece_voxels": 311,
+      "centre_mm": [
+        -139.6,
+        77.9,
+        21.9
+      ],
+      "median_brightness_percentile": {
+        "t1ce": 62.0,
+        "t1": 62.7,
+        "t2": 57.5,
+        "flair": 78.3
+      }
+    }
+  },
+  "closest_distance_between_wt_outlines_mm": 19.6
+}

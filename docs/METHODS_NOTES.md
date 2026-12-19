@@ -252,6 +252,15 @@ The 5 lowest case scores (mean of the three Dice values) in `results/worst_20_ca
 - **01179** (Collection 5): WT agrees well (Dice 0.83), but the reference has no TC or ET, while the AI marks 16,888 TC voxels including 813 ET: the two TC/ET false alarms in the locked set.
 - **01558** (UCSF-PDGM_Additional): WT agrees very well (Dice 0.94), but the reference has no TC or ET, while the AI marks 14,272 TC voxels including 468 ET. A case where the outer outline looks convincing and the inner regions fail.
 
+### 10.2 Case 01628 checked: the files belong together (Dec 18, 2026)
+
+Because the two outlines share no voxel, the case's files were checked before describing it (independent audit, Dec 18, 2026). Nothing was re-run and nothing was tuned. A private CPU-only Kaggle run (`kaggle/13_check_01628/`, no internet) copied the case's five files out of the Kaggle archive; `scripts/13_check_01628.py` checked them on the laptop (`results/pipeline_checks/session13_check_01628.json`). Pictures are kept outside the repo in `C:\BrainTumorData\figures` (`session13_BraTS2021_01628_*_centre.png`).
+
+- **Same case, confirmed three ways:** all five files (T1c, T1, T2, FLAIR and the outline) have the MD5 that TCIA's own list gives for `BraTS2021_01628`; the reference outline the locked-test run saved equals TCIA's outline in every voxel; and the four scans, the reference and the AI prediction share one grid and one affine (axis codes L, P, S). So the zero overlap is not caused by mixed-up files.
+- **What the numbers show:** the reference outline is one small piece (2,808 voxels, 2.8 mL), about 22 mm toward the patient's right from the brain's centre and about 32 mm below it. Inside it, the part marked enhancing tumor (800 voxels) is among the brightest voxels of the brain on T1c (median at the 99th percentile). The AI's whole-tumor outline (12,885 voxels in 4 pieces, the largest 11,315) is on the other side, about 20 mm toward the patient's left from the centre, and lower still (about 55 mm below the centre). It is bright on FLAIR (91st percentile) but not on T1c (44th percentile); its 311 enhancing-tumor voxels are not especially bright on T1c (62nd percentile). The closest the two whole-tumor outlines come is 19.6 mm.
+- **What is visible** (axial slices through the centre of each outline, T1c and FLAIR): at the reference's centre, the blue outline surrounds a small area with a very bright spot on T1c, on the screen's left (patient's right); the AI outline appears on the same slice only as a small separate area on the other side. At the AI's centre, near the bottom of the scanned brain, the orange outline covers a large part of one side, in an area with a folded, striped pattern; by eye it does not look clearly different from the matching area on the other side on either scan.
+- **Not concluded:** why the model outlined this area and missed the reference's is not known, and no medical cause is suggested.
+
 ---
 
 ## Limitations (notes for the Limitations section, Session 27)
