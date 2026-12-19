@@ -353,23 +353,23 @@ Half A
 
 Half B
 - [x] Assemble the batch notebook: loop over `locked_test.csv`, save each prediction and one row of metrics per case (Kaggle saves predictions; `scripts/score_run.py` makes the metrics rows on the laptop)
-- [ ] Dry run on 5 cases. Then start the full run as a background Kaggle job
+- [x] Dry run on 5 cases. Then start the full run as a background Kaggle job (dry run: the 20 seen cases in Session 10; full run finished Dec 18, 2026, 399 of 399)
 - [ ] Explain today in three sentences
 
 Works when: tests pass and the full run is running or finished.
 
 #### Buffer B2: Sun Nov 29
-- [ ] Also: confirm the batch run finished and download `metrics_per_case.csv` (small)
+- [x] Also: confirm the batch run finished and download `metrics_per_case.csv` (small) (Dec 18, 2026: predictions downloaded, scored on the laptop, 399 of 399)
 
 #### Session 13: Mon Nov 30. Read the results honestly
 Half A
-- [ ] Mean ± SD and median with IQR for Dice and HD95, per region. Count undefined cases
-- [ ] Histograms of Dice per region. What does a long left tail mean?
+- [x] Mean ± SD and median with IQR for Dice and HD95, per region. Count undefined cases (none under the approved rules)
+- [x] Histograms of Dice per region. What does a long left tail mean?
 
 Half B
-- [ ] Table by source collection. Table of held-out vs seen-sanity
-- [ ] List the 20 worst cases. Look at 5 of them in the notebook and write one line each on what went wrong
-- [ ] Save tables and figures to `results/`. Every number on the site will come from these files
+- [x] Table by source collection. Table of held-out vs seen-sanity
+- [x] List the 20 worst cases. Look at 5 of them in the notebook and write one line each on what went wrong (by script, not notebook: `scripts/13_describe_worst.py`; `docs/METHODS_NOTES.md` 10.1)
+- [x] Save tables and figures to `results/`. Every number on the site will come from these files
 - [ ] Explain today in three sentences
 
 Works when: `results/summary.json` and the figures exist and are committed.
@@ -771,3 +771,4 @@ Add one line per session: date, session number, what got done, anything carried 
 - **Dec 18, 2026, Session 18 (catch-up; build model).** Viewer switched to radiological convention (NiiVue `isRadiologicalConvention: true`; NiiVue's default is the opposite), with a note for visitors; NiiVue shows one side letter per 2D view ("R" on the screen's left), not both. Proof on two seen cases with tumors on opposite sides: 00106 (patient's right) and 00107 (patient's left, chosen by a written rule). For each, the file header, 3D Slicer and the website agree on the side, the crosshair placed at Slicer's tumor centre reads back the same mm, and clicking either half of the axial view gives x values that place the patient's right on the screen's left. Screenshots kept in `C:\BrainTumorData\figures` (they show a brain) and described in `docs/ORIENTATION.md` section 4. The development page can load a case from its address (`?case=`). Still open: Debraj's checks by eye (Session 9, and the viewer).
 - **Dec 18, 2026, Buffer B1 (Aspera test) and Debraj's checks.** Debraj downloaded `RSNA-ASNR-MICCAI-BraTS-2021.sums` and `BraTS2021_00118_seg.nii.gz` through IBM Aspera in his own browser and checked them; the AI assistant checked again: 407,245 lines of MD5 plus path; the seg file's MD5 matches its line (U3, U4 closed; `docs/DATA_ACCESS.md` 8.5). TCIA's 00118 outline equals the Kaggle copy in every voxel. Copies in `C:\BrainTumorData\meta` and `C:\BrainTumorData\tcia_cases`, not in the repo. **Session 9 finished:** Debraj's Slicer check by eye agrees with the header on both cases (00106 tumor at L 103.3, patient's right; 00107 at L 165.0, patient's left; `docs/ORIENTATION.md` 2.3). Viewer checked by Debraj by hand (zoom, scroll, crosshair, 3D rotation). At his request the viewer now shows side letters on all four edges (R left, L right). Still open in B1: the MD5 comparison of the whole Kaggle copy (U5).
 - **Dec 18, 2026, Buffer B1 finished (secondary checksum check).** A private CPU-only Kaggle run computed the MD5 of every file in the Kaggle copy (6,266 files, 91 s); compared on the laptop with TCIA's `.sums` list by file name: 6,255 of 6,255 NIfTI files match, none differ, none missing. Checked by an independent anchor (00118's outline) and by a planted difference that was caught. U5 closed (`docs/DATA_ACCESS.md` 8.6).
+- **Dec 18, 2026, Session 13 (catch-up; build model; no explain-back, per the catch-up exception).** All 399 locked-test cases scored, none missing (`a7af7a9`). Summary, by-source and held-out-vs-seen tables, Dice histograms and the worst-20 list in `results/`; the 5 worst cases measured (`docs/METHODS_NOTES.md` 10). Histogram fixed so single failed cases are visible. Held-out averages are higher than the 20 seen cases; checked as a possible bug (file pairing, copies, leakage, MONAI cross-check on 5 locked cases): nothing found. Stopped before Session 14 at Debraj's request.

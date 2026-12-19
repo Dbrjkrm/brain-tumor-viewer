@@ -227,6 +227,27 @@ Written before any locked-test case has been run, so the choice cannot be steere
 
 ---
 
+## 10. Locked-test results, read honestly (Session 13, Dec 18, 2026)
+
+Every number below is read from files in `results/`; the files keep full precision. This is a pretrained model (not trained by us) scored on 399 held-out cases from a public dataset, against expert-approved reference outlines.
+
+- **Completeness:** 399 of 399 cases scored, none missing (`results/locked_test/scoring_completeness.json`); every reference held only labels 0, 1, 2, 4; every scan has 1 mm voxels. Scored once, on the laptop, by `scripts/score_run.py` under `docs/METRIC_RULES.md` as approved. No undefined values: under the approved rules every case gets a Dice and an HD95 in every region.
+- **Files:** `results/summary.json` (mean ± SD, median, IQR, min, max, case-type counts; all cases and reference-present cases), `results/summary_by_source.csv`, `results/held_out_vs_seen.csv`, `results/worst_20_cases.csv`, `results/figures/dice_histograms.png`.
+- **The long left tail:** in every region the mean is below the median, and the histogram has a few cases far to the left of the main peak. Most cases score high; a small number of failures (Dice under 0.5 in 7 WT, 21 TC and 16 ET cases) pull the mean down. That is why the median and IQR are reported beside the mean. The histogram marks each case below 0.5 with a tick, because bars only one case tall were hard to see.
+- **Checks for a bug, because the held-out averages are higher than the seen-case averages** (section 6): pairing each prediction with a *different* case's reference gives Dice about 0 (so files are matched to the right cases); no prediction file is a copy of its reference; all 399 cases are `new_in_2021`, and none of their patients is in the seen or earlier-year groups. MONAI's own functions give the same scores on the 5 lowest-numbered locked-test cases (`results/pipeline_checks/session13_monai_check_locked.json`). None of these found a fault. Possible reasons for the difference are in the Limitations below; none has been tested.
+
+### 10.1 Five of the worst cases (measurements only; no medical cause is guessed)
+
+The 5 lowest case scores (mean of the three Dice values) in `results/worst_20_cases.csv`, a rule fixed before looking. Measured by `scripts/13_describe_worst.py` (`results/worst_5_measurements.csv`). Each case's outlines were also drawn on the slice where the WT outlines disagree most; those pictures are kept outside the repo in `C:\BrainTumorData\figures`.
+
+- **01628** (UCSF-PDGM_Additional): the two outlines share no voxels in any region. AI WT 12,885 voxels in 4 pieces, reference WT 2,808 in 1 piece; their centres are about 49 mm apart. It is the later scan of the same patient as 00753 (`BraTS-GLI-00753`). Checked further in 10.2.
+- **00753** (UCSF-PDGM): the AI's WT (56,862 voxels, 10 pieces) is about 8 times the reference's (6,880, 3 pieces); it covers 2,584 of the reference voxels, so Dice is only 0.081; centres 78 mm apart.
+- **00621** (UCSF-PDGM): WT partly agrees (Dice 0.43); the AI's tumor core is in a different place (no shared voxels, centres 45 mm apart); the AI marked a single ET voxel where the reference has 3,792.
+- **01179** (Collection 5): WT agrees well (Dice 0.83), but the reference has no TC or ET, while the AI marks 16,888 TC voxels including 813 ET: the two TC/ET false alarms in the locked set.
+- **01558** (UCSF-PDGM_Additional): WT agrees very well (Dice 0.94), but the reference has no TC or ET, while the AI marks 14,272 TC voxels including 468 ET. A case where the outer outline looks convincing and the inner regions fail.
+
+---
+
 ## Limitations (notes for the Limitations section, Session 27)
 
 - **The full evaluation runs on the Kaggle copy** of the BraTS 2021 training data (`docs/DATA_ACCESS.md` 8.4), not on files downloaded from TCIA. Only the 8 demo cases are compared value by value with TCIA's own files (Session 14). The checksum comparison of the whole Kaggle copy with TCIA's list is a secondary check, because TCIA said Aspera checksums "have occasionally been unreliable". (Added Nov 19, 2026, at Debraj's request.)

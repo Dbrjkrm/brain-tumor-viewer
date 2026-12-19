@@ -109,6 +109,24 @@
 2. Why compare our code with MONAI's if our own tests already pass?
 3. Give an example where Dice is high but HD95 is bad.
 
+## Session 13: reading the results honestly (Dec 18, 2026)
+
+**Main ideas**
+- All 399 cases were scored; a result is only "complete" when the count matches the frozen list.
+- Mean versus median: a few very bad cases pull the mean down, so the mean sits below the median. That shape is a "long left tail".
+- When a result is surprising (here: held-out scores higher than the seen cases), first look for a bug: wrong file pairing, a copied file, leakage. Only then think about real reasons.
+- A worst case is described by measurements (voxel counts, overlap, distance between centres), not by guessing a medical cause.
+
+**Files to read**
+- `results/summary.json`, `results/worst_20_cases.csv`, `results/worst_5_measurements.csv`, `results/figures/dice_histograms.png`
+- `docs/METHODS_NOTES.md` section 10
+
+**Questions to answer later (no notes)**
+1. Why is the WT mean (about 0.91) lower than its median (about 0.94)?
+2. In case 00753, work out Dice from 2,584 shared voxels, 6,880 reference voxels and 56,862 AI voxels.
+3. Case 01558 has WT Dice 0.94 but TC and ET Dice 0. How can both be true?
+4. Name two checks that would catch a prediction being paired with the wrong case's reference.
+
 ## Session 16: first pixels in the browser (Dec 18, 2026)
 
 **Main ideas**
