@@ -201,3 +201,9 @@ figure.chart figcaption {
   font-size: 0.9rem;
   margin-top: 0.4rem;
 }
+
+/* Citations hold long web addresses with no spaces. Let them break onto the
+   next line on a narrow screen instead of making the page wider than it. */
+ol.citations {
+  overflow-wrap: anywhere;
+}
