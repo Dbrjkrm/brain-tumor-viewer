@@ -731,6 +731,28 @@ If no stretch: failure-analysis checkpoint:
 **Moved to January (filled in on Dec 19):**
 - 
 
+**Independent audit of commit `2791eec` (Dec 18, 2026).** An outside review of the code, results and documents; its recalculation matched all 1,197 region scores. The report itself is kept outside Git in `exports/audits/`. Fixed on Dec 18: F01 (training wording), F02 (count of outlines sharing no voxel), F03 (institution-group table), F04 (compare one region), F07 (demo fallback disclosed, rule unchanged), plus the locked MONAI check and the 01628 file check. Not built yet; one line each:
+- **Needed before any public release with real cases:**
+  - F05: define the accepted grid the same way in Python and the browser: compare the active affine in mm with one stated tolerance, refuse non-finite or sheared affines, and say why a case was refused.
+  - F10: a resumed Kaggle run treats a record file as "done"; tie each record to the case, input fingerprints, list, code version and output fingerprints, and check them before skipping a case.
+  - F11: the run's label check turns values into whole numbers before checking (1.5 would pass as 1); check exact values first, then convert.
+  - F12: `score_run.py` crashes if every case is missing, and `13_summarize.py` trusts its input; check IDs, duplicates and blanks against the frozen list, and always write a failure record.
+  - F18: the site still reads cases from the laptop-only `/local-data/` route; a public build needs an explicit placeholder or an approved case list, and must never request `/local-data/` or open a seen case by default.
+  - F17 (already tracked as U6 and U16): no real case goes public until TCIA's hosting answer and the UTM copyright review are in.
+- **Should-fix:**
+  - F06: describe tumor side as distance from the image centre, report "unclear" for empty or borderline cases, and keep the Slicer checks.
+  - F08: the worst-case pictures show the WT slice even when TC or ET failed; draw the weakest region, with orientation letters and units.
+  - F09: our run thresholds at "greater than 0.5", the bundle's settings may use "0.5 or more"; record the exact MONAI 1.4.0 behaviour, and test it only in a separately approved study (never on the locked test).
+  - F13: move file paths to arguments and put script steps inside functions, so scripts can be tested without the laptop's folders.
+  - F14: moving the opacity slider recomputes all 8.9 million voxels and redraws twice; change only the opacity when only the opacity changes.
+  - F16: disable the comparison until the case has loaded, announce loading and errors to screen readers, add keyboard help and a text summary of counts.
+  - F19: the README still says there are no results; add current status, setup, the test commands, a Python version list, and data-free automatic tests (CI).
+  - F21: the MONAI check takes the first matching folder (`found[0]`); require exactly one, and report any skipped region.
+- **Won't-fix, with reason:**
+  - F15 (faster HD95 by cropping): scoring all 399 cases takes about an hour once; not worth the risk of changing tested code.
+  - F20 (faster set lookup in `05_make_split.py`): the script made the frozen lists; it stays exactly as it was when they were made.
+  - F22 and the research directions (volume analysis, repeated scans, radiomics, new training): ideas for later versions (section 10), not this build.
+
 **Review findings (filled in on Dec 22 and Jan 28):**
 - Must-fix:
 - Should-fix:
@@ -777,3 +799,4 @@ Add one line per session: date, session number, what got done, anything carried 
 - **Dec 18, 2026, limitations added after the audit.** In `docs/METHODS_NOTES.md` Limitations: our averages versus the model card's (different cases, not better performance); 172 of 399 test cases from the University of Pennsylvania, which also supplied 88 of the 285 BraTS 2018 cases; how the held-out and sanity groups differ, with no cause claimed; and no eligible demo case lacks enhancing tumor (verified: 0 of 250), so the approved rule's fallback will be used in Session 14 (finding F07). The rule is unchanged.
 - **Dec 18, 2026, comparison view fixed (audit finding F04).** "Both, compared" now compares exactly one region chosen by the visitor and names it in the legend; the region switches stay for single outlines; "No overlay selected" when none is on. Colour rules moved to `site/src/regions.js`, tested against a hand-written truth table for all 48 comparison and 32 single-outline cases (`npm --prefix site test`). Locked-test case 01558 (laptop only): ET comparison gives 468 AI-only voxels, as Python counts. 00106 counts unchanged. Build checked: no scan files, no testing hook.
 - **Dec 18, 2026, worst case 01628 checked (audit request).** A private CPU-only Kaggle run copied the case's five files; all five match TCIA's MD5 list, the run's reference equals TCIA's outline voxel for voxel, and scans, reference and prediction share one grid and affine. The zero overlap is real, not a file mix-up: the reference is a small outline on the patient's right, the AI's outline sits lower on the patient's left, 19.6 mm away at the closest. Described in `docs/METHODS_NOTES.md` 10.2, with no medical cause suggested. Model not re-run.
+- **Dec 18, 2026, audit findings sorted.** The other findings of the independent audit of `2791eec` are listed in section 8: F05, F10, F11, F12 and F18 (with F17, already U6/U16) are needed before any public release with real cases; F06, F08, F09, F13, F14, F16, F19 and F21 are should-fix; F15, F20 and F22 won't be done now, with reasons. Nothing in that list was built. The audit report is kept outside Git in `exports/audits/`. Stopped before Session 14 at Debraj's request; Session 14 (picking the demo cases) starts Dec 19.
