@@ -185,3 +185,19 @@ main {
   margin: 0;
   max-width: 62rem;
 }
+
+/* Charts on the Results & Methods page (Session 27): the SVG scales down to
+   the width of the page on a narrow screen, keeping its proportions. */
+figure.chart {
+  margin: 1.5rem 0;
+}
+figure.chart img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: #ffffff;
+}
+figure.chart figcaption {
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}

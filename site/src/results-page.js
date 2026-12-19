@@ -7,6 +7,8 @@
 
 import summary from "../../results/summary.json";
 import demoCases from "../../results/web_cases/cases.json";
+import diceChart from "../../results/figures/chart_dice_per_case.svg";
+import hd95Chart from "../../results/figures/chart_hd95_per_case.svg";
 import { summaryRows } from "./summary.js";
 
 // The sentence above the table: how many cases and patients, from the file.
@@ -55,3 +57,9 @@ for (const demo of demoCases.cases) {
   line.append(caseCell, sourceCell);
   sources.append(line);
 }
+
+// The two charts (Session 27): SVG files drawn by scripts/27_make_charts.py
+// from results/locked_test/metrics_per_case.csv. Importing them gives their
+// web address; Vite copies them into the built site.
+document.getElementById("chart-dice").src = diceChart;
+document.getElementById("chart-hd95").src = hd95Chart;

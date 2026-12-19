@@ -271,3 +271,20 @@ The page text is a draft by the AI assistant. Rewriting it in your own words is 
 2. Why does the page cite a Kaggle dataset when the viewer shows TCIA's own files?
 3. What would `check_site_numbers.py` do if someone typed "400" into the page instead of the tagged 399?
 
+## Session 27: Results, failures and limitations (Dec 19, 2026)
+
+The page text is a draft by the AI assistant, for you to rewrite.
+
+**Main ideas**
+- A histogram shows every case, not just the average. Here it shows why the mean is below the median: most cases score high, and a thin tail of failures drags the mean down.
+- A failure case is described by what was measured (sizes, overlap, distance), and the cause is called "not known" until someone tests a cause. Guessing a medical reason would be a claim the project cannot support.
+- A limitation is not an apology: it tells the reader how far the result can be trusted, for example that the hospital supplying 172 test cases also supplied part of the model's development data.
+
+**Files to read**
+- `site/results.html` (Results, Two failure cases, Limitations), `scripts/27_make_charts.py`, `docs/METHODS_NOTES.md` 10 and "Limitations"
+
+**Questions to answer later (no notes)**
+1. Why does the HD95 chart stop at 40 mm, and how does it stay honest about the cases beyond that?
+2. Case 00753: the model's whole tumor is about 8 times the reference's. Why is that a failure even though the model covers some of the real tumor?
+3. Pick one limitation and explain to a PI how it changes what the headline numbers mean.
+
