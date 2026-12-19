@@ -1,0 +1,135 @@
+{
+  "case_id": "BraTS2021_00006",
+  "checks": {
+    "t1c": {
+      "same_position": true,
+      "same_orientation_codes": true,
+      "stored_as_uint8": true,
+      "values_equal_the_conversion": true,
+      "background_still_zero": true,
+      "correlation_with_original_in_brain": 0.9852301432291236,
+      "correlation_above_0_99": false
+    },
+    "t1": {
+      "same_position": true,
+      "same_orientation_codes": true,
+      "stored_as_uint8": true,
+      "values_equal_the_conversion": true,
+      "background_still_zero": true,
+      "correlation_with_original_in_brain": 0.9997978399745339,
+      "correlation_above_0_99": true
+    },
+    "t2": {
+      "same_position": true,
+      "same_orientation_codes": true,
+      "stored_as_uint8": true,
+      "values_equal_the_conversion": true,
+      "background_still_zero": true,
+      "correlation_with_original_in_brain": 0.9995856746427343,
+      "correlation_above_0_99": true
+    },
+    "flair": {
+      "same_position": true,
+      "same_orientation_codes": true,
+      "stored_as_uint8": true,
+      "values_equal_the_conversion": true,
+      "background_still_zero": true,
+      "correlation_with_original_in_brain": 0.9997856617414513,
+      "correlation_above_0_99": true
+    },
+    "reference_labels": {
+      "same_position_as_t1c": true,
+      "every_voxel_equal": true,
+      "label_values": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    "ai_labels": {
+      "same_position_as_t1c": true,
+      "every_voxel_equal": true,
+      "label_values": [
+        0,
+        1,
+        2,
+        4
+      ]
+    }
+  },
+  "files": {
+    "ai_labels.nii.gz": {
+      "bytes": 26689,
+      "sha256": "cf1b30f86bc8314627c19e3e21b7ee9ff84b2b0d5859a1115886a895ac19b3ae"
+    },
+    "case.json": {
+      "bytes": 3010,
+      "sha256": "a88439d76a34e1bdd4e39e67be6036c34d67aa21d0d7bd88bfe74c7e6bae1066"
+    },
+    "flair.nii.gz": {
+      "bytes": 1354963,
+      "sha256": "76240c527d1ccfb7a6527688166b780205d45f223dba7cbc0808289c471dd3bb"
+    },
+    "reference_labels.nii.gz": {
+      "bytes": 24867,
+      "sha256": "c17237096e9f824d1ac84222f60c7051d590f3d7df2ec4cc149f8ae6fca29f32"
+    },
+    "t1.nii.gz": {
+      "bytes": 1367528,
+      "sha256": "63937bae1fe2e43c0c6beea8d6fea6923610b7c47f056fa9eb6667ef58603b7e"
+    },
+    "t1c.nii.gz": {
+      "bytes": 1263286,
+      "sha256": "67a0078a09b89a3762290ca67102fb0e29c1d5712032efb3cdd7ed206c3206a8"
+    },
+    "t2.nii.gz": {
+      "bytes": 1319446,
+      "sha256": "102b1c4148bfb298a90f0e85c4181a8a4565218c77959374ad39750832449c9e"
+    }
+  },
+  "total_bytes": 5359789,
+  "original_tcia_bytes": 10230062,
+  "scans": {
+    "t1c": {
+      "from_tcia_file": "BraTS2021_00006_t1ce.nii.gz",
+      "original_type": "int16",
+      "original_max": 15956.0,
+      "clip_top_original_units": 7789.0,
+      "brain_voxels": 1519600,
+      "brain_voxels_clipped_to_255": 7596,
+      "brain_voxels_now_0": 0
+    },
+    "t1": {
+      "from_tcia_file": "BraTS2021_00006_t1.nii.gz",
+      "original_type": "int16",
+      "original_max": 2059.0,
+      "clip_top_original_units": 1397.0,
+      "brain_voxels": 1519600,
+      "brain_voxels_clipped_to_255": 7559,
+      "brain_voxels_now_0": 0
+    },
+    "t2": {
+      "from_tcia_file": "BraTS2021_00006_t2.nii.gz",
+      "original_type": "int16",
+      "original_max": 3060.0,
+      "clip_top_original_units": 2255.0,
+      "brain_voxels": 1519597,
+      "brain_voxels_clipped_to_255": 7571,
+      "brain_voxels_now_0": 91
+    },
+    "flair": {
+      "from_tcia_file": "BraTS2021_00006_flair.nii.gz",
+      "original_type": "int16",
+      "original_max": 4050.0,
+      "clip_top_original_units": 3430.0,
+      "brain_voxels": 1519600,
+      "brain_voxels_clipped_to_255": 7551,
+      "brain_voxels_now_0": 0
+    }
+  },
+  "problems": [
+    "t1c: correlation_above_0_99 failed"
+  ],
+  "all_checks_pass": false
+}
