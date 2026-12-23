@@ -184,6 +184,20 @@ function redraw() {
   drawOutlineLayer();
 }
 
+// Dragging the slider sends many changes between two screen frames, but only
+// one picture can be shown per frame. So the first change books one redraw for
+// the next frame and the rest wait for it. redraw() reads the controls when it
+// runs, so the last setting is always the one shown.
+let redrawBooked = false;
+function bookRedraw() {
+  if (redrawBooked) return;
+  redrawBooked = true;
+  requestAnimationFrame(() => {
+    redrawBooked = false;
+    redraw();
+  });
+}
+
 // Work out the colour code of every voxel in the drawn layer. The rules
 // (regions.js) are asked once per possible label, into a small table; the loop
 // then only looks the answer up.
@@ -349,7 +363,7 @@ async function start() {
   viewer.addVolume(displayLayer);
   viewer.setSliceType(SLICE_TYPE.MULTIPLANAR);
 
-  controls.addEventListener("input", redraw);
+  controls.addEventListener("input", bookRedraw);
   redraw();
   showScores(await fetchJson(`${CASE_FOLDER}/case.json`));
   scanPicker.addEventListener("change", () => {
