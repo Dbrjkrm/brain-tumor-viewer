@@ -68,3 +68,14 @@ export function compareTable(region) {
   }
   return table;
 }
+
+// The position of the first value that is not 0, 1, 2 or 4, or -1 if every
+// value is allowed. Four plain comparisons per voxel: cheaper than searching a
+// list 8.9 million times.
+export function findBadLabel(labels) {
+  for (let i = 0; i < labels.length; i++) {
+    const label = labels[i];
+    if (label !== 0 && label !== 1 && label !== 2 && label !== 4) return i;
+  }
+  return -1;
+}

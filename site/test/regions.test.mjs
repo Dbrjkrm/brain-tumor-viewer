@@ -9,7 +9,7 @@
 //   node site/test/regions.test.mjs
 // =============================================================================
 
-import { compareCode, compareTable, singleCode, singleTable } from "../src/regions.js";
+import { compareCode, compareTable, findBadLabel, singleCode, singleTable } from "../src/regions.js";
 
 let failures = 0;
 function check(what, got, expected) {
@@ -97,6 +97,14 @@ for (const region of ["WT", "TC", "ET"]) {
     }
   }
 }
+
+// ---- Label check: only 0, 1, 2 and 4 are allowed ----------------------------------------
+check("allowed labels pass", findBadLabel(new Uint8Array([0, 1, 2, 4, 0])), -1);
+for (const bad of [3, 5, 255, -1, 0.5, 1.5, NaN]) {
+  check(`label ${bad} is refused`, findBadLabel([0, 1, bad, 4]), 2);
+}
+check("a bad first label is found", findBadLabel([3, 0]), 0);
+check("a bad last label is found", findBadLabel([0, 4, 3]), 2);
 
 console.log(`${compared} comparison cases and ${singles} single-outline cases checked, and ${looked} lookup-table answers.`);
 if (failures) {

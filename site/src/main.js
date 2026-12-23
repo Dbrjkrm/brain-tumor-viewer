@@ -17,7 +17,7 @@
 // =============================================================================
 
 import { Niivue, NVImage, SLICE_TYPE, MULTIPLANAR_TYPE, SHOW_RENDER } from "@niivue/niivue";
-import { REGION_NAMES, singleTable, compareTable } from "./regions.js";
+import { REGION_NAMES, singleTable, compareTable, findBadLabel } from "./regions.js";
 import { scoreRows } from "./scores.js";
 
 // ---- Where the files come from ------------------------------------------------
@@ -33,9 +33,6 @@ let CASE_FOLDER = null;
 
 // The four scan types and their names on the page.
 const SCAN_NAMES = { t1c: "T1c", t1: "T1", t2: "T2", flair: "FLAIR" };
-
-// ---- Label values allowed in an outline (the regions are in regions.js) -------
-const ALLOWED_LABELS = new Set([0, 1, 2, 4]);
 
 // ---- Colours ---------------------------------------------------------------------
 // Three colours checked for colour-blind viewers against a dark background (the
@@ -130,10 +127,9 @@ function sameGrid(a, b) {
 
 // Stop with a message if a label map holds any value other than 0, 1, 2, 4.
 function checkLabels(volume, name) {
-  for (const value of volume.img) {
-    if (!ALLOWED_LABELS.has(value)) {
-      throw new Error(`${name} contains the label value ${value}; only 0, 1, 2, 4 are allowed.`);
-    }
+  const position = findBadLabel(volume.img);
+  if (position !== -1) {
+    throw new Error(`${name} contains the label value ${volume.img[position]}; only 0, 1, 2, 4 are allowed.`);
   }
 }
 
