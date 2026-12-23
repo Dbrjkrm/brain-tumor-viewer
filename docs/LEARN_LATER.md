@@ -305,3 +305,23 @@ The new README and the "Data and credit" text are drafts by the AI assistant, fo
 2. What would happen if someone changed a number in the README's results table by hand, and why is that a good thing?
 3. Which parts of the project did AI coding assistants do, and which did you do? Say it without notes.
 
+## Website speed review (Dec 22, 2026)
+
+A one-off task outside the numbered sessions. The pictures are identical to before, pixel for pixel; only the work behind them changed.
+
+**Main ideas**
+- **Do only the work that changed.** Moving the opacity slider used to recolour all 8.9 million voxels and send the scan and the outline to the graphics card twice. Now it sends only the outline, once, with the new opacity.
+- **Lookup table.** A label can only be 0, 1, 2 or 4, so the colour rules have very few possible answers. The site asks `singleCode` or `compareCode` once for each possibility, writes the answers in a small table, and looks them up for every voxel. It is like a times table: work it out once, then read it off. The rules still live in one place, `regions.js`.
+- **One redraw per screen frame.** A fast drag sends many changes, but the screen can only show one picture per frame. The first change books a redraw and the rest join it. The redraw reads the controls when it runs, so the last setting always wins.
+- **Download together, not in a queue.** The scan, both outlines and the case details now download at the same time. `Promise.all` waits for all of them and stops with an error if any one fails. The grid and label checks still run before anything is drawn.
+- **Freeing graphics memory.** NiiVue 0.69.0 makes a new copy of the outline on the graphics card at each redraw and does not delete the old one, so the site now deletes it. This uses parts of NiiVue that could change, so check `drawOutlineLayer`, `freeOldOutline` and `showLayers` again if NiiVue is ever upgraded.
+- **A labelling bug.** If you picked T2 while the page was still loading, the page said T2 but showed T1c. The ticked name and the scan on screen are now kept in step.
+
+**Files to read**
+- `site/src/main.js`, from `showLayers` to `recolour`, then `showScan` and `start`
+- `site/src/regions.js`, the lookup tables at the end, and their test in `site/test/regions.test.mjs`
+
+**Questions to answer later (no notes)**
+1. Why does a table with 25 places give exactly the same colours as asking the rule 8.9 million times, and what would break if a label could be any number? (Which check stops that?)
+2. If you drag the slider quickly from 0.2 to 0.9, why is it safe to skip most of the positions in between, and how do we know the picture ends at 0.9?
+3. How did we check that making the site faster did not change what it shows, and why is "it looks the same to me" not enough?
