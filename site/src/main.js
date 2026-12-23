@@ -310,7 +310,15 @@ async function showScan(type) {
   } finally {
     hideLoading();
     scanPicker.disabled = false;
+    // If the new scan could not be loaded, the old one is still on screen: move
+    // the tick back to it, so the page never names a scan it is not showing.
+    scanPicker.querySelector(`input[value="${scanOnScreen}"]`).checked = true;
   }
+}
+
+// Show whichever scan type is ticked: "t1c", "t1", "t2" or "flair".
+function showTickedScan() {
+  showScan(scanPicker.querySelector("input:checked").value).catch(reportError);
 }
 
 // ---- Scores panel ----------------------------------------------------------------------
@@ -376,11 +384,7 @@ async function start() {
   controls.addEventListener("input", bookRedraw);
   redraw();
   showScores(caseInfo);
-  scanPicker.addEventListener("change", () => {
-    // The ticked button's value: "t1c", "t1", "t2" or "flair".
-    const type = scanPicker.querySelector("input:checked").value;
-    showScan(type).catch(reportError);
-  });
+  scanPicker.addEventListener("change", showTickedScan);
   hideLoading();
 
   // Development only (removed from built sites): let testing tools count the
@@ -390,6 +394,9 @@ async function start() {
   }
   statusLine.textContent =
     `Case ${CASE_ID} (on this laptop only; not published yet).`;
+  // Another scan type may already be ticked: the visitor clicked it while the
+  // files were loading, or the browser remembered it from last time.
+  showTickedScan();
 }
 
 // If anything fails (file missing, grids differ, bad labels, no WebGL), say so
