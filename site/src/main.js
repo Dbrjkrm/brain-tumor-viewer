@@ -150,10 +150,42 @@ function readControls() {
   };
 }
 
-// Recalculate the drawn layer voxel by voxel (8.9 million voxels; takes a
-// fraction of a second), then ask NiiVue to redraw.
+// Send the outline layer, and only that layer, to the graphics card and draw
+// the views again. NiiVue's setOpacity and updateGLVolume would each send the
+// scan as well, which has not changed (Dec 22, 2026).
+function drawOutlineLayer() {
+  freeOldOutline();
+  viewer.refreshLayers(displayLayer, 1); // layer 0 is the scan, 1 the outline
+  viewer.drawScene();
+}
+
+// NiiVue 0.69.0 makes a new copy of the outline on the graphics card every time
+// and never deletes the old one, so delete it here first, or memory fills up.
+function freeOldOutline() {
+  viewer.gl.deleteTexture(viewer.overlayTexture);
+  viewer.overlayTexture = null;
+}
+
+// The outline, regions and compared region that displayLayer is coloured for now.
+let colouredFor = null;
+
+// Bring the picture up to date with the controls. The voxels are only
+// recoloured (8.9 million of them) if the outline or a region changed; a change
+// of opacity alone just draws the same colours more or less see-through.
 function redraw() {
   const { source, regions, compareRegion, opacity } = readControls();
+  const wanted = JSON.stringify([source, regions, compareRegion]);
+  if (wanted !== colouredFor) {
+    recolour(source, regions, compareRegion);
+    writeLegend(source, regions, compareRegion);
+    colouredFor = wanted;
+  }
+  displayLayer.opacity = opacity;
+  drawOutlineLayer();
+}
+
+// Work out the colour code of every voxel in the drawn layer.
+function recolour(source, regions, compareRegion) {
   // Show only the region controls that apply to this view.
   singleRegionsBox.hidden = source === "both";
   compareRegionBox.hidden = source !== "both";
@@ -165,9 +197,6 @@ function redraw() {
     else if (source === "ai") out[i] = singleCode(ai[i], regions);
     else out[i] = singleCode(reference[i], regions);
   }
-  viewer.setOpacity(viewer.volumes.indexOf(displayLayer), opacity);
-  viewer.updateGLVolume();
-  writeLegend(source, regions, compareRegion);
 }
 
 // The legend: a colour swatch plus words for each colour in use right now.
