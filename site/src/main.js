@@ -17,7 +17,7 @@
 // =============================================================================
 
 import { Niivue, NVImage, SLICE_TYPE, MULTIPLANAR_TYPE, SHOW_RENDER } from "@niivue/niivue";
-import { REGION_NAMES, singleCode, compareCode } from "./regions.js";
+import { REGION_NAMES, singleTable, compareTable } from "./regions.js";
 import { scoreRows } from "./scores.js";
 
 // ---- Where the files come from ------------------------------------------------
@@ -184,7 +184,9 @@ function redraw() {
   drawOutlineLayer();
 }
 
-// Work out the colour code of every voxel in the drawn layer.
+// Work out the colour code of every voxel in the drawn layer. The rules
+// (regions.js) are asked once per possible label, into a small table; the loop
+// then only looks the answer up.
 function recolour(source, regions, compareRegion) {
   // Show only the region controls that apply to this view.
   singleRegionsBox.hidden = source === "both";
@@ -192,10 +194,13 @@ function recolour(source, regions, compareRegion) {
   const out = displayLayer.img;
   const ai = aiLabels.img;
   const reference = referenceLabels.img;
-  for (let i = 0; i < out.length; i++) {
-    if (source === "both") out[i] = compareCode(ai[i], reference[i], compareRegion);
-    else if (source === "ai") out[i] = singleCode(ai[i], regions);
-    else out[i] = singleCode(reference[i], regions);
+  if (source === "both") {
+    const table = compareTable(compareRegion);
+    for (let i = 0; i < out.length; i++) out[i] = table[ai[i] * 5 + reference[i]];
+  } else {
+    const table = singleTable(regions);
+    const labels = source === "ai" ? ai : reference;
+    for (let i = 0; i < out.length; i++) out[i] = table[labels[i]];
   }
 }
 

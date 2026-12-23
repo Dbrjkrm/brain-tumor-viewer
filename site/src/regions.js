@@ -41,3 +41,30 @@ export function compareCode(aiLabel, referenceLabel, region) {
   if (inReference) return 1;
   return 0;
 }
+
+// ---- Lookup tables (Dec 22, 2026) ----------------------------------------------
+// A scan has 8.9 million voxels, but a label can only be 0, 1, 2 or 4, so there
+// are only a few different questions to ask. These functions ask singleCode or
+// compareCode each question once and write the answers in a small table;
+// main.js then only has to look the answer up for each voxel. The rules
+// themselves stay in the two functions above.
+export const LABEL_VALUES = [0, 1, 2, 4];
+
+// Single outline: the colour code for a label is at table[label].
+export function singleTable(regions) {
+  const table = new Uint8Array(5);
+  for (const label of LABEL_VALUES) table[label] = singleCode(label, regions);
+  return table;
+}
+
+// Both, compared: the table is a 5 x 5 grid stored as one row of 25, so the
+// colour code for a pair of labels is at table[aiLabel * 5 + referenceLabel].
+export function compareTable(region) {
+  const table = new Uint8Array(25);
+  for (const ai of LABEL_VALUES) {
+    for (const reference of LABEL_VALUES) {
+      table[ai * 5 + reference] = compareCode(ai, reference, region);
+    }
+  }
+  return table;
+}

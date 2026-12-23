@@ -3,12 +3,13 @@
 // against a truth table written out by hand, for EVERY combination:
 //   - comparison: 4 AI labels x 4 reference labels x 3 regions = 48 cases
 //   - single outline: 4 labels x 8 on/off choices of the 3 regions = 32 cases
+//   - lookup tables: the same 48 + 32 combinations, against the two functions
 // The tables below do not call the code they check, so a mistake in the code
 // cannot hide itself. Runs with plain Node, no extra library:
 //   node site/test/regions.test.mjs
 // =============================================================================
 
-import { compareCode, singleCode } from "../src/regions.js";
+import { compareCode, compareTable, singleCode, singleTable } from "../src/regions.js";
 
 let failures = 0;
 function check(what, got, expected) {
@@ -74,7 +75,30 @@ for (let mask = 0; mask < 8; mask++) {
   }
 }
 
-console.log(`${compared} comparison cases and ${singles} single-outline cases checked.`);
+// ---- Lookup tables -------------------------------------------------------------------
+// The tables main.js uses must give the same answer as singleCode and
+// compareCode (checked against the hand-written truth tables above) for every
+// label and region combination.
+let looked = 0;
+for (let mask = 0; mask < 8; mask++) {
+  const regions = ["WT", "TC", "ET"].filter((_, i) => mask & (1 << i));
+  const table = singleTable(regions);
+  for (const label of LABELS) {
+    check(`single table [${regions}] label=${label}`, table[label], singleCode(label, regions));
+    looked++;
+  }
+}
+for (const region of ["WT", "TC", "ET"]) {
+  const table = compareTable(region);
+  for (const ai of LABELS) {
+    for (const reference of LABELS) {
+      check(`compare table ${region} ai=${ai} ref=${reference}`, table[ai * 5 + reference], compareCode(ai, reference, region));
+      looked++;
+    }
+  }
+}
+
+console.log(`${compared} comparison cases and ${singles} single-outline cases checked, and ${looked} lookup-table answers.`);
 if (failures) {
   console.log(`${failures} FAILED`);
   process.exit(1);
