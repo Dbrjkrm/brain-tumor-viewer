@@ -293,6 +293,8 @@ async function chooseCase() {
 // Put another scan type behind the outlines. It is downloaded the first time
 // it is asked for, checked to be on the same grid as the outlines, and then
 // swapped in as the bottom layer (layer 0); the outline layer stays on top.
+// Scans already downloaded are kept in loadedScans, so going back to one
+// downloads nothing.
 async function showScan(type) {
   if (type === scanOnScreen) return;
   scanPicker.disabled = true;
@@ -303,10 +305,7 @@ async function showScan(type) {
       if (!sameGrid(scan, aiLabels)) throw new Error(`The ${SCAN_NAMES[type]} scan is not on the outlines' grid.`);
       loadedScans[type] = scan;
     }
-    const previous = viewer.volumes[0];
-    viewer.addVolume(loadedScans[type]);
-    viewer.setVolume(loadedScans[type], 0);
-    viewer.removeVolume(previous);
+    showLayers(loadedScans[type]);
     scanOnScreen = type;
   } finally {
     hideLoading();
