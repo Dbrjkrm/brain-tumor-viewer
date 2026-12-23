@@ -155,6 +155,15 @@ function drawOutlineLayer() {
   viewer.drawScene();
 }
 
+// Put a scan at the bottom (layer 0) with the outline layer on top. Both are set
+// first and then sent to the graphics card once; adding, moving and removing
+// layers one by one makes NiiVue send everything again at each step.
+function showLayers(scan) {
+  freeOldOutline();
+  viewer.volumes = [scan, displayLayer];
+  viewer.setVolume(scan, 0);
+}
+
 // NiiVue 0.69.0 makes a new copy of the outline on the graphics card every time
 // and never deletes the old one, so delete it here first, or memory fills up.
 function freeOldOutline() {
@@ -332,14 +341,20 @@ async function start() {
   showLoading("Loading the case list…");
   await chooseCase();
   showLoading(`Loading ${CASE_ID}: the T1c scan and both outlines…`);
-  await viewer.attachTo("viewer-canvas");
-  await viewer.loadVolumes([{ url: `${CASE_FOLDER}/t1c.nii.gz`, colormap: "gray" }]);
-  loadedScans.t1c = viewer.volumes[0];
-
-  // Load both outlines into memory without drawing them.
-  aiLabels = await NVImage.loadFromUrl({ url: `${CASE_FOLDER}/ai_labels.nii.gz` });
-  referenceLabels = await NVImage.loadFromUrl({ url: `${CASE_FOLDER}/reference_labels.nii.gz` });
-  if (!sameGrid(aiLabels, referenceLabels) || !sameGrid(aiLabels, viewer.volumes[0])) {
+  // Set up the viewer and download the scan, both outlines and the case's
+  // details all at the same time. Promise.all waits for every one of them, and
+  // stops with the error message if any one fails. Nothing is drawn yet.
+  const [scan, ai, reference, caseInfo] = await Promise.all([
+    NVImage.loadFromUrl({ url: `${CASE_FOLDER}/t1c.nii.gz`, colormap: "gray" }),
+    NVImage.loadFromUrl({ url: `${CASE_FOLDER}/ai_labels.nii.gz` }),
+    NVImage.loadFromUrl({ url: `${CASE_FOLDER}/reference_labels.nii.gz` }),
+    fetchJson(`${CASE_FOLDER}/case.json`),
+    viewer.attachTo("viewer-canvas"),
+  ]);
+  loadedScans.t1c = scan;
+  aiLabels = ai;
+  referenceLabels = reference;
+  if (!sameGrid(aiLabels, referenceLabels) || !sameGrid(aiLabels, scan)) {
     throw new Error("The scan and the two outlines are not on the same grid.");
   }
   checkLabels(aiLabels, "The AI outline");
@@ -356,12 +371,12 @@ async function start() {
     A: [0, 255, 255, 255],
     I: [0, 1, 2, 3],
   });
-  viewer.addVolume(displayLayer);
   viewer.setSliceType(SLICE_TYPE.MULTIPLANAR);
+  showLayers(scan);
 
   controls.addEventListener("input", bookRedraw);
   redraw();
-  showScores(await fetchJson(`${CASE_FOLDER}/case.json`));
+  showScores(caseInfo);
   scanPicker.addEventListener("change", () => {
     // The ticked button's value: "t1c", "t1", "t2" or "flair".
     const type = scanPicker.querySelector("input:checked").value;
